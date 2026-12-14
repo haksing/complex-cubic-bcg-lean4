@@ -1,0 +1,27 @@
+# Lean 4 build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX intermediate files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+gate_a_audit_report.json

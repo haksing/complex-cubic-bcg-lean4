@@ -1,0 +1,15 @@
+GP_EXE=gp
+=== MODEL: Delta = -3267 pure-cubic norm-19 quartic P_19 ===
+  bnfcertify = 1, disc(k) = -3267, h_k = 2
+  rnfisabelian = 1
+  rnfconductor = [[19, 14, 13; 0, 1, 0; 0, 0, 1], [1]], N(f_fin) = 19, N(d_rel) = 361
+  |Delta_H| = 41124794405985081 [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+=== P19 NATIVE PARI/GP CERTIFICATIONS PASSED ===
+
+--- STDERR ---
+                  GP/PARI CALCULATOR Version 2.19.1 (released)
+          amd64 running mingw (x86-64/GMP-6.1.2 kernel) 64-bit version
+               compiled: Nov 14 2026, gcc version 14-posix (GCC)
+                            threading engine: single
+               (readline not compiled in, extended help enabled)

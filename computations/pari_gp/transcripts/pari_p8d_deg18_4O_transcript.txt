@@ -1,0 +1,58 @@
+GP_EXE=gp
+                  GP/PARI CALCULATOR Version 2.19.1 (released)
+          amd64 running mingw (x86-64/GMP-6.1.2 kernel) 64-bit version
+               compiled: Nov 14 2026, gcc version 14-posix (GCC)
+                            threading engine: single
+               (readline not compiled in, extended help enabled)
+
+                     Copyright (C) 2000-2026 The PARI Group
+
+PARI/GP is free software, covered by the GNU General Public License, and comes 
+WITHOUT ANY WARRANTY WHATSOEVER.
+
+Type ? for help, \q to quit.
+Type ?25 for how to get moral (and possibly technical) support.
+
+parisizemax = 4000000000, primelimit = 1048576, factorlimit = 1048576
+=== MODEL 1: Delta = -108 degree-18 field k(zeta_9) ===
+  bnfcertify = 1, disc(k) = -108, h_k = 1
+  rnfisabelian = 1
+  rnfconductor = [[3, 0, 0; 0, 3, 0; 0, 0, 3], [1]], |Delta_H| = 2529990231179046912, idx(Z[c](x)Z[zeta_9]) = 2187, idx(Z[c](x)Z[theta_9](x)Z[sqrt(-3)]) = 30233088 [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+=== MODEL 2: Delta = -588 degree-18 field H = k(theta, sqrt(-3)), f_pub and g_pub ===
+  bnfcertify = 1, disc(k) = -588, h_k = 3
+  --- f_pub ---
+  f_pub(x,y) = x^6 + (3*y + 3)*x^5 + (-y^2 + y + 2)*x^4 + (7*y^2 + 3*y + 1)*x^3 + (-y^2 + y + 2)*x^2 + (3*y + 3)*x + 1
+  polisirreducible(rnfequation(N588, f_pub)) = 1
+  rnfisabelian(f_pub) = 1
+  rnfconductor(f_pub) = [[3, 1, 1; 0, 1, 0; 0, 0, 1], [1]], finite norm = 3, arch = [1]
+  Norm(relative discriminant) = 27
+  |disc(k)|^6 * Norm(relative discriminant) = 1115906277282951168
+  |nfdisc(rnfequation(N588, f_pub))| = 1115906277282951168
+  |Norm_k/Q(disc_x(f_pub))| = 13363461010158061981201171875
+  Relative power-order additive index [O_H : O_k[alpha_f_pub]] = 22247314453125 [EXACT MATCH]
+  --- g_pub ---
+  g_pub(x,y) = x^6 + (-y^2 + 4*y - 1)*x^5 + (-7*y^2 + 10*y + 5)*x^4 + (-22*y^2 - 17*y - 6)*x^3 + (-7*y^2 + 10*y + 5)*x^2 + (-y^2 + 4*y - 1)*x + 1
+  polisirreducible(rnfequation(N588, g_pub)) = 1
+  rnfisabelian(g_pub) = 1
+  rnfconductor(g_pub) = [[3, 1, 1; 0, 1, 0; 0, 0, 1], [1]], finite norm = 3, arch = [1]
+  Norm(relative discriminant) = 27
+  |disc(k)|^6 * Norm(relative discriminant) = 1115906277282951168
+  |nfdisc(rnfequation(N588, g_pub))| = 1115906277282951168
+  |Norm_k/Q(disc_x(g_pub))| = 1016816870469079244453320246083723
+  Relative power-order additive index [O_H : O_k[alpha_g_pub]] = 6136764953250807 [EXACT MATCH]
+  |Delta_H| for k(theta, sqrt(-3)) = 1115906277282951168
+  #nfisisom(R_fpub, Rcomp) = 18 [EXACT MATCH]
+  #nfisisom(R_gpub, Rcomp) = 18 [EXACT MATCH]
+  #nfisisom(R_fpub, R_gpub) = 18 [EXACT MATCH]
+  |Delta_H| = 1115906277282951168, tensor_index = 1626379776 [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+=== MODEL 3: Narrow ray class groups at conductor 4O for -283, -1371, -3267 ===
+  Delta-283_4O: disc=-283, h_k=2, |Cl+(2O)|=2 cyc=[2], |Cl+(4O)|=16 cyc=[4, 2, 2] [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+  Delta-1371_4O: disc=-1371, h_k=4, |Cl+(2O)|=4 cyc=[4], |Cl+(4O)|=32 cyc=[8, 2, 2] [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+  Delta-3267_4O: disc=-3267, h_k=2, |Cl+(2O)|=6 cyc=[6], |Cl+(4O)|=24 cyc=[6, 2, 2] [EXACT MATCH]
+  STATUS: PASS_NATIVE_PARI_CERT
+=== ALL P8-D NATIVE PARI/GP DEGREE-18 & 4O CERTIFICATIONS PASSED ===
+Goodbye!

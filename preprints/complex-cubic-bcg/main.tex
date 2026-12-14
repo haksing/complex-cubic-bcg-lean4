@@ -1,0 +1,155 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,amsfonts,array,booktabs,mathrsfs,url}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\urlstyle{same}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{obstruction}[theorem]{Obstruction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\providecommand{\C}{}
+\renewcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fl}{\mathfrak l}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fP}{\mathfrak P}
+\newcommand{\fQ}{\mathfrak Q}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eR}{e_{\mathbb R}}
+\newcommand{\sigR}{\sigma_{\mathbb R}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\scrD}{\mathscr D}
+\newcommand{\scrP}{\mathscr P}
+\newcommand{\scrQ}{\mathscr Q}
+\newcommand{\raygroup}{G_{\ff}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\iverson}[1]{[#1]}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Rec}{Rec}
+\DeclareMathOperator{\Gram}{Gram}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\thetable}{\arabic{table}}
+
+\makeatletter
+\newenvironment{papertable}
+  {\par\addvspace{\medskipamount}\noindent
+   \begin{minipage}{\linewidth}
+   \def\@captype{table}%
+   \centering\small
+   \setlength{\arraycolsep}{4pt}%
+   \setlength{\tabcolsep}{4pt}%
+   \renewcommand{\arraystretch}{1.12}}
+  {\par\end{minipage}\par\addvspace{\medskipamount}}
+\makeatother
+
+\title[Complex cubic elliptic gamma reciprocity]
+{Reciprocity, global unitness, and abelian generation for
+complex cubic elliptic gamma values}
+\author[]{Sang Hak Jung}
+\email{tkdgkr02@gmail.com}
+\date{}
+\thanks{This manuscript and its accompanying verification artifacts were
+prepared using an AI-assisted mathematical research and formal
+verification pipeline. It is shared as raw research data rather than a
+peer-reviewed publication, alongside $48$ kernel-verified Lean~4
+specifications (zero custom axioms), $512$ exact Python checks, and $12$
+native \texttt{PARI/GP} certifications. Unformalized analytic and global
+arguments have not undergone independent human peer review and may
+contain errors; we defer completely to the mathematics community on
+matters of credit, precedence, and concurrent work.}
+\subjclass[2020]{Primary 11R37, 33E20. Secondary 11R42, 11R27, 11Y40}
+\keywords{Hilbert's twelfth problem, complex cubic fields,
+elliptic gamma function, Artin reciprocity, narrow ray class fields,
+global algebraic units, Kummer theory}
+
+\begin{document}
+
+\begin{abstract}
+Let $k$ be a cubic number field of signature $(1,1)$ with maximal order
+$\OO$. For each proper nonzero integral ideal $\ff \subset \OO$ and each
+admissible degree-one smoothing prime $\fs$ of rational prime norm
+$p \nmid 6\Nm\ff$, we study the explicitly normalized physical family
+$F_{\ff,\fs}(g) = J_{\fs^{-1}L_g}(-1;\scrP)/J_{L_g}(-1;\scrP)^p$ indexed
+by narrow ray classes $g \in \Cl_k^+(\ff)$, formed from the Bergeron--Charollois--Garc\'{\i}a
+elliptic gamma cocycle along generating paths on fractional $\OO$-ideals.
+Using an indexed finite-sheet residue trace retaining both complementary
+sheet weights and occupied-point derivatives, a scaled full-group
+square-zero convolution, an arbitrary-depth cyclic-primary support
+theorem, and uniform dyadic extremal descent, we establish original-power
+local translation at every unexcluded splitting-type $(1,2)$ prime
+$\fb \mid q$. At every degree-one prime $\fb$ above a splitting-type
+$(1,2)$ prime $q \nmid \calE_{\ff}(p)$, the fixed smoothing tuple
+satisfies the arithmetic Frobenius congruence; independently, if
+$q \nmid \calE_{\ff}(1)$, the smoothing at $\fb$ itself satisfies the
+diagonal congruence $F_{\ff,\fb}(g) \equiv 1 \pmod{\fB}$ at every
+prolongation. As consequences we prove that $F_{\ff,\fs}(g)$ is a
+global algebraic unit in the narrow ray class field $H_{\ff} = k^+(\ff)$
+(including at lower ramified primes), obeys individual arithmetic Artin
+reciprocity $F_{\ff,\fs}(g) = \sigma_g F_{\ff,\fs}(1)$, and satisfies
+an absolute Kummer reciprocity law across all admissible smoothing
+primes. The identity coordinates $F_{\ff,\fs}(1)$ generate the
+maximal abelian extension $k^{\mathrm{ab}}$ over $k$ as both the
+finite modulus $\ff$ and the admissible smoothing prime $\fs$ vary.
+We accompany the general proof with explicit arithmetic models for
+non-principal cubic fields of discriminants $-283$ ($h_k=2$), $-1371$
+($h_k=4$), and $\Q(11^{1/3})$ ($\Delta_k=-3267$, $h_k=2$), exact
+conductor-$4\OO$ quadratic phase laws, degree-18 maximal-order
+certificates at $-108$ and $-588$, seven canonical structural
+obstructions with positive controls, and a summary of $48$
+kernel-verified Lean~4 specifications (zero custom axioms) together with
+independent \texttt{PARI/GP} and exact Python verifications. This
+manuscript was prepared with an AI-assisted research and formal
+verification pipeline and is released as raw research data for
+independent scrutiny.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_05_local_theory}
+\input{sections/sec06_07_global_reciprocity}
+\input{sections/sec08_12_models_obstructions_lean}
+
+\bibliographystyle{amsalpha}
+\bibliography{references}
+
+\end{document}

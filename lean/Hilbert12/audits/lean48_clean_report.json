@@ -1,0 +1,428 @@
+{
+    "timestamp_utc":  "2026-12-13T20:20:00.578618+00:00",
+    "mode":  "clean",
+    "check_file":  "Hilbert12/Audit.lean",
+    "mechanical_passed":  true,
+    "long_lines_over_100":  [
+
+                            ],
+    "banned_hits":  [
+
+                    ],
+    "build_rc":  0,
+    "has_warning":  false,
+    "axiom_count":  48,
+    "expected_axioms":  48,
+    "disallowed_axioms":  [
+
+                          ],
+    "passed":  true,
+    "axioms":  [
+                   {
+                       "name":  "Hilbert12.Audit.audit_I1_SquareClassObstruction",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_I2_AbelianCompositumExclusion",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_I3_CyclotomicFieldExclusion",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_I4_Delta23NonVacuityWitness",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_I5_RadicalCandidate931",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_II1_SimultaneousSmoothingQuotient",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_II2_EqualNormDifferenceQuotient",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_II3_OddTupleRootOfUnityRigidity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_II4_SameRationalPrimeExchange",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_II5_C6PhaseCohomologyAndMod61",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_III1_B33CoreIdentities",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_III2_B33GeneralDistribution",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_III3_FelderVarchenkoModularity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_III4_CochainSmoothingAndRationalSigns",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IV1_TwoPlaceNonAbelianRigidity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IV2_SingleComplexPlaceAbelianRigidity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IV3_QuadraticTraceRigidity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_V1_MetabelianCommutatorAnd12Conjugates",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_V2_DE005NormAnnihilationAndTensorDet",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_V3_ToricCorankAnd931SmithTorsion",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_V4_FourierGerbeWindingAndShiftBoundary",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VI1_D931ResultantFactorizationAndMod181",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VI2_D243EliminantMod61GcdAndSylvester",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VI3_D23TraceFourthPowerReduction",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII1_GeneralDyadicUltrametricAndSpan",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII2_SimultaneousValuationPotential",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII3_OptimalSmoothingIdealCriterion",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII4_FrobeniusComplementGeneration",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII5_FixedPointCommutatorIntersection",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII6_SymmetricPhaseExtensionAndSplitting",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VII7_InverseCyclotomicTwistDistribution",
+                       "axioms":  [
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_A1_PrimarySupport",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_A2_ReciprocalConstancy",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_A3_ScaledTraceConvolution",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_B1_ExtremalDescent",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_B2_DyadicToQAndRemoveK2",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_B3_LocalTranslation",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_C1_GaussAlgebraicity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_C2_Theorem5_4",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_D1_ArtinReciprocity",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_D2_GlobalUnitness",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_E1_AbelianTowerGeneration",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_VIII_E2_MasterTheorem1_1",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IX_1_PrimitiveCylinder",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IX_2_MatchedProducts",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IX_3_SheetCorrection",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IX_4_OddSectionAndIncrements",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   },
+                   {
+                       "name":  "Hilbert12.Audit.audit_IX_5_ResidueTraceBridge",
+                       "axioms":  [
+                                      "Classical.choice",
+                                      "Quot.sound",
+                                      "propext"
+                                  ]
+                   }
+               ],
+    "file_sha256":  {
+                        "Hilbert12/Audit.lean":  "a489932ddb8d8546ff3b5a8cc8cfd569d67aca0f49fbb374feea23b09dd1a920",
+                        "Hilbert12/Bernoulli.lean":  "79f2721b68cc01c994a0b9a3b506309c6164636006fe47c67d6cced5082ad8d7",
+                        "Hilbert12/CoreConvSupport.lean":  "18b49281f5bc5aab9afa882bbf74d7be72e01883b01a614133fd14ae01600967",
+                        "Hilbert12/CoreExtremalDescent.lean":  "080d115c0e54c9d604e5164b76a2fb9940ca929fed5c55227fb5b5f8c838b421",
+                        "Hilbert12/CoreGaussAlgebraicity.lean":  "d7c71d933b856c7769ce27154937d2b148b05c69cfa5d377a650197d8e828be2",
+                        "Hilbert12/CoreMasterTheorem.lean":  "d7b0c1961b89d22a7a6082b29b26b00fb7c26e6892b2fa5f6a81cb0ebcd91418",
+                        "Hilbert12/CoreReciprocityUnit.lean":  "c85bbf4094cfa761ee72bc5018db41fd598a0dddc2005621510ec4548b311c53",
+                        "Hilbert12/CoreSpec.lean":  "52ef12635cc3fcd71874dd1ec5671b9da1e7917a06416b4224cf2be37b79e4f3",
+                        "Hilbert12/CylinderGeometry.lean":  "f2aa772cb42a8286cfe01bc75ff6a80bbc365f82a2a70ca599d412a4cb89f334",
+                        "Hilbert12/CylinderSpec.lean":  "1ec5516fd1f2c6655ed6c1f6aaf37d189c285b91e5b7a2b26b7e2a3f1c5704bb",
+                        "Hilbert12/EliminationCerts.lean":  "c44a9966faf5200649d692b832e1b8d2e870ea0210a3d2f9a93ffc31aa1e8314",
+                        "Hilbert12/GateBObstructions.lean":  "5e45ea0f9c0b80fb0ca76f18ce81c57b3c1c6581e7db5ebff48f206ebbaf05c3",
+                        "Hilbert12/GeneralPhase7.lean":  "ad8afeb2b3d6fd5778e664a1c33b77fda90fddc616ae531598196d2eeda768b4",
+                        "Hilbert12/KroneckerRigidity.lean":  "abb438e0f7edeb15e9feb11fdb163562ef1741eb63bbcd0907b0aed59ad4eb1e",
+                        "Hilbert12/NonCyclotomic.lean":  "e341bf8b4e6f2675eae0fe709e1c997a71cc75e79a10a703fa92d244d9b0d64e",
+                        "Hilbert12/Proofs.lean":  "3c266e8c38e6ee416a87799bdfefe3abeb33a13852c27930a33a92e487940fb0",
+                        "Hilbert12/ResidueTraceAlgebra.lean":  "7b9473fb0a2bf3f4fcd723b0bc8985d6fd7eb9c57bb528ac5911f678d2319f56",
+                        "Hilbert12/Smoothing.lean":  "16889700553beda54eef5f9816b85d52e57f8afadca2a109527786addb81019a",
+                        "Hilbert12/Spec.lean":  "4f58ea5d8a533ffc9a1274d5754b6186c329bdbdbe01b5398a374d171882d02d",
+                        "Hilbert12/TraceSpec.lean":  "199b23c31198f21fe64299981058095355b66fc02848fe2e064d8513754d9dde",
+                        "Hilbert12.lean":  "907de3406119597248587fb9f48886873257d5b5e592d52ac5e247c8e7f3382b"
+                    }
+}

@@ -1,0 +1,2944 @@
+\section{Introduction and main results}\label{sec:intro}
+
+The explicit construction of abelian extensions of a number field
+requires both a source of algebraic numbers and a description of the
+action of reciprocity on their individual values.  For a cubic field
+with one real place, the elliptic gamma function supplies a natural
+candidate for such a construction.  Its transformation laws involve
+exponentials of cubic Bernoulli polynomials, whereas the logarithms of
+its suitably smoothed values admit an interpretation in terms of
+partial zeta functions.  The passage from these analytic identities to
+individual algebraic values is the subject of this article.
+
+The arithmetic setting belongs to the rank-one Stark problem
+\cite{Tate,Das,DG}.  The work of Dummit, Tangedal and van Wamelen
+\cite{DTvW} and of Ren and Sczech \cite{RS} provides important precedents
+for complex cubic fields.  On the analytic side, the transformation
+theory of the elliptic gamma function was developed by Felder and
+Varchenko \cite{FV} and given a geometric formulation by Felder,
+Henriques, Rossi and Zhu \cite{FHRZ}.  We use the elliptic gamma
+construction of Bergeron, Charollois and Garc\'{\i}a \cite{BCG}.
+Their logarithmic formula enters the proof of generation of the
+abelian tower.  The proof of algebraicity and the determination of
+the arithmetic Artin action proceed independently of that formula.
+
+Independence of the admissible element in the
+Bergeron--Charollois--Garc\'{\i}a construction is established by
+Gray \cite[Theorem~A]{Gray} under an additional discriminant
+condition and by Zhang \cite[Proposition~5.3 and Remark~5.4]{Zhang}
+under the hypotheses stated there; Gray \cite{Gray} also studies
+cocycle relations among elliptic gamma values, and Zhang
+\cite{Zhang} studies Stark units over complex cubic fields in the
+setting of cyclotomic Iwasawa theory.  Morain develops geometric
+families of multiple elliptic gamma functions and their congruence
+symmetries \cite{MorI,MorII}, with applications to higher elliptic
+units and their explicit computation \cite{MorIII,MorComp}.  The
+real quadratic precedents include the work of Radchenko and Wheeler
+on finite quantum dilogarithms and reciprocity laws \cite{RW,Recip}
+and that of Garoufalidis, Radchenko and Wheeler on traces of quantum
+modular cocycles \cite{GRW}.  For the elliptic hypergeometric
+background to elliptic beta integrals and determinant evaluations,
+see Spiridonov \cite{Spiridonov}.  The new local step for the cubic
+family considered here is a translation congruence at the original
+power of the ray unit, obtained from an indexed finite-sheet residue
+trace and uniform dyadic descent.
+
+\subsection{Arithmetic conventions}
+
+Let $k$ be a cubic number field of signature $(1,1)$, with maximal
+order $\OO$ and discriminant $\Delta_k$.  Write $\sigR$ for its real
+embedding and fix a nonreal embedding $\iota\colon k\hookrightarrow\C$.
+We identify $k$ with its image under $\iota$ whenever an element of
+$k$ occurs in a complex analytic expression.  For $x\in k$ put
+$x_R=\sigR(x)$.  We orient
+\[
+ k_{\R}=k\otimes_{\Q}\R\simeq\R\times\C
+\]
+by the real coordinate followed by the real and imaginary coordinates
+of the complex factor, and denote the real idempotent by $\eR$.
+Throughout,
+\[
+ \ee(z)=\exp(2\pi\ii z),\qquad
+ \ee(k)=\{\ee(x):x\in k\}.
+\]
+For a proposition $P$, the Iverson bracket
+$\iverson{P}\in\{0,1\}$ is $1$ if $P$ is true and $0$ otherwise.
+
+For a nonzero proper integral ideal $\ff$ put
+\[
+ H_{\ff}=k^+(\ff),\qquad
+ \raygroup=\Gal(H_{\ff}/k)\simeq\Cl_k^+(\ff).
+\]
+The modulus includes the real place.  We use arithmetic Frobenius in
+the Artin map and write $\sigma_g$ for the automorphism corresponding
+to $g\in\raygroup$.  Let $j\in\raygroup$ denote real inertia, allowing
+$j=1$.  The positive ray units form an infinite cyclic group.  Write
+$u=u_{\ff}$ for its real-contracting generator and put
+\[
+ 0<u_R<1,\qquad R=u^{-1},\qquad
+ k_2=\ord_{(\OO/2\OO)^\times}(u).
+\]
+Thus $R$ is real-expanding.  We use the terms real-contracting and
+real-expanding for positive elements whose real images belong to
+$(0,1)$ and $(1,\infty)$, respectively.
+
+For $g=[\fd]\in\raygroup$ choose an integral ideal $\fd$ prime to
+$\ff$, and put $L_g=\ff\fd^{-1}$.  A smoothing prime $\fs$ is
+\emph{admissible} at $\ff$ if
+\[
+ \Nm\fs=p,\qquad p\ \text{is a rational prime},\qquad
+ p\nmid 6\Nm\ff.
+\]
+In particular, $\fs$ has absolute degree one.  The family considered
+below is the quotient \eqref{eq:phys-family} of two elliptic gamma
+products on $L_g$ and $\fs^{-1}L_g$, evaluated at the class of $-1$
+along a common generating path closed by $R$.  The ordered boundary
+convention and the choice of primitive periods are part of its
+definition.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $k$, $\ff$ and $\fs$ be as above.  The prescription
+\eqref{eq:phys-family} is independent of the representative of the
+narrow ray class and of the generating path.  It gives a family of
+nonzero algebraic numbers satisfying
+\begin{equation}
+ \tag{E}
+ F_{\ff,\fs}\in(\Qbar^\times)^{\raygroup},
+ \qquad
+ F_{\ff,\fs}(jg)=F_{\ff,\fs}(g)^{-1}.
+\end{equation}
+The following local assertions hold with the explicit exclusion
+integer $\calE_{\ff}(P)$ of \eqref{eq:excl-mod}.
+
+Let $q$ be a rational prime of splitting type $(1,2)$ in $k$, and
+let $\fb$ be its degree-one prime.  If $q\nmid\calE_{\ff}(p)$, then
+for every finite extension $E_0/k$ containing the tuple
+$F_{\ff,\fs}$ and every prime $\fB$ of $E_0$ above $\fb$, one has
+\begin{equation}
+ \tag{F}
+ \begin{aligned}
+ F_{\ff,\fs}(g)&\in\OO_{E_0,\fB}^{\times},\\
+ F_{\ff,\fs}(g)^q
+   &\equiv F_{\ff,\fs}(g[\fb])\pmod{\fB}
+ \end{aligned}
+ \qquad(g\in\raygroup).
+\end{equation}
+Independently, if $q\nmid\calE_{\ff}(1)$, then for every finite
+extension $E_0/k$ containing the diagonal tuple $F_{\ff,\fb}$ and
+every prime $\fB\mid\fb$ of $E_0$,
+\begin{equation}
+ \tag{U}
+ F_{\ff,\fb}(g)\equiv1\pmod{\fB}
+ \qquad(g\in\raygroup).
+\end{equation}
+
+The individual values belong to the narrow ray field and satisfy
+arithmetic Artin reciprocity,
+\begin{equation}
+ \tag{AR}
+ \begin{aligned}
+ F_{\ff,\fs}(1)&\in H_{\ff}^{\times},\\
+ F_{\ff,\fs}(g)&=\sigma_g F_{\ff,\fs}(1).
+ \end{aligned}
+\end{equation}
+Moreover, every $F_{\ff,\fs}(g)$ belongs to
+$\OO_{H_{\ff}}^\times$, including at the finite primes ramified in
+$H_{\ff}/k$.
+
+As the finite modulus and the admissible smoothing vary, the identity
+coordinates generate the maximal abelian extension,
+\begin{equation}
+ \tag{G}
+ \begin{aligned}
+ k^{\mathrm{ab}}
+   &=k\bigl(F_{\ff,\fs}(1):
+       0\ne\ff\subsetneq\OO,\ \fs\text{ admissible at }\ff\bigr).
+ \end{aligned}
+\end{equation}
+
+Finally, fix $\ff$, write $H=H_{\ff}$ and $w=|\mu(H)|$.  There exist
+admissible primes $\fp_i$ in the identity ray class, with pairwise
+distinct rational norms $p_i$, and integers $m_i$ such that
+\[
+ \sum_i m_i(p_i-1)=w.
+\]
+Form the coordinatewise product
+\[
+ Y=\prod_i F_{\ff,\fp_i}^{m_i}.
+\]
+For every $z$ satisfying $z^w=Y(1)$, the extension $K_*=H(z)$ is
+abelian over $k$.  Every admissible smoothing prime $\fp$ is
+unramified in $K_*/k$, and
+\begin{equation}
+ \tag{K}
+ F_{\ff,\fp}(g)
+   =\sigma_g\left(
+       \frac{z^{\Nm\fp}}{\Fr_{\fp,K_*}z}
+     \right).
+\end{equation}
+The quotient in parentheses belongs to $H^\times$ and is independent
+of the choice of the $w$-th root $z$.
+\end{theorem}
+
+\begin{remark}[Normalization scope]\label{rem:scope}
+All unconditional assertions in this article concern the explicit
+physical normalization \eqref{eq:phys-family}.  In particular, the
+order of the two lattices in the quotient, the real direction of the
+closing unit, the boundary convention and the common path are fixed.
+Identifying this family with a historical numerical implementation
+whose conventions were left unspecified requires a separate
+comparison.  The same qualification applies to independently chosen
+sections of radical constructions.
+
+For the explicitly normalized physical family
+\eqref{eq:phys-family} at admissible degree-one smoothing primes
+$\fs$ of norm $p\nmid6\Nm\ff$, Theorem~\ref{thm:main} settles the
+algebraicity, global unitness and arithmetic Artin reciprocity
+assertions of the conjecture in \cite[Section~2.3]{BCG}, which
+assumes nontrivial real inertia.  The theorem also covers the
+case $j=1$, in which \textup{(E)} and \textup{(K)} force
+$F_{\ff,\fp}(g)=1$ for every admissible $\fp$ and every $g$.
+\end{remark}
+
+\subsection{The local argument}
+
+The principal difficulty is that a translation by a class of order
+$q$ must be controlled before the analytic values are known to be
+algebraic.  We work with arbitrary valuations of $\C$ extending the
+valuation at $\fb$.  For
+\[
+ d=\ord_{(\OO/\fb)^\times}(u),\qquad a=u^d,
+\]
+we prove the original-power local translation assertion
+\[
+ \frac{J_L(s+h;\scrQ)}{J_L(s;\scrQ)}
+ \in1+\fm_v
+\]
+for every fractional $\OO$-ideal $L$, every $a$-fixed class $s$,
+every $h\in\fb^{-1}L/L$ and every $\fb$-generating path $\scrQ$
+closed by $a^{-1}$.  In particular, the conclusion holds for the
+actual exponent $d$, irrespective of the order of $u$ modulo $2\OO$.
+
+The proof begins with a finite covering of a cylinder associated to
+a primitive edge.  A residue identity on this covering retains the
+multipliers of both complementary arguments.  When a sampling point
+belongs to the divisor of the auxiliary elliptic function, its
+contribution also contains a derivative factor.  These factors are
+essential for the identity at all target classes.
+
+After a uniform scaling, the residue identity gives a convolution
+square equal to zero in the group algebra of the full fixed-point
+group.  Its $q$-primary part can have arbitrarily large exponent.
+A support estimate on each coset of its order-$q$ subgroup, combined
+with refinement of the underlying ideal, rules out a nonzero extremal
+valuation.  We first carry out this descent for paired dyadic
+translations.  A second application of the convolution identity,
+this time to a function and its pointwise reciprocal, gives the
+original-power congruence.
+
+Sections~\ref{sec:setup}--\ref{sec:local-trans} establish the local
+theory and algebraicity.  Section~\ref{sec:global} obtains
+\textup{(AR)}, proves global unitness and treats the effective
+conductor of a stable shifted product.  Section~\ref{sec:kummer}
+proves \textup{(G)} and \textup{(K)}.  The arithmetic models,
+phase calculations and structural obstructions occupy
+Sections~\ref{sec:models}--\ref{sec:obstructions}.
+Section~\ref{sec:verification} describes the formal and computational
+verifications.
+
+\section{Physical normalization, generating paths, and admissible smoothing}
+\label{sec:setup}
+
+We fix the boundary conventions for the wedge products and prove
+that smoothing cancels the triangle multipliers.  A finite covering
+of the cylinder then allows us to compare paired edge products even
+when individual factors have zeros or poles.
+
+\subsection{Oriented wedges}
+
+A row is a nonzero rational linear form on $k$, taken up to positive
+rational scaling.  On a full lattice $L\subset k$ we use the
+representative primitive on $L$, so that $C(L)=\Z$.  When a rational
+path is used on several lattices, this convention is applied on each
+lattice separately.  For $x\in k^\times$ the right action on rows is
+\[
+ (Cx)(v)=C(xv).
+\]
+In particular, the contragredient action associated with
+multiplication by the real-contracting unit $u$ sends $C$ to
+$Cu^{-1}=CR$.
+
+Let $C,D$ be independent rows with
+$C(\eR),D(\eR)<0$.  Their common kernel has a primitive generator
+$\gamma\in L$, oriented so that $(C,D,E)$ is positive whenever
+$E(\gamma)>0$.  For $s\in k/L$ define
+\begin{equation}\label{eq:wedge-product}
+ J^L_{C,D}(s)=
+ \frac{\displaystyle
+   \prod_{\substack{v\in(s+L)/\Z\gamma\\
+                    Cv>0,\ Dv\leq0}}
+           (1-\ee(-v/\gamma))}
+      {\displaystyle
+   \prod_{\substack{v\in(s+L)/\Z\gamma\\
+                    Cv\leq0,\ Dv>0}}
+           (1-\ee(v/\gamma))}.
+\end{equation}
+Here and below $Cv$ denotes $C(v)$.  We set $J^L_{C,C}=1$.  For a
+path $\scrP=(C_0,\ldots,C_n)$ in the open half-space
+$C(\eR)<0$, let
+\[
+ J_L(s;\scrP)=\prod_{i=0}^{n-1}J^L_{C_i,C_{i+1}}(s).
+\]
+The reversed path is denoted by $\scrP^{-1}$, and $\scrP x$ denotes
+the path obtained by applying the right action of $x$ to every row.
+
+Suppose $M/L$ is cyclic of order $N$.  An edge is
+\emph{generating for $M/L$} if its primitive axis on $L$ satisfies
+\[
+ M=L+\Z\gamma/N.
+\]
+A path is generating if every nontrivial edge is generating.  For a
+prime ideal $\fs$ of norm $p$ we call such a path
+$\fs$-generating when $M=\fs^{-1}L$.  Equivalently, its nontrivial
+edges have primitive axes whose reductions span the line
+$p\fs^{-1}L/pL$ in $L/pL$.
+
+For an admissible smoothing $\fs$ and a path
+$\scrP\colon C\to CR$ generating for
+$\fs^{-1}L_g/L_g$, the physical family is
+\begin{equation}\label{eq:phys-family}
+ \boxed{\displaystyle
+ F_{\ff,\fs}(g)=
+ \frac{J_{\fs^{-1}L_g}(-1;\scrP)}
+      {J_{L_g}(-1;\scrP)^p}.}
+\end{equation}
+The two products always use the same rational path.  In a rectangular
+description the pure boundary periods are primitive, and the
+denominator cell is $[0,1)\times(0,1]$.  For a rectangle with
+larger periods, we include all its constituent lattice cosets,
+thereby recovering the primitive-period value by absolute
+convergence.
+
+For later use, define the positive integer
+\begin{equation}\label{eq:excl-mod}
+ \boxed{\displaystyle
+ \calE_{\ff}(P)=
+ 6P\,\Nm\ff\,k_2\,|\Delta_k|\,
+ \bigl|\disc(\Z[u^{2k_2}])\bigr|.}
+\end{equation}
+The unit $u^{2k_2}$ is nonrational, since its real image is strictly
+between zero and one.  It therefore generates the cubic field, and
+the discriminant in \eqref{eq:excl-mod} is nonzero.
+
+\begin{proposition}[Wedge identities]\label{prop:wedge}
+The products \eqref{eq:wedge-product} converge absolutely and are
+finite and nonzero.  Reversal inverts an edge.  For $b\in k^\times$
+with $b_R>0$ one has
+\begin{equation}\label{eq:cov}
+ J_L(s;\scrP b)=J_{bL}(bs;\scrP).
+\end{equation}
+For full lattices $L\subset M$,
+\begin{equation}\label{eq:refinement}
+ J_M(s;\scrP)=\prod_{v\in M/L}J_L(s+v;\scrP).
+\end{equation}
+
+For an independent triangle of rows $(C_1,C_2,C_3)$ in the open
+half-space ($C_i(\eR)<0$ for all $i$), let $U_i$ be the primitive
+axis on $L$ annihilated by the other two rows, with $C_i(U_i)>0$,
+and put
+$\epsilon=\sgn\det(C_1,C_2,C_3)$.  For the representatives
+\[
+ \delta=\sum_{i=1}^3 x_iU_i\in s+L,\qquad 0<x_i\leq1,
+ \qquad
+ Z_\delta=\sum_{i=1}^3(x_i-\tfrac12)U_i,
+\]
+the product around the triangle is $\ee(\mathcal T_L(s))$, where
+\begin{equation}\label{eq:triangle}
+ \mathcal T_L(s)=
+ \epsilon\sum_\delta
+ \frac{Z_\delta^3-\tfrac14 Z_\delta\sum_i U_i^2}
+      {6U_1U_2U_3}.
+\end{equation}
+A dependent triangle has product one.  Formula \eqref{eq:triangle}
+also holds with positive integral multiples of the axes when the
+complete set of rectangular cosets is used.
+
+If $h$ has additive order $N$ modulo $L$ and the three edges are
+generating for $(L+\Z h)/L$, then
+\begin{equation}\label{eq:displacement-triangle}
+ \mathcal T_L(s+h)-\mathcal T_L(s)\in N^{-3}\Z.
+\end{equation}
+For a prime enlargement $M/L$ of order $p\geq5$ and a generating
+triangle one has
+\begin{equation}\label{eq:smoothed-triangle}
+ \ee\bigl(\mathcal T_M(s)-p\mathcal T_L(s)\bigr)=1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the trace pairing every rational row is of the form
+$v\mapsto\Tr_{k/\Q}(cv)$ for some $c\in k^\times$.  Its value on
+$\eR$ is $c_R\ne0$.  For $v,w\in k_{\R}$ our orientation gives
+\[
+ \det(v,w,\eR)=-\Im(v\overline w),
+\]
+where the expression on the right uses the complex coordinates.
+
+Choose vectors $U,V$ with $D(U)=C(V)=0$ and
+$C(U),D(V)>0$, so that $(U,V,\gamma)$ is positive.  Since
+$C(\eR),D(\eR)<0$, expansion in this basis gives
+\[
+ \det(U,\gamma,\eR)>0,\qquad
+ \det(V,\gamma,\eR)<0.
+\]
+It follows that both $-U/\gamma$ and $V/\gamma$ have positive
+imaginary part.  We may take $U,V$ in the lattice.  Splitting the
+projected lattice into its finitely many cosets modulo the rectangle
+generated by the two pure directions reduces each product to
+convergent double products with these periods.  The sum of the
+absolute values of the exponential terms is bounded on each coset
+by a product of geometric series, apart from finitely many initial
+terms.  A zero factor would give $v/\gamma\in\Z$, hence
+$Cv=Dv=0$, contrary to the strict inequality in the corresponding
+sector.
+
+Interchanging $C$ and $D$ reverses the orientation of $\gamma$ and
+interchanges the two products.  Multiplication by $b$ has positive
+real determinant $b_R|b|^2$ when $b_R>0$.  It carries primitive
+axes and their oriented sectors to the corresponding axes and sectors
+on $bL$, proving \eqref{eq:cov}.
+
+For \eqref{eq:refinement}, let the primitive axes of an edge on $L$
+and $M$ be $\gamma_L$ and $\gamma_M$, respectively, and write
+$\gamma_L=b\gamma_M$ with $b\in\Z_{>0}$.  The disjoint union of
+the shifted $L$-cosets is $s+M$.  Each class modulo $\Z\gamma_M$
+splits into $b$ classes modulo $\Z\gamma_L$, all in the same sector.
+Their factors combine by
+\[
+ \prod_{i=0}^{b-1}(1-X\ee(i/b))=1-X^b.
+\]
+The same identity applies to the numerator with the opposite signs.
+This proves refinement edge by edge.
+
+We next establish the triangle identity.  First suppose that
+$\epsilon=1$.  For a cyclic permutation $(i,j,k)$ of $(1,2,3)$
+the periods and the argument of the rectangular product at the edge
+$(C_i,C_j)$ are
+\[
+ S_{ik}=-U_i/U_k,\qquad T_{jk}=U_j/U_k,\qquad
+ z_{ijk}=(\delta-U_i)/U_k.
+\]
+The denominator cell is obtained from $0<x_i,x_j\leq1$ by replacing
+$x_i$ by $1-x_i$ in the negative $U_i$ direction.  Thus its two
+coordinates belong to $[0,1)\times(0,1]$.  The complementary
+numerator has argument $S_{ik}+T_{jk}-z_{ijk}$.  The upper-box
+representatives enumerate every coset modulo
+$\sum_i\Z U_i$ exactly once, including its possible translates along
+the axis.  In particular, no index of the rectangular sublattice is
+lost in passing to this description.
+
+The imaginary parts of $S_{ik}$ and $T_{jk}$ are positive by the
+orientation calculation above.  Moreover,
+$\det(U_i,U_j,\eR)\ne0$, since the coefficient of $U_k$ in $\eR$
+is $C_k(\eR)/C_k(U_k)\ne0$.  The two corresponding complex
+directions are therefore linearly independent over $\R$.  In
+particular, the three nonzero pole families in the following residue
+calculation are disjoint.
+
+For an upper-box point with all $x_i$ in the interior, consider
+\[
+ \frac{\exp(\delta v)}
+      {v\prod_{i=1}^3(\exp(U_iv)-1)}.
+\]
+There is a sequence of circles of radii tending to infinity that
+stay a fixed positive distance from all the pole radii
+$2\pi n/|U_i|$, $n\geq1$.  Indeed, the number of these radii in any
+interval of fixed length is bounded uniformly, so sufficiently short
+neighborhoods of them cannot exhaust every such interval.  On these
+circles the absolute value of the integrand is bounded by
+\[
+ \frac{C}{|v|}
+ \exp\left(-c\sum_i|\Re(U_iv)|\right)
+\]
+for some $c>0$.  Real-linear independence of two of the complex
+directions bounds the sum in the exponent below by a positive
+multiple of $|v|$.  The contour integrals consequently tend to zero.
+
+Pair the residues at $2\pi\ii n/U_k$ and $-2\pi\ii n/U_k$ for
+$n>0$.  Multiplication by $2\pi\ii$ gives the negative of
+\[
+ \frac{\ee(nz_{ijk})-
+       \ee(n(S_{ik}+T_{jk}-z_{ijk}))}
+      {n(1-\ee(nS_{ik}))(1-\ee(nT_{jk}))}.
+\]
+Summing over $n$ gives the negative logarithm of the corresponding
+rectangular gamma quotient, by the absolutely convergent logarithmic
+product expansion.  At zero the integrand is
+\[
+ \frac{\exp(Z_\delta v)}{v^4U_1U_2U_3}
+ \prod_i\frac{U_iv/2}{\sinh(U_iv/2)}.
+\]
+Since
+\[
+ \prod_i\frac{U_iv/2}{\sinh(U_iv/2)}
+   =1-\frac{v^2}{24}\sum_iU_i^2+O(v^4),
+\]
+the residue at zero is precisely
+\[
+ \frac{Z_\delta^3-\tfrac14 Z_\delta\sum_iU_i^2}
+      {6U_1U_2U_3}.
+\]
+The residue theorem, followed by exponentiation and multiplication
+over $\delta$, proves \eqref{eq:triangle} when $\epsilon=1$.
+Reversing the cyclic orientation gives the factor $\epsilon$ in
+general.
+
+The upper faces follow by continuity from the interior.  In the
+chosen cell the two complementary arguments retain positive
+imaginary parts at these faces, so the limiting products are the
+prescribed ones.  For dependent rows all independent pairs have the
+same unoriented axis.  Order the row directions in their common open
+half-plane.  Partitioning a sector at the intermediate row gives
+the product of the two successive sectors, with the weak and strict
+inequalities assigning every boundary to exactly one factor.
+Reversal then gives product one around the triangle.  If an axis is
+replaced by a positive multiple, splitting the axis classes and using
+the cyclotomic product above recovers the primitive product.  The
+other rectangular directions can likewise be subdivided provided
+all cosets are retained.
+
+Let now $M=L+\Z h$, and choose an additive quotient map
+$\ell\colon M\to\Z/N$ with kernel $L$ and $\ell(h)=1$.
+On a generating triangle let $V_i$ be its positive primitive axes
+on $M$.  The corresponding primitive axes on $L$ are $NV_i$, and
+$b_i=\ell(V_i)$ is a unit modulo $N$ for each $i$.  For every
+upper-box representative $\delta$ of $s+M$ with periods $V_i$,
+the subdivision of the box with periods $NV_i$ consists of
+\[
+ \delta+iV_1+jV_2+kV_3,\qquad 0\leq i,j,k<N.
+\]
+The representatives for either of the two shifts $s$ and $s+h$
+are selected by an affine plane
+\begin{equation}\label{eq:affine-plane}
+ b_1i+b_2j+b_3k\equiv c\pmod N,
+ \qquad (b_i,N)=1,
+\end{equation}
+with the two constants differing by one.  More explicitly, they are
+$-\ell(\delta-s)$ and $1-\ell(\delta-s)$.
+
+Every projection of this plane onto two coordinates is bijective.
+The sums of all monomials involving at most two of the indices
+therefore agree for the two constants.  In the centered cubic
+\eqref{eq:triangle} the coefficient of $ijk$ is
+\[
+ \epsilon\frac{6V_1V_2V_3}{6N^3V_1V_2V_3}
+   =\frac{\epsilon}{N^3}.
+\]
+The remaining difference is an integral multiple of this coefficient,
+which proves \eqref{eq:displacement-triangle}.
+
+For the prime smoothing, take $N=p$ and solve
+\eqref{eq:affine-plane} for the last coordinate.  Write $[x]_p$ for
+the least nonnegative residue modulo $p$, and put
+\[
+ \begin{aligned}
+ M(c)&=\sum_{i,j=0}^{p-1}ij[\alpha i+\beta j+c]_p,\\
+ S_1&=\sum_{i=0}^{p-1}i=\frac{p(p-1)}2,
+ \end{aligned}
+\]
+where $\alpha,\beta$ are nonzero modulo $p$.  To compare the two
+lattices use the periods $pV_i$ on both, retaining every rectangular
+coset for $M$.  The sum for $M$ runs over the entire cube, whereas
+the sum for $L$ runs over the affine plane.  In the cube every
+two-coordinate fiber has $p$ elements, and in the plane it has one.
+Thus the cube and $p$ times the plane have equal contributions from
+all terms involving at most two coordinates.  Their remaining
+difference, up to the orientation sign, is
+\begin{equation}\label{eq:cube-plane}
+ \frac{S_1^3-pM(c)}{p^3}.
+\end{equation}
+
+For $p\geq5$ the first and second power sums vanish modulo $p$.
+Increasing $c$ by one gives
+\[
+ M(c+1)-M(c)
+   =S_1^2-p
+       \sum_{\substack{0\leq i,j<p\\
+                    \alpha i+\beta j+c\equiv-1\ (p)}}ij.
+\]
+On the line in the last sum, $j$ is an affine function of $i$
+modulo $p$.  The sum is therefore zero modulo $p$, and
+$M(c+1)-M(c)\equiv0\pmod{p^2}$.
+
+It remains to calculate $M(0)$.  On the homogeneous plane
+$k\equiv\alpha i+\beta j\pmod p$, the terms with $ijk=0$ contribute
+zero to $M(0)$.  Negation of all three nonzero coordinates permutes
+the remaining points and gives
+\[
+ 2M(0)\equiv
+ p\sum_{\substack{k\equiv\alpha i+\beta j\ (p)\\ijk\ne0}}
+       (ij+jk+ki)\pmod{p^2}.
+\]
+Each of the three sums on the right vanishes modulo $p$.  For
+example, the unrestricted sum of $ij$ is $S_1^2$, and removing the
+line $k=0$ subtracts a multiple of $\sum_i i^2$ modulo $p$.
+The other two sums follow by the bijectivity of the corresponding
+two-coordinate projections.  Hence $M(0)\equiv0\pmod{p^2}$, and
+the same holds for every $M(c)$.  Expression \eqref{eq:cube-plane}
+is integral, proving \eqref{eq:smoothed-triangle}.
+\end{proof}
+
+\subsection{Generating paths and their comparison}
+
+We give the path comparison in some detail because individual
+moving shifts will occur in the local argument.  Suppose that
+$M/L$ has prime order $p$.  A primitive row on $L$ is
+\emph{compatible} with the enlargement if its reduction modulo $p$
+annihilates $pM/pL$.  Equivalently, it is integral on $M$.  Its
+reduction is a nonzero vector in the two-dimensional annihilator of
+$pM/pL$, and hence determines a projective direction in that plane.
+Two compatible rows with distinct directions have a common kernel
+modulo $p$ equal to $pM/pL$.  Their primitive common axis on $L$
+reduces to a nonzero vector in this kernel, so the edge is generating.
+
+A generating edge whose endpoint directions coincide can be
+subdivided through a compatible row of a different direction.  All
+three edges of the resulting triangle are generating.  The Chinese
+remainder theorem supplies integral rows with any prescribed
+nonzero reductions at finitely many primes.  Adding a sufficiently
+large multiple of a row in the open half-space, with coefficient
+divisible by the prescribed moduli, places the lift in that
+half-space.  Dividing by its content preserves every prescribed
+projective direction, since the content is prime to those moduli.
+
+After the subdivisions just described, adjacent rows have different
+directions.  The graph with these vertices and with edges between
+distinct directions is a complete multipartite graph.  Its cycles
+are generated by triangles.  Indeed, a chord divides a cycle into
+shorter cycles, and a chordless cycle of length at least four must be
+an alternating four-cycle in two parts.  Such a four-cycle is filled
+by the four triangles through a vertex in a third part.  There are
+$p+1\geq3$ available directions.
+
+It follows from Proposition~\ref{prop:wedge} that the smoothed
+quotient
+\begin{equation}\label{eq:smoothing}
+ \mathcal S_{\fs,L}(s;\scrP)
+   =J_{\fs^{-1}L}(s;\scrP)J_L(s;\scrP)^{-p}
+\end{equation}
+is independent of the generating path with prescribed endpoints
+when $p\geq5$.  For a displacement $h$ of prime order $p$, two
+generating paths with the same endpoints give raw quotients
+\[
+ \frac{J_L(s+h;\scrP)}{J_L(s;\scrP)}
+\]
+differing by a $p$-primary root of unity, by
+\eqref{eq:displacement-triangle}.  The latter comparison also
+applies at $p=2$.
+
+For closing paths an additional comparison is needed.  Let a
+positive unit $b$ preserve the two lattices, and consider generating
+paths from $C$ to $Cb$ and from $D$ to $Db$.  Delete all trivial
+edges, whose factors are one.  If $b=1$, compare each remaining
+cycle with the constant path at its base vertex by the preceding
+argument.  An empty path contributes one even at an incompatible
+vertex, so no connector is needed in this case.
+
+Suppose $b\ne1$.  Since the only positive rational unit is one,
+$b$ generates the cubic field $k$.  Multiplication by $b$ has
+irreducible cubic characteristic polynomial over $\Q$, so its
+action on rows has no rational eigenvalue.  Thus $Cb\ne C$ and
+$Db\ne D$.  Once trivial edges are deleted, both paths retain a
+nontrivial first edge, so $C$ and $D$ are compatible.  Join $C$
+to $D$ by a generating path $\scrQ$, inserting an intermediate
+compatible row whose direction differs from both endpoint directions
+if necessary.  Since $b$ preserves both lattices, $\scrQ b$ is
+also generating.  Prepend $\scrQ$ to the second closing path and
+append the inverse of $\scrQ b$.  The connector contribution on $L$ is
+\[
+ \frac{J_L(s;\scrQ)}{J_L(s;\scrQ b)}
+   =\frac{J_L(s;\scrQ)}{J_L(bs;\scrQ)}
+\]
+by \eqref{eq:cov}.  It cancels for a fixed shift and, upon
+multiplication, for a complete orbit of shifts.  The same holds on
+the enlarged lattice.  For an individual moving shift we retain the
+prescribed path throughout.
+
+For the physical family, $u-1\in\ff\subset L_g$, and $R-1\in\ff$
+as well.  Thus $-1$ is fixed on both lattices, and multiplication by
+$R$ preserves the generating line.  Generating closing paths exist,
+since an intermediate direction can be chosen different from both
+endpoint directions.  If $\fd'=(y)\fd$ represents the same narrow
+class, then $y_R>0$ and $(y-1)\fd\subseteq\ff$.  In particular,
+$L'_g=y^{-1}L_g$ and $-y\equiv-1\pmod{L_g}$.  Positive homothety
+identifies the shifted lattices and their enlargements.
+Equation \eqref{eq:cov} and the preceding path comparison prove
+that \eqref{eq:phys-family} is well defined.
+
+\begin{corollary}[Real inertia]\label{cor:real-inertia}
+For every admissible smoothing and every narrow ray class,
+\begin{equation}\label{eq:inv}
+ F_{\ff,\fs}(jg)=F_{\ff,\fs}(g)^{-1}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $N$ be the additive order of $1$ modulo $L_g$.  Since
+$\ff\subset L_g$, this order divides $\Nm\ff$, and consequently
+$\gcd(p,N)=1$.  Minimality of $N$ gives
+\[
+ N\notin lL_g\qquad(l\mid N,\ l\ \text{prime}).
+\]
+Otherwise $N/l$ would belong to $L_g$.  At every such $l$ impose
+the additional condition that the chosen rows be nonzero on the
+class of $N$ in $L_g/lL_g$.  These conditions are disjoint from
+the smoothing prescription at $p$, so the Chinese remainder theorem
+realizes them simultaneously.  They are preserved by the terminal
+unit translation because $R-1\in L_g$.  A compatible primitive row
+on $L_g$ is also primitive on $\fs^{-1}L_g$, since it is integral
+there and already takes all integral values on $L_g$.
+
+It follows that neither shifted lattice at $1$ or $-1$ meets a
+boundary of any of the chosen sectors.  Indeed, a boundary would
+make the corresponding row integral at $1$, contrary to its
+nonvanishing on $N$ modulo a prime dividing $N$.  Here $N>1$,
+since $\ff$ is proper and $\fd$ is prime to $\ff$.
+A positive representative of the principal class defining real
+inertia can be chosen congruent to $-1$ modulo $\ff$.  Homothety
+therefore changes the physical shift from $-1$ to $1$.  Negation
+interchanges the numerator and denominator sectors in
+\eqref{eq:wedge-product}, with no boundary terms.  Applying this to
+both lattices proves \eqref{eq:inv}.
+\end{proof}
+
+\subsection{The primitive cylinder}
+
+Let $a$ be a real-contracting unit preserving a full lattice $L$.
+Choose a primitive axis $\gamma\in L$ and the primitive row $C$ in
+the negative half-space annihilating $\gamma$ and $a^{-1}\gamma$.
+Orient $\gamma$ by the ordered pair $(C,Ca^{-1})$.  We use complex
+coordinates divided by $\gamma$, so that
+\[
+ \Lambda=\gamma^{-1}L
+\]
+contains the primitive rational period $1$.  The two projected
+coordinates are given by $(-C,Ca^{-1})$ on $L$.
+
+\begin{proposition}[Primitive cylinder]\label{prop:cyl}
+There are primitive pure periods $S,T$, a positive integer $K$, and
+a unit $\lambda$ modulo $K$ such that
+\begin{equation}\label{eq:primitive-periods}
+ \begin{aligned}
+ \Lambda&=\Z+\Z S+\Z T+\Z w,\\
+ w&=(\lambda S+T)/K.
+ \end{aligned}
+\end{equation}
+The pure boundary lattices are $\Z+\Z S$ and $\Z+\Z T$.
+Writing $a^3+Aa^2+Ba-1=0$, there are integers
+$d_0,c,b,g_1,f_0,E$ satisfying
+\begin{equation}\label{eq:period-matrix}
+ \begin{aligned}
+ a&=d_0+cS,& aT&=b+g_1S,\\
+ aS&=f_0+ES-T,& E&=-A-d_0,\\
+ &&d_0g_1-bc&=1.
+ \end{aligned}
+\end{equation}
+In particular,
+\[
+ 0<\Im T=a_R\Im S<\Im S.
+\]
+
+Put $S_0=S/K$, $T_0=T/K$ and choose an integer $\nu$ with
+$\nu\lambda\equiv1\pmod K$.  When $K=1$ use $\lambda=\nu=1$.
+On
+\[
+ \mathscr X=(\C/\Z)\times\Z/K
+\]
+put
+\[
+ \begin{aligned}
+ \sigma&=(S_0,1),&\tau&=(T_0,-\lambda),\\
+ \delta&=\sigma-\tau,&\delta'&=\sigma+\tau.
+ \end{aligned}
+\]
+The two projections to $E_S=\C/(\Z+\Z S)$ given by
+\[
+ X(z,j)=z-jS_0,\qquad Y(z,j)=a(z+\nu jT_0)
+\]
+satisfy
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+ X(\sigma)&=0,&Y(\tau)&=0,\\
+ X(\tau)&=w,&Y(\sigma)&=-w.
+ \end{aligned}
+\end{equation}
+The class of $w$ in $E_S$ is nontorsion.
+
+On rational cylinder points, meaning $z\in k/\Z$, put
+$\pi(Z)=\gamma X(Z)\bmod L$.  Then $\gamma Y(Z)$ represents
+$a\pi(Z)$ modulo $L$, and
+\[
+ \ker\pi=\Z\sigma+\Z\tau.
+\]
+For $U$ in the horizontal set below, define
+\[
+ \begin{aligned}
+ \calH&=\{Z\in\mathscr X:X(Z)=Y(Z)\},\\
+ \calV_U&=\{W\in\mathscr X:X(W)+Y(W)=X(U)\}.
+ \end{aligned}
+\]
+All their points are rational cylinder points, and $\pi$ induces
+bijections
+\begin{equation}\label{eq:cylinder-quotients}
+ \begin{aligned}
+ \calH/\Z\delta
+   &\simeq G_a(L):=(a-1)^{-1}L/L,\\
+ \calV_U/\Z\delta'
+   &\simeq\{s\in k/L:(1+a)s=\pi(U)\}.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The image of $L$ under $(-C,Ca^{-1})$ is a sublattice of $\Z^2$
+whose projections onto both factors are surjective.  Primitivity
+of the two rows gives these surjections.  Let the intersections of
+the image with the coordinate axes have respective indices $K_1$
+and $K_2$ in the two copies of $\Z$.  The image modulo the two
+pure-coordinate subgroups is the graph of an isomorphism
+$\Z/K_2\simeq\Z/K_1$.  Indeed, each coordinate determines the
+other modulo its pure-coordinate subgroup, and both projections
+are surjective.  Hence $K_1=K_2=K$, and the isomorphism is given by
+multiplication by a unit $\lambda$ modulo $K$.
+
+Lift the pure vectors $(K,0)$ and $(0,K)$ to the periods $S,T$
+in the divided lattice, and lift the mixed vector $(\lambda,1)$.
+The difference between $K$ times the mixed lift and $\lambda S+T$
+is an integral multiple of the rational period.  Adjusting a pure
+lift by that period gives \eqref{eq:primitive-periods}.  The
+description of the coordinate kernels proves the assertions about
+the two pure boundaries.  The elements $1,S,T$ are linearly
+independent over $\Q$, as is already seen by projection to the
+two pure directions and then to the axis.
+
+The pure $T$-plane is the kernel of $C$ and the pure $S$-plane is
+the kernel of $Ca^{-1}$.  Multiplication by $a$ carries the first
+plane onto the second, including their primitive lattices.  Thus
+$a=d_0+cS$ and $aT=b+g_1S$ with integral coefficients.  Moreover,
+\[
+ (Ca^{-1})(aS)=C(S),
+\]
+where the row coordinates are understood before division by
+$\gamma$.  Since the pure $S$-coordinate is $K$ under $-C$, the
+$T$-coefficient of $aS$ is $-1$.  The difference $aS+T$ lies in
+the primitive pure $S$-plane, so $aS=f_0+ES-T$ with $f_0,E\in\Z$.
+
+In the basis $(1,S,T)$ the matrix of multiplication by $a$ is
+\[
+ \begin{pmatrix}
+ d_0&f_0&b\\
+ c&E&g_1\\
+ 0&-1&0
+ \end{pmatrix}.
+\]
+Its trace is $-A$ and its determinant is
+$\Nm_{k/\Q}(a)=1$, since $a$ is a positive unit.  These give the
+remaining identities in \eqref{eq:period-matrix}.  In particular,
+\[
+ T=\frac{b+g_1S}{d_0+cS},\qquad
+ \Im T=\frac{\Im S}{|d_0+cS|^2}=a_R\Im S.
+\]
+The wedge orientation gives $\Im S>0$, and $0<a_R<1$ gives the
+strict inequalities.
+
+The first three relations in \eqref{eq:increments} follow by direct
+substitution, using $aT=b+g_1S$ and $K\mid1-\nu\lambda$ for
+$Y(\tau)=0$.  To verify the fourth, observe that
+\[
+ S_0+\nu T_0=\nu w+\frac{1-\nu\lambda}{K}S
+ \in\Lambda.
+\]
+Adding $w$ to $a(S_0+\nu T_0)$ cancels the $T$-coordinate by
+\eqref{eq:period-matrix}.  The result belongs to the primitive pure
+$S$-plane, which proves $Y(\sigma)=-w$ in $E_S$.  A nonzero
+integral multiple of $w$ cannot belong to $\Z+\Z S$, by the
+rational independence of $1,S,T$.
+
+Both projections are well defined on the cylinder.  Their
+difference after multiplication by the appropriate field element
+satisfies
+\[
+ Y(z,j)-aX(z,j)=aj(S_0+\nu T_0)\in\Lambda.
+\]
+Thus $\gamma Y(Z)$ represents $a\pi(Z)$.  If $\pi(Z)=0$, the
+class $X(Z)$ is an integral multiple of $w$ in $E_S$ by
+\eqref{eq:primitive-periods}.  Subtracting an appropriate multiple
+of $\tau$ makes $X$ zero, after which the point is a multiple of
+$\sigma$.  This proves the kernel assertion.
+
+The equations defining $\calH$ and $\calV_U$ have nonzero linear
+coefficients $1-a$ and $1+a$ in the complex coordinate.  All their
+periods and constant terms belong to $k$, so their solutions are
+rational.  A lift of an $a$-fixed class has $X-Y$ equal to an
+integral multiple of $w$ in $E_S$.  Translation by a multiple of
+$\tau$ removes that discrepancy.  On the kernel of $\pi$, the
+increment of $X-Y$ under $m\sigma+n\tau$ is $(m+n)w$, whence the
+remaining freedom is $\Z\delta$.  For the vertical equation the
+same lifting procedure applies to $X+Y-X(U)$, and its increment
+on the kernel is $(n-m)w$.  The remaining freedom is
+$\Z\delta'$.  Nontorsion of $w$ gives both assertions of
+\eqref{eq:cylinder-quotients}.
+\end{proof}
+
+When several units are under consideration, a subscript $A$ on
+$\sigma$ or $\tau$ refers to the cylinder constructed for the unit
+$A$.  Our horizontal and vertical translations for the present
+cylinder are respectively $\delta$ and $\delta'$.
+
+\subsection{The gamma and theta functions on the cylinder}
+
+For $T'$ in the upper half-plane put
+\[
+ \begin{aligned}
+ \theta_{T'}(z)
+   &=\prod_{m\geq0}
+       (1-\ee(z+mT'))(1-\ee(-z+(m+1)T')),\\
+ P_0(T')&=\prod_{n\geq1}(1-\ee(nT')).
+ \end{aligned}
+\]
+We use this convention for both $\theta_S$ and $\theta_T$.  For an
+integer $j$ let $[j]_K$ denote its least nonnegative residue modulo
+$K$, with $[j]_1=0$.  Define the meromorphic function
+\begin{equation}\label{eq:sheet-gamma}
+ \mathcal G(z,j)=
+ \frac{\displaystyle
+  \prod_{\substack{m,n\geq1\\m-\lambda n\equiv j\ (K)}}
+       (1-\ee(mS_0+nT_0-z))}
+ {\displaystyle
+  \prod_{\substack{m,n\geq0\\m-\lambda n\equiv-j\ (K)}}
+       (1-\ee(mS_0+nT_0+z))}.
+\end{equation}
+The products converge normally away from their divisors.  The
+congruence condition records the sheet and must be retained even
+when the projected pure periods have a common index.
+
+Cancellation of the initial strips gives
+\begin{equation}\label{eq:gamma-strips}
+ \begin{aligned}
+ \frac{\mathcal G(Z+\tau)}{\mathcal G(Z)}
+   &=\theta_S(z+[-j]_KS_0),\\
+ \frac{\mathcal G(Z+\sigma)}{\mathcal G(Z)}
+   &=\theta_T(z+[\nu j]_KT_0),\\
+ \mathcal G(Z)\mathcal G(\sigma+\tau-Z)&=1.
+ \end{aligned}
+\end{equation}
+Reindexing the $n$-coordinate under translation by $\tau$ leaves
+denominator indices $m\ge 0$, $m\equiv -j\pmod K$, and complementary
+numerator indices $m>0$, $m\equiv j\pmod K$. These give the two
+factors of $\theta_S(z+[-j]_KS_0)$. Under translation by $\sigma$,
+the corresponding denominator and numerator indices satisfy
+$n\equiv \nu j$ and $n\equiv -\nu j\pmod K$, respectively.
+Subtracting one from both positive indices gives the reflection
+identity.  The poles of $\mathcal G$ are simple at
+\[
+ -m\sigma-n\tau\quad(m,n\geq0),
+\]
+and its zeros are simple at
+\[
+ m\sigma+n\tau\quad(m,n>0).
+\]
+Simplicity follows from the rational independence of $1,S,T$.
+
+For a rational point $Z=(z,j)$ there is a unique expression
+\begin{equation}\label{eq:period-coordinates}
+ z=z_{\Q}+\rho(Z)S_0+\tau_c(Z)T_0,\qquad
+ z_{\Q}\in\Q/\Z,\quad \rho(Z),\tau_c(Z)\in\Q.
+\end{equation}
+The functions $\rho$ and $\tau_c$ are additive.  In particular,
+$\rho(\delta)=1$, and $\rho$ is zero on the rational axis.  Put
+\[
+ \phi(Z)=\mathcal G(Z+\tau).
+\]
+By translation in $\ker\pi$ every rational point has a unique
+representative satisfying
+\begin{equation}\label{eq:ordered-representative}
+ 0\leq\rho(Z)<1,\qquad -1<\tau_c(Z)\leq0.
+\end{equation}
+For this representative,
+\begin{equation}\label{eq:phi-physical}
+ J^L_{C,Ca^{-1}}(\pi Z)=\phi(Z).
+\end{equation}
+Indeed, the points of the shifted lattice modulo the rational
+period have the form $z+iS_0+kT_0$ with
+$i-\lambda k\equiv-j\pmod K$.  The denominator sector in
+\eqref{eq:wedge-product} has precisely $i\geq0$, $k\geq1$ under
+\eqref{eq:ordered-representative}.  The complementary numerator
+sector has $i\leq-1$, $k\leq0$.  Substitution in
+\eqref{eq:sheet-gamma} at $Z+\tau$ gives these two sets of offsets,
+including the boundary indices.
+
+In the following local calculations write $J_L(s)$ for the
+one-edge value in the cylinder under consideration.  At the zero
+shift the two interior strips of $\mathcal G(\tau)$ cancel.  The
+remaining strips have periods $S$ and $T$, giving
+\begin{equation}\label{eq:zero-product}
+ J_L(0)=\frac{P_0(S)}{P_0(T)}.
+\end{equation}
+
+The theta translation law is
+\begin{equation}\label{eq:theta-translation}
+ \theta_S(y+m+nS)=
+ (-1)^n\ee\left(-ny-\frac{n(n-1)}2S\right)\theta_S(y)
+ \qquad(m,n\in\Z).
+\end{equation}
+The period matrix \eqref{eq:period-matrix} gives the transformation
+\begin{equation}\label{eq:theta-modular}
+ \begin{aligned}
+ \theta_T(y)
+   &=C_a\ee\left(\frac{(1-a)y+cay^2}{2}\right)\theta_S(ay),\\
+ C_a&=\frac{P_0(T)^2}{aP_0(S)^2}.
+ \end{aligned}
+\end{equation}
+To see this, multiplication by $a$ carries the lattice
+$\Z+\Z T$ isomorphically onto $\Z+\Z S$.  Thus the zeros on the two
+sides of the first equality, before insertion of the constant,
+agree with multiplicity.  Under $y\mapsto y+1$ and $y\mapsto y+T$,
+formula \eqref{eq:theta-translation} with the respective period
+vectors $(d_0,c)$ and $(b,g_1)$ gives the same multipliers as
+$\theta_T$.  The linear terms cancel using $a=d_0+cS$ and
+$caT-g_1a=-1$.  The constant signs follow from
+$d_0g_1-bc=1$.  The quotient is consequently an elliptic function
+without zeros or poles.  Since
+$\theta_{T'}'(0)=-2\pi\ii P_0(T')^2$, differentiation at zero
+gives the stated $C_a$.
+
+For completeness, the squared Dedekind eta transformation for the
+matrix
+$\left(\begin{smallmatrix}g_1&b\\c&d_0\end{smallmatrix}\right)$
+and the identity
+$\eta_{\mathrm D}(S)=\ee(S/24)P_0(S)$ give
+\[
+ C_a=\zeta\,\ee((S-T)/12),\qquad \zeta\in\mu_\infty.
+\]
+Thus $C_a=\ee(-\iota_a)$ for some $\iota_a\in k/\Z$, and
+\eqref{eq:zero-product} yields
+\begin{equation}\label{eq:zero-square}
+ J_L(0)^2=\frac{\ee(\iota_a)}{a}.
+\end{equation}
+
+\subsection{Matched products and joint germs}
+
+We call a displacement $h$ on the rational axis \emph{compatible}
+with the cylinder if
+\[
+ n=ch\in\Z,\qquad m=(d_0-1)h\in\Z.
+\]
+Here $h$ also denotes the point $(h,0)$ of $\mathscr X$ when no
+confusion can result.  Compatibility says that
+$ah=h+m+nS$, so $X(h)=Y(h)$ in $E_S$.  Substitution into
+\eqref{eq:theta-modular} and \eqref{eq:theta-translation} gives
+\begin{equation}\label{eq:compatible-theta}
+ \begin{aligned}
+ \frac{\theta_T(y+h)}{\theta_T(y)}
+   &=\kappa_h\frac{\theta_S(ay+h)}{\theta_S(ay)},\\
+ \kappa_h&=(-1)^n
+ \ee\left(\frac{(1-d_0)h+c(d_0-2)h^2}{2}\right).
+ \end{aligned}
+\end{equation}
+Indeed, the coefficient of $y$ in the exponent is $a(ch-n)$, and
+the coefficient of $S$ in the constant term is
+\[
+ \frac{-ch+c^2h^2-n(n-1)}2.
+\]
+Both are zero.  The remaining rational exponent is the one displayed
+in \eqref{eq:compatible-theta}, in particular $\kappa_h$ is a root
+of unity.
+
+\begin{proposition}[Matched products]\label{prop:matched}
+Suppose $P,Q$ are rational cylinder points satisfying
+\begin{equation}\label{eq:matching}
+ X(P)=Y(Q),\qquad Y(P)=X(Q).
+\end{equation}
+For $\alpha,\beta'\in\{1,-1\}$ the joint germ
+\[
+ \phi(P+\alpha\varepsilon)\phi(Q+\beta'\varepsilon)
+\]
+has a finite nonzero limit as $\varepsilon\to0$, where the
+perturbations are in the complex coordinate.  Its limit differs from
+$J_L(\pi P)J_L(\pi Q)$ by a multiplier in
+$\ee(k)\langle a\rangle$.
+
+If $h$ is a compatible rational displacement, the comparison of the
+joint germ quotient for $(P+h,Q+h)$ and $(P,Q)$ with the corresponding
+quotient of ordered physical products has multiplier in
+\begin{equation}\label{eq:germ-group}
+ \mu_\infty\langle a\rangle.
+\end{equation}
+In particular the conversion multiplier has valuation zero for
+every valuation of $\C$ extending a finite-place valuation of $k$.
+\end{proposition}
+
+\begin{proof}
+The two moves
+\begin{equation}\label{eq:matched-moves}
+ (P,Q)\longmapsto(P+\sigma,Q-\tau),\qquad
+ (P,Q)\longmapsto(P-\tau,Q+\sigma)
+\end{equation}
+preserve \eqref{eq:matching}, by \eqref{eq:increments}.  Comparing
+the $T$-coordinates in the two matching equations, and using the
+coefficient $-1$ of $T$ in $aS$, gives
+\[
+ \rho(P)=-\tau_c(Q),\qquad \rho(Q)=-\tau_c(P).
+\]
+The first move changes $\rho(P)$ by one and $\tau_c(Q)$ by minus
+one without changing the other two coordinates.  The second move
+makes the corresponding changes to $\rho(Q)$ and $\tau_c(P)$.
+Integral powers of the moves therefore place both arguments
+simultaneously in \eqref{eq:ordered-representative}.
+
+For the first move, the quotient of the two products of $\phi$ is
+a theta quotient $\theta_T(y)/\theta_S(x)$ by
+\eqref{eq:gamma-strips}, where $ay$ represents $Y(P)$ and $x$
+represents $X(Q)$.  The choice of lifts changes these arguments
+only by the indicated periods.  By matching,
+$ay=x+m_1+n_1S$ for integers $m_1,n_1$.  Applying
+\eqref{eq:theta-modular} and \eqref{eq:theta-translation} shows that
+the quotient away from the common zero is a product of $C_a$, a
+sign and an exponential of an element of $k$.  The second move has
+the same description with the two arguments interchanged.
+
+Use one parameter $\varepsilon$ throughout the finite sequence
+of moves.  At a forward step $r$ of the first kind, write
+$y_r,x_r$ for the arguments $y,x$ above.  The joint germ is
+multiplied by
+\[
+ \frac{\theta_T(y_r+\alpha\varepsilon)}
+      {\theta_S(x_r+\beta'\varepsilon)}
+ =
+ \frac{\theta_T(y_r+\alpha\varepsilon)}
+      {\theta_S(x_r+a\alpha\varepsilon)}
+ \frac{\theta_S(x_r+a\alpha\varepsilon)}
+      {\theta_S(x_r+\beta'\varepsilon)}.
+\]
+By the two theta laws just used, the first factor on the right
+has a finite nonzero limit in $\ee(k)$.  By simplicity of the
+theta zeros, the second has limit
+\[
+ \left(\frac{a\alpha}{\beta'}\right)^{
+       \iverson{x_r\in\Z+\Z S}}.
+\]
+For a forward move of the second kind, interchange $P$ with $Q$
+and $\alpha$ with $\beta'$.  For an inverse move, take the
+reciprocal of the corresponding forward factor.  Thus every
+step has a finite nonzero limit in $\ee(k)\langle a\rangle$.
+Taking the finite product of these limits counts each occurrence
+separately, including coincident zeros.  At the ordered endpoints
+both physical products are finite and nonzero by
+Proposition~\ref{prop:wedge}.  Reversing the finite sequence
+of moves proves the first assertion.
+
+For the quotient with the same compatible displacement on both
+arguments, use exactly the same sequence of moves, since the
+displacement changes neither of the period coordinates.  At a
+forward step $r$ of the first kind, write $ay_r=x_r+m_1+n_1S$
+with $m_1,n_1\in\Z$ depending on $r$.  For the first factor on
+the right, the displacement introduces the torsion multiplier
+$\kappa_h\ee(-n_1h)$, up to inversion, by
+\eqref{eq:compatible-theta} and \eqref{eq:theta-translation}.
+For the second factor, the exponent of $a\alpha/\beta'$ changes
+by
+\[
+ \iverson{x_r+h\in\Z+\Z S}-\iverson{x_r\in\Z+\Z S}.
+\]
+With the same interchange and inversion rules, the finite product
+therefore contributes only torsion factors and powers of $\pm a$.
+This proves \eqref{eq:germ-group} for the conversion multiplier.
+More explicitly, if $\Phi(P,Q)$ denotes the limit of the indicated
+joint germ, the assertion is
+\[
+ \frac{\Phi(P+h,Q+h)}{\Phi(P,Q)}
+ \left(
+ \frac{J_L(\pi P+\pi h)J_L(\pi Q+\pi h)}
+      {J_L(\pi P)J_L(\pi Q)}
+ \right)^{-1}
+ \in\mu_\infty\langle a\rangle.
+\]
+Every root of unity and the algebraic unit $a$ have valuation zero
+at any such prolongation.  This proves the last assertion.
+\end{proof}
+
+\section{Indexed finite-sheet traces and occupied-point derivatives}
+\label{sec:trace}
+
+We apply the residue theorem on the cylinder to a product with two
+complementary arguments.  The resulting trace retains the weight of
+each sheet and the derivative factors at zeros and poles of the
+elliptic multiplier.
+
+\subsection{Balanced pairs of indexed multisets}
+
+We continue with the primitive cylinder of
+Proposition~\ref{prop:cyl}.  The use of indexed occurrences is
+important when a diagonal lift is repeated.  Let
+$\mathbf A=(A_1,A_2)$ and $\mathbf B=(B_1,B_2)$ be two multisets of
+rational cylinder points with disjoint class supports under $\pi$.
+For each multiset $\mathbf C$ we require an involution $\varrho$
+of its two indices such that
+\begin{equation}\label{eq:indexed-matching}
+ X(C_i)=Y(C_{\varrho(i)}),\qquad
+ Y(C_i)=X(C_{\varrho(i)}).
+\end{equation}
+The involution is attached to the occurrences, so repeated points
+retain their multiplicities.
+
+We shall use the following two constructions.
+
+\smallskip
+\noindent\emph{Type I.}
+Suppose $(a-1)\gamma\in2L$ and put $\eta=(1/2,0)$ on the cylinder.
+For a class $t$ satisfying $a^2t=t$ modulo $L$, lift $t,at$ to a
+matched transposed pair $A_1,A_2$.  Such lifts exist because the
+two discrepancies in \eqref{eq:matching} for any initial lifts are
+integral multiples of $w$.  Translating the first lift by suitable
+multiples of $\sigma$ and $\tau$ removes the two discrepancies
+independently, by \eqref{eq:increments}.  If $at=t$, take a repeated
+diagonal lift from $\calH$.  Set
+\[
+ B_i=A_i+\eta\qquad(i=1,2).
+\]
+The dyadic condition and the primitive pure $S$-boundary give
+$X(\eta)=Y(\eta)$, so the transposition also matches the $B_i$.
+We exclude the case $at=t+\pi(\eta)$, in which the two physical
+pairs are interchanged and their quotient is one.  In every other
+case the two class supports are disjoint.
+
+\smallskip
+\noindent\emph{Type II.}
+Let $h=l/q$ be a compatible rational displacement, with $q$ an odd
+prime and $q\nmid l$.  Take
+\[
+ \mathbf A=(0,0),\qquad \mathbf B=(h,-h).
+\]
+The matching involution fixes each occurrence.  The reciprocal
+construction interchanges $\mathbf A$ and $\mathbf B$.
+
+\smallskip
+In either case put
+\[
+ G_0(Z)=\prod_{i=1}^2
+    \frac{\mathcal G(Z+A_i)}{\mathcal G(Z+B_i)}.
+\]
+We first describe the sheet weights needed for a pair of elliptic
+shift equations.
+
+\begin{lemma}[Sheet correction]\label{lem:sheet-correction}
+For each of the preceding constructions there are roots of unity
+$\xi_j$ indexed by $j\in\Z/K$, a root of unity $\beta$, and an
+elliptic function $p_0$ of degree two on $E_S$ such that
+$G(Z)=\xi_jG_0(Z)$ satisfies
+\begin{equation}\label{eq:balanced-shifts}
+ \begin{aligned}
+ G(Z+\tau)&=p_0(X(Z))G(Z),\\
+ G(Z+\sigma)&=\beta p_0(Y(Z))G(Z).
+ \end{aligned}
+\end{equation}
+For Type II one may take $\xi_j=1$ and
+\begin{equation}\label{eq:type-two-data}
+ \begin{aligned}
+ p_0(X)&=\frac{\theta_S(X)^2}
+             {\theta_S(X+h)\theta_S(X-h)},\\
+ \beta&=\ee(c(2-d_0)h^2).
+ \end{aligned}
+\end{equation}
+The reciprocal construction has the reciprocal elliptic function
+and multiplier.
+\end{lemma}
+
+\begin{proof}
+For Type I write $A_i=(z_i,j_i)$ and choose lifts
+\[
+ x_i=z_i+[-j_i]_KS_0
+\]
+of their first projections.  The initial elliptic quotient is
+\[
+ p(X)=\prod_{i=1}^2
+       \frac{\theta_S(X+x_i)}
+            {\theta_S(X+x_i+1/2)}.
+\]
+The two displacements have integral sum.  The translation law
+\eqref{eq:theta-translation} consequently makes $p$ doubly
+periodic.  Its divisor has two zeros and two poles counted with
+multiplicity, and disjointness of the class supports excludes
+cancellation between them.
+
+The lift of $X(Z+A_i)$ in the first equation of
+\eqref{eq:gamma-strips} differs from
+$z+[-j]_KS_0+x_i$ by the negative of
+\[
+ \left\lfloor\frac{[-j]_K+[-j_i]_K}{K}\right\rfloor S.
+\]
+The corresponding theta quotient therefore contributes a wrap sign.
+The $\tau$-multiplier of $G_0$ is $\alpha_jp(X(Z))$, with
+\[
+ \alpha_j=(-1)^{
+   \sum_i\left\lfloor([-j]_K+[-j_i]_K)/K\right\rfloor}.
+\]
+Choose $c_1$ and the weights by
+\begin{equation}\label{eq:sheet-weights}
+ c_1^K=\prod_{j\in\Z/K}\alpha_j,\qquad
+ \xi_0=1,\qquad
+ \xi_{j-\lambda}=c_1\xi_j/\alpha_j.
+\end{equation}
+Translation by $-\lambda$ is a single cycle of the sheets.  The
+first identity makes the recurrence consistent after a complete
+cycle, and all the weights are roots of unity.  This gives the
+first equation of \eqref{eq:balanced-shifts} with $p_0=c_1p$.
+
+For the $\sigma$-shift use the second equation of
+\eqref{eq:gamma-strips}.  The same wrap calculation for $T$ gives
+signs, and \eqref{eq:compatible-theta} with displacement $1/2$
+replaces the two $\theta_T$ quotients by $\theta_S$ quotients
+evaluated at the second projections.  The transformed arguments
+agree with the first-projection arguments after the matching
+transposition and integral period translations.  Each such period
+translation contributes a root of unity to the quotient because
+the displacement is rational.  Inserting $\xi_{j+1}/\xi_j$ has the
+same property.  Thus the second multiplier has the form
+$\beta_jp_0(Y(Z))$ for a sheet-dependent root of unity $\beta_j$.
+Compute $G(Z+\sigma+\tau)$ in the two orders.  Since
+$X(\sigma)=Y(\tau)=0$, commutation gives
+$\beta_{j-\lambda}=\beta_j$.  The single cycle of sheets makes
+this multiplier independent of $j$.
+
+For Type II the two opposite displacements have zero Abel sum.
+The wrap factors in the first shift cancel exactly, giving the
+elliptic function in \eqref{eq:type-two-data}.  In the second shift
+the variable-dependent exponential factors cancel, and the remaining
+constant is
+\[
+ (\kappa_h\kappa_{-h})^{-1}
+   =\ee(c(2-d_0)h^2).
+\]
+The same calculation with the multisets interchanged inverts both
+multipliers.  This proves the lemma.
+\end{proof}
+
+Put
+\[
+ G^\circ(Z)=G(Z+\tau),\qquad
+ \nu_X(Z)=\ord_{X(Z)}p_0.
+\]
+The order is signed, with a negative value at a pole.  A point is
+called occupied when its relevant projection belongs to the divisor
+of $p_0$.  On the horizontal set we have
+\begin{equation}\label{eq:horizontal-multiplier}
+ G^\circ(Z+\delta)=\beta a^{\nu_X(Z)}G^\circ(Z)
+ \qquad(Z\in\calH).
+\end{equation}
+Indeed, the two sides of \eqref{eq:balanced-shifts} give the
+quotient $\beta p_0(Y)/p_0(X)$.  At $X=Y$ the arguments have
+velocities $a$ and $1$, so the local quotient is
+$\beta a^{\nu_X(Z)}$, including at zeros and poles.  The coordinate
+$\rho$ in \eqref{eq:period-coordinates} and the divisor order
+$\nu_X$ play different roles throughout the proof.
+
+\subsection{The residue trace}
+
+Fix $U\in\calH$ and write $u_*=X(U)\in E_S$.  For each choice
+of $U$, fix a complex lift of $u_*$ and denote it by the same
+symbol when working in $\C$.  In formulas depending on a
+variable $Z$, abbreviate
+\[
+ \begin{aligned}
+ X&=X(Z),&Y&=Y(Z),\\
+ x&=p_0(X),&x'&=p_0(u_*-X),\\
+ y&=p_0(Y),&y'&=p_0(u_*-Y).
+ \end{aligned}
+\]
+Define the following meromorphic functions on the cylinder.
+\begin{equation}\label{eq:trace-amplitudes}
+ \begin{aligned}
+ M(Z)&=G(Z)G(U-Z),\\
+ A(Z)&=Mxy',& A'(Z)&=Mx'y,\\
+ B(Z)&=Mxy,& B'(Z)&=Mx'y'.
+ \end{aligned}
+\end{equation}
+In particular $M$ contains the product of sheet weights
+$\xi_j\xi_{j_U-j}$ when $U$ has sheet $j_U$.  Both weights remain
+present in the complementary product.  Substitution of
+\eqref{eq:balanced-shifts} gives
+\begin{equation}\label{eq:trace-translations}
+ \begin{aligned}
+ A(Z)&=B(Z-\sigma),\\
+ A'(Z)&=B(Z-\tau)=A(Z+\delta),\\
+ B'(Z)&=B(Z-\delta').
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}[Indexed finite-sheet trace]\label{thm:indexed-trace}
+For either construction of Lemma~\ref{lem:sheet-correction},
+including its reciprocal, and every target class in $G_a(L)$,
+there is a representative $U\in\calH$ of that class and an
+integer-valued winding function $I$ on the complement of a contour
+in $\mathscr X$, zero sufficiently low and one sufficiently high on
+each sheet, such that
+\begin{equation}\label{eq:indexed-trace}
+ \begin{aligned}
+ 0={}&\frac1{1-a}
+   \sum_{Z\in\calH}
+      \bigl(I(Z)-I(Z-\delta)\bigr)A(Z)\\
+ &+\frac1{1+a}
+   \sum_{W\in\calV_U}
+      \bigl(I(W+\delta')-I(W)\bigr)B(W).
+ \end{aligned}
+\end{equation}
+The sums have finite support.  The horizontal and vertical
+amplitudes are holomorphic and nonzero at their respective sampling
+points, with values
+\begin{equation}\label{eq:horizontal-sample}
+ A(Z)=a^{\ord_{u_*-X(Z)}p_0}
+       G^\circ(Z)G^\circ(U-Z)
+ \qquad(Z\in\calH)
+\end{equation}
+and
+\begin{equation}\label{eq:vertical-sample}
+ \begin{aligned}
+ B(W)={}&(-a)^{\ord_{Y(W)}p_0}\\
+ &{}\cdot\lim_{\varepsilon\to0}
+       G^\circ(W+\varepsilon)G^\circ(U-W-\varepsilon)
+ \qquad(W\in\calV_U).
+ \end{aligned}
+\end{equation}
+The limit in \eqref{eq:vertical-sample} is a joint germ.  The
+complementary factors in both formulas retain the sheet weights
+$\xi_{j-\lambda}$ and $\xi_{j_U-j-\lambda}$.
+\end{theorem}
+
+\begin{proof}
+We first verify the local meaning of the samples.  For any $Z$,
+as an identity of meromorphic functions,
+\[
+ G^\circ(Z)G^\circ(U-Z)=Mxx'.
+\]
+If $Z\in\calH$, then $U-Z\in\calH$.  For a multiset $\mathbf C$
+as in \eqref{eq:indexed-matching}, the two factors with arguments
+$Z+C_i$ are paired by its matching involution.  In Type I these
+are the transposed factors.  In Type II each fixed occurrence is
+itself diagonal, and applying Proposition~\ref{prop:matched} to a
+repeated occurrence shows that its value is finite and nonzero.
+The same argument applies at $U-Z$.  Hence $G^\circ$ is holomorphic
+and nonvanishing at both horizontal arguments.
+
+The additional quotient for $A$ is
+$p_0(u_*-Y)/p_0(u_*-X)$.  At a horizontal point its arguments have
+velocities $-a$ and $-1$, so the quotient tends to
+$a^{\ord_{u_*-X}p_0}$.  This proves \eqref{eq:horizontal-sample} and
+the asserted regularity of $A$.
+
+For a vertical point $W$, the factors of each multiset pair as
+\begin{equation}\label{eq:vertical-pairing}
+ W+C_i,\qquad U-W+C_{\varrho(i)}.
+\end{equation}
+The equation $X(W)+Y(W)=u_*$ and
+\eqref{eq:indexed-matching} give both equalities in
+\eqref{eq:matching} for this pair.  Their complex velocities are
+$1$ and $-1$.  Proposition~\ref{prop:matched} therefore shows that
+the complementary product has a finite nonzero joint germ, with
+all indexed multiplicities included.  The additional quotient for
+$B$ is $p_0(Y)/p_0(u_*-X)$.  Its velocities are $a$ and $-1$,
+giving \eqref{eq:vertical-sample}.  This also proves that $B$ is
+holomorphic and nonvanishing at every vertical sample.  In
+particular the Type II denominators pair with equal signs as
+\[
+ (W+h,U-W+h),\qquad (W-h,U-W-h).
+\]
+Their comparisons with physical products use
+\eqref{eq:germ-group}.
+
+We turn to the contour identity.  Set
+\[
+ \vartheta(v)=\ee(-v/2)\theta_S(v),\qquad
+ D(v)=\frac{\vartheta'(v)}{2\pi\ii\,\vartheta(v)}.
+\]
+The oddness of $\vartheta$ and its translation law give
+\begin{equation}\label{eq:log-theta}
+ D(-v)=-D(v),\qquad D(v+m+nS)=D(v)-n.
+\end{equation}
+Choose lifts $b_i$ of $X(B_i)$ and put
+\[
+ Q(X)=\prod_{i=1}^2
+       \vartheta(X+b_i)\vartheta(u_*-X+b_i).
+\]
+Both $Q(X)x$ and $Q(X)x'$ are holomorphic.  The analogous assertion
+holds with $Y$ in place of $X$.
+
+We describe the polar sets with their occurrences.  By
+\eqref{eq:gamma-strips}, multiplication of $\mathcal G(P)$ by
+$\vartheta(X(P))\vartheta(Y(P))$ has the same local divisor as
+$\mathcal G(P+\sigma+\tau)$.  The reflection identity then
+identifies the local divisor of its reciprocal with that of
+$\mathcal G(-P)$.  Applying this to both complementary arguments,
+and using the matching permutation to identify the second-projection
+theta factors, shows that the local divisor of
+$M/(Q(X)Q(Y))$ is the divisor of
+\begin{multline}\label{eq:marked-divisor}
+ \prod_{i=1}^2
+ \mathcal G(Z+A_i)\mathcal G(U-Z+A_i)\\
+ {}\cdot\mathcal G(-Z-B_i)\mathcal G(Z-U-B_i).
+\end{multline}
+The matching permutation does not remove a repeated occurrence.
+
+Let $\mathscr C=\Z_{\geq0}\sigma+\Z_{\geq0}\tau$.  The possible
+poles of \eqref{eq:marked-divisor} are the two marked families
+\[
+ \begin{aligned}
+ \mathscr P^+&=\{-B_i,U+A_i:1\leq i\leq2\}+\mathscr C,\\
+ \mathscr P^-&=\{-A_i,U+B_i:1\leq i\leq2\}-\mathscr C.
+ \end{aligned}
+\]
+A positive mark and a negative mark from different multisets of
+shifts cannot coincide when their equality would imply
+$\pi(A_i)=\pi(B_j)$, by disjointness of the class supports.  The
+remaining possible coincidences require
+\[
+ U+A_i+A_j\in-\mathscr C
+ \quad\text{or}\quad
+ U+B_i+B_j\in\mathscr C.
+\]
+Replace $U$ by $U+n\delta$ within its horizontal class.  In either
+of these conditions the two cone coefficients change by $n$ and
+$-n$.  If an expression belongs to the integral span of $\sigma$
+and $\tau$, the two simultaneous sign inequalities restrict $n$ to
+a finite interval.  If it does not belong to that span, there is no
+obstruction.  There are only finitely many pairs of indices, so we
+can arrange that the two families of marks are disjoint.  This
+argument also applies when the target is a reflection class.
+
+Choose on each sheet a horizontal winding-one chain.  Its index is
+zero below and one above the chain.  Since both periods have
+positive imaginary part, only finitely many positive marks can lie
+below a fixed horizontal line and only finitely many negative marks
+can lie above it.  Correcting the chains by finitely many small
+oriented circles gives a contour $\mathcal C_0$ whose index $I$ is
+one at every positive mark and zero at every negative mark.  By
+small perturbations we may avoid the sampling points and the poles
+of the finitely many translated integrands used below.  The sets
+in question are locally finite.  For a meromorphic function $L_1$
+on the cylinder and a fixed translation $s$, the residue theorem
+gives
+\begin{equation}\label{eq:contour-index}
+ \begin{aligned}
+ &\int_{\mathcal C_0}\bigl(L_1(Z+s)-L_1(Z)\bigr)\,dz\\
+ &\qquad=2\pi\ii\sum_V
+        \bigl(I(V-s)-I(V)\bigr)\Res_V L_1.
+ \end{aligned}
+\end{equation}
+The difference of indices has bounded height support.
+
+We count the initial-strip occurrences canceled by each
+holomorphic factor.  For every index $i$ the two columns of
+initial marks are as follows, with $m,n$ the nonnegative
+integral coefficients in the corresponding cone.
+\[
+ \begin{array}{c|cc}
+ \text{holomorphic factor}&
+ \multicolumn{2}{c}{\text{initial marks}}\\ \hline
+ Q(X)x'&-B_i+m\sigma&U+A_i+m\sigma\\
+ Q(X)x &-A_i-m\sigma&U+B_i-m\sigma\\
+ Q(Y)y'&-B_i+n\tau&U+A_i+n\tau\\
+ Q(Y)y &-A_i-n\tau&U+B_i-n\tau
+ \end{array}
+\]
+In this count we use complex lifts of the projected points
+in theta arguments.  Changing a lift by a period preserves
+the divisor of zeros by theta quasi-periodicity.
+The first two rows are the positive and negative strips $n=0$,
+respectively.  Since $X(\sigma)=0$ and $X(U)=u_*$ in $E_S$,
+the first row is canceled column by column by
+$\vartheta(X+b_i)$ and $\vartheta(u_*-X+X(A_i))$, where
+$b_i$ lifts $X(B_i)$.  The second row uses
+$\vartheta(X+X(A_i))$ and $\vartheta(u_*-X+b_i)$.
+For the last two rows (the positive and negative strips $m=0$),
+we have $Y(\tau)=0$ and $Y(U)=u_*$ in $E_S$.  After reindexing
+via \eqref{eq:indexed-matching}, the corresponding theta factors
+are obtained, up to nonvanishing holomorphic factors, by replacing
+$X$ by $Y$ both in the variable and in the projections of the
+indexed points.
+
+Within any one row, each index and column has its own theta
+factor, even for repeated entries.  Since $\sigma$ and $\tau$
+have positive imaginary parts, at most one coefficient for that
+index and column can give a prescribed point $V$.  Thus $r$
+initial-strip occurrences at $V$ in that row give $r$ distinct
+factor occurrences vanishing there.  The holomorphic factor
+therefore has order at least $r$ at $V$, canceling all these
+poles with their full multiplicities.
+
+In particular, for a translation of $B$ by $-\sigma$, every
+positive mark retains its index under $+\sigma$, and every
+uncanceled negative mark has $m>0$ and retains its index as well.
+For translation by $-\tau$ the same argument uses $n>0$.  For
+translation by $-\delta'$ both negative coefficients must be
+positive, and the positive marks remain positive.  Applying
+\eqref{eq:contour-index} and \eqref{eq:trace-translations}, and
+suppressing the common contour and differential in the next few
+integrals, gives
+\begin{equation}\label{eq:equal-integrals}
+ \int A=\int A'=\int B=\int B'=I_0.
+\end{equation}
+
+We next construct a two-variable identity that isolates the two
+sampling divisors.  Write
+\[
+ d_X=x-x',\qquad e_X=x+x',\qquad
+ d_Y=y-y',\qquad e_Y=y+y'.
+\]
+Choose a zero $-x_0$ of $p_0$ in $E_S$, fix a lift of $x_0$
+to $\C$, and denote it by the same symbol.  With this lift and
+the fixed complex lift of $u_*$ for the chosen $U$, define
+\[
+ \begin{aligned}
+ J(X)={}&-p_0(X)D(X+x_0)\\
+        &+p_0(u_*-X)D(u_*-X+x_0).
+ \end{aligned}
+\]
+The zero of $p_0$ cancels the corresponding logarithmic pole, and
+$QJ$ is holomorphic.  Equation \eqref{eq:log-theta} gives
+$J(X+S)=J(X)+e_X$ and $J(X+1)=J(X)$.
+
+Consider
+\begin{equation}\label{eq:two-variable}
+ \begin{aligned}
+ \mathcal R(X,Y)={}&(xy'-x'y)D(X-Y)\\
+ &-(xy-x'y')D(X+Y-u_*)\\
+ &-J(X)d_Y-d_XJ(Y).
+ \end{aligned}
+\end{equation}
+The first determinant vanishes on $X=Y$ and the second on
+$X+Y=u_*$, modulo the elliptic periods.  They cancel the logarithmic
+poles on these divisors.  The changes under period translations
+cancel by the two identities
+\begin{equation}\label{eq:determinant-identities}
+ \begin{aligned}
+ (xy-x'y')-(xy'-x'y)&=e_Xd_Y,\\
+ (xy-x'y')+(xy'-x'y)&=d_Xe_Y.
+ \end{aligned}
+\end{equation}
+Consequently $Q(X)Q(Y)\mathcal R(X,Y)$ is holomorphic, with the
+degree-four theta multipliers of $Q$ in each variable.  Cancellation
+on the two diagonals extends across their intersections with the
+other divisors by holomorphy after the factors $Q(X)Q(Y)$ are
+inserted.
+
+In the centered variables $X-u_*/2$ and $Y-u_*/2$ the resulting
+section is odd in each variable.  To determine the dimension of the
+odd section space in one variable, write that centered variable as
+$v$.  The multiplier of $Q$ for $v\mapsto v+S$ is
+$\ee(-4v-2S)$, and its multiplier for $v\mapsto v+1$ is one.
+A Fourier expansion $\sum_{n\in\Z}c_n\ee(nv)$ thus satisfies
+\[
+ c_{n+4}=\ee((n+2)S)c_n.
+\]
+Oddness gives $c_{-n}=-c_n$.  It kills the residue class zero, and
+the recurrence at $n=-2$ also kills the residue class two.  The
+classes one and three determine one another.  The odd section
+space therefore has dimension at most one.
+
+The section $Q(X)d_X$ belongs to this space.  If it is nonzero,
+applying the dimension bound successively in $X$ and $Y$ gives a
+constant $c_*$ with
+\begin{equation}\label{eq:odd-section}
+ \mathcal R(X,Y)=c_*d_Xd_Y.
+\end{equation}
+If $d_X$ vanishes identically, then $p_0(X)=p_0(u_*-X)$, and the
+same holds in $Y$.  Both determinant coefficients and the remaining
+terms of \eqref{eq:two-variable} vanish directly.  Thus
+\eqref{eq:odd-section} also covers this case.
+
+To integrate this identity on the cylinder, choose lifts of $z,j$
+and put
+\[
+ \begin{aligned}
+ L_X&=-j/K,&L_Y&=cz+\nu g_1j/K,\\
+ C_-&=D(X-Y)+L_X-L_Y,\\
+ C_+&=D(X+Y-u_*)+L_X+L_Y,\\
+ J_X&=J(X)-L_Xe_X,&J_Y&=J(Y)-L_Ye_Y.
+ \end{aligned}
+\]
+For these fixed lifts of $u_*$ and $x_0$, the corrected functions
+$C_-,C_+,J_X,J_Y$ are single-valued in $Z$ on the cylinder.
+Under $j\mapsto j+K$
+the projections change by $-S$ and $\nu(b+g_1S)$, respectively.
+Under $z\mapsto z+1$ they change by $1$ and $d_0+cS$.  Formula
+\eqref{eq:log-theta} and the transformation law of $J$ show that
+in each case the added affine terms cancel the changes.  Inserting
+the corrected functions into \eqref{eq:two-variable} leaves the
+expression unchanged by \eqref{eq:determinant-identities}.
+
+For a translation $s$ write
+$\Delta_sL_1(Z)=L_1(Z+s)-L_1(Z)$.  The period matrix gives
+\begin{equation}\label{eq:J-increments}
+ \Delta_\sigma J_X=e_X/K,\qquad
+ \Delta_\tau J_Y=(g_1-cT)e_Y/K.
+\end{equation}
+Indeed, under $\sigma$ the chosen lift of $X$ is unchanged and
+$L_X$ decreases by $1/K$.  Under $\tau$ the lift of $Y$ changes by
+\[
+ \frac{1-\nu\lambda}{K}(b+g_1S),
+\]
+whereas $L_Y$ changes by $(cT-\nu g_1\lambda)/K$.  Their
+difference gives the second formula.
+
+Apply \eqref{eq:contour-index} to $My'J_X$ shifted by $\sigma$.
+The positive initial $\sigma$-strip is canceled by $Q(Y)y'$, and
+$Q(X)J_X$ is holomorphic.  Thus every remaining mark has the same
+index as its predecessor.  The shift equation for $G$ and
+\eqref{eq:J-increments} give
+\[
+ (My'J_X)(Z+\sigma)
+    =My\bigl(J_X+e_X/K\bigr).
+\]
+Consequently
+\[
+ \int MJ_Xd_Y=-\frac1K\int Mye_X=-\frac{2I_0}{K},
+\]
+since $Mye_X=B+A'$.  Similarly $Mx'J_Y$ shifted by $\tau$ has
+its positive initial $\tau$-strip canceled, and
+\[
+ (Mx'J_Y)(Z+\tau)
+    =Mx\bigl(J_Y+(g_1-cT)e_Y/K\bigr).
+\]
+Using $Mxe_Y=B+A$ we obtain
+\begin{equation}\label{eq:J-integrals}
+ \begin{aligned}
+ \int MJ_Xd_Y&=-2I_0/K,\\
+ \int Md_XJ_Y&=-2(g_1-cT)I_0/K.
+ \end{aligned}
+\end{equation}
+Also \eqref{eq:equal-integrals} gives
+\[
+ \int Md_Xd_Y=\int(B-A-A'+B')=0.
+\]
+Multiplying \eqref{eq:odd-section} by $M$ and integrating the
+corrected expression now yields
+\begin{equation}\label{eq:corrected-integral}
+ \begin{aligned}
+ &\int\bigl((A-A')C_--(B-B')C_+\bigr)\\
+ &\hspace{32mm}=-2(1+g_1-cT)I_0/K.
+ \end{aligned}
+\end{equation}
+
+For the two remaining translations, direct substitution gives
+\begin{equation}\label{eq:C-increments}
+ \begin{aligned}
+ K\Delta_\delta C_-
+   &=E-1-g_1-c(S-T),\\
+ K\Delta_{\delta'} C_+
+   &=-1-E-g_1+c(S+T).
+ \end{aligned}
+\end{equation}
+We give the period calculation explicitly.  The $S$-coefficient
+of the change of $X-Y$ under $\delta$ is
+\[
+ -\frac{E+\lambda+(\nu-1+\nu\lambda)g_1}{K},
+\]
+and that of the change of $X+Y$ under $\delta'$ is
+\[
+ \frac{E+\lambda+(\nu+1-\nu\lambda)g_1}{K}.
+\]
+These follow from $aS=f_0+ES-T$ and $aT=b+g_1S$.
+The changes of the logarithmic derivatives are the negatives of
+these coefficients.  For $L_X-L_Y$ under $\delta$, the change
+multiplied by $K$ is
+\[
+ -(1+\lambda)-c(S-T)-\nu g_1(1+\lambda).
+\]
+For $L_X+L_Y$ under $\delta'$ it is
+\[
+ -(1-\lambda)+c(S+T)+\nu g_1(1-\lambda).
+\]
+Adding the respective terms proves \eqref{eq:C-increments}.
+
+Their sum is $-2(1+g_1-cT)/K$.  In
+\eqref{eq:corrected-integral} translate $A'$ by $\delta$ and $B'$
+by $-\delta'$ using \eqref{eq:trace-translations}.  The two constant
+increments multiply $I_0$ by \eqref{eq:equal-integrals}, and their
+sum cancels the right-hand side.  What remains is
+\begin{equation}\label{eq:final-contour}
+ \begin{aligned}
+ 0={}&\int_{\mathcal C_0-(\mathcal C_0+\delta)}
+                AC_-\,dz\\
+    &+\int_{(\mathcal C_0-\delta')-\mathcal C_0}
+                BC_+\,dz.
+ \end{aligned}
+\end{equation}
+
+For the first contour difference, every uncanceled positive mark of
+$A$ has positive $\sigma$-coefficient, because $Q(Y)y'$ cancels
+the initial $\sigma$-strip.  Subtraction of $\delta=\sigma-\tau$
+therefore leaves it in the positive cone.  Every uncanceled negative
+mark has positive negative-cone $\tau$-coefficient, because
+$Q(X)x$ cancels the negative initial $\tau$-strip.  Subtraction of
+$\delta$ leaves such a mark negative.  In each case the difference
+of indices is zero.  For the second contour difference every
+positive mark remains positive under $+\delta'$, and the
+uncanceled negative marks of $B$ have both negative-cone
+coefficients positive.  They likewise retain their index under
+$+\delta'$.
+
+Only the logarithmic kernel poles survive.  Their divisors are
+$X-Y=0$ and $X+Y-u_*=0$ in $E_S$, with respective velocities
+$1-a$ and $1+a$.  Even when a sampling point coincides with a
+mark, including one encircled by $\mathcal C_0$, the corresponding
+amplitude is holomorphic and nonzero there by
+\eqref{eq:horizontal-sample} or \eqref{eq:vertical-sample}.  Thus
+$AC_-$ and $BC_+$ have only simple logarithmic poles at their
+respective sampling points.  Since $D$ has residue $1/(2\pi\ii)$,
+the residue theorem applied to \eqref{eq:final-contour} gives
+precisely \eqref{eq:indexed-trace}.  The differences of the winding
+indices have bounded height support, and the sets in
+\eqref{eq:cylinder-quotients} have finitely many translation
+orbits.  Both sums are therefore finite.  On each horizontal
+$\delta$-orbit, the signed differences $I(Z)-I(Z-\delta)$
+telescope to $1$, since $\Im\delta>0$ and $I$ is eventually
+zero below and one above on every sheet (as will be used in
+Proposition~\ref{prop:conv-zero}).  The choice of $U$ within an
+arbitrary prescribed target class completes the proof.
+\end{proof}
+
+\subsection{Moving dyadic classes}
+
+For a finite-place valuation $v$ of $\C$, write $\OO_v$ for its
+valuation ring and $\fm_v$ for its maximal ideal.  We use additive
+valuations with values in an ordered abelian group.  For a Type I
+chart put, temporarily writing $\eta$ also for its class in $k/L$,
+\begin{equation}\label{eq:dyadic-valuation}
+ B_L(t,\eta)=
+ v\left(
+ \frac{J_L(t)J_L(at)}
+      {J_L(t+\eta)J_L(at+\eta)}
+ \right).
+\end{equation}
+The independence of this valuation from the dyadic chart will be
+proved in Section~\ref{sec:local-trans}.  The following observation
+explains how the genuinely moving case enters the trace.
+
+\begin{remark}[Moving dyadic classes]\label{rem:moving-dyadic}
+If $at=t+\eta$, the two physical pairs are exchanged and
+$B_L(t,\eta)=0$ directly. In the remainder of this remark assume
+$at\ne t+\eta$, so that the Type~I divisor quotient is defined
+with disjoint class supports.
+
+Suppose $a^2t=t$ modulo $L$ and $(a-1)t\notin L$, with the latter
+condition understood on a representative.  Then neither $-t$ nor
+$-at$ belongs to
+\[
+ \pi(\calH)=(a-1)^{-1}L/L.
+\]
+Indeed, fixedness of $-t$ would give $(a-1)t\in L$, and fixedness
+of $-at$ gives the same conclusion after multiplication by $a^{-1}$.
+The dyadic displacement is $a$-fixed, so neither of the two classes
+translated by $-\eta$ is fixed either.  The zeros and poles of
+$p_0$ in Type I project to these four classes.  Every horizontal
+point is consequently strictly unoccupied,
+\[
+ \nu_X(Z)=0\qquad(Z\in\calH).
+\]
+In particular there are no horizontal self-collisions in this case.
+
+For example, let $\theta^3=11$, $L=\OO$ in $\Q(\theta)$, and
+\[
+ a=\eps=1+4\theta-2\theta^2,\qquad t=1/4,\qquad \eta=1/2.
+\]
+The unit $a$ has norm one and $0<a_R<1$.  One calculates
+\[
+ \begin{aligned}
+ \Nm_{k/\Q}(\eps-1)&=-264,\\
+ a^2&=-175+52\theta+12\theta^2\equiv1\pmod{4\OO},\\
+ (a-1)t&=\theta-\theta^2/2\notin\OO.
+ \end{aligned}
+\]
+The last assertion follows also from the odd norm of $\theta$.
+Moreover, $\theta^2\not\equiv1\pmod{2\OO}$, since the discriminant
+of $X^3-11$ is odd and $1,\theta,\theta^2$ consequently form a
+basis modulo $2$.  Hence $at\ne t+\eta$.  Thus the two lifts in
+the matched pair really move.
+
+The same motion occurs at an unramified prime satisfying the
+exclusion condition \eqref{eq:excl-mod}.  Take
+\[
+ \ff=2\OO,\qquad q=23,\qquad
+ \fb=(23,\theta-10),\qquad a=\eps^{11}.
+\]
+We first check that $u_{\ff}=\eps$.  Write $\eps=u^r$ with
+$r\geq1$.  Since $u^2\equiv1\pmod{4\OO}$ whereas
+$\eps\not\equiv1\pmod{4\OO}$, the integer $r$ is odd.
+If $r\geq3$, then $|u|^3\leq|\eps|<21$, using $|\theta|<9/4$,
+so $|u|<\sqrt8$.  The nonrational algebraic integer
+$b=(u-1)/2$ would satisfy
+\[
+ \begin{aligned}
+ |\disc(\Z[b])|
+   &=\frac{|u-\overline u|^2|u-u_R|^4}{64}\\
+   &<8\left(\frac{1+\sqrt8}{2}\right)^4<11^2.
+ \end{aligned}
+\]
+But $11$ is totally ramified by Eisenstein's criterion, so
+$11^2\mid\Delta_k$, and $\Delta_k$ divides $\disc(\Z[b])$.
+This contradiction proves $r=1$.  In particular $k_2=1$.
+
+The factorization
+\[
+ X^3-11\equiv(X-10)(X^2+10X+8)\pmod{23}
+\]
+is squarefree, and the quadratic factor has discriminant
+$-1$ modulo $23$, a nonsquare.  Thus $23$ is unramified of
+splitting type $(1,2)$.  In the corresponding product
+$\F_{23}\times\F_{23^2}$, writing $X$ also for its class in the
+quadratic factor, reduction gives
+\[
+ \begin{aligned}
+ \eps&\longmapsto(2,17+X),\\
+ \eps^2&\longmapsto(4,5+X).
+ \end{aligned}
+\]
+The order of $2$ modulo $23$ is $11$, so $d=11$.  The quadratic
+component $5+X$ generates $\F_{23^2}$ over $\F_{23}$, and its
+minimal polynomial is coprime to the linear polynomial with root
+$4$.  Hence $\eps^{2k_2}=\eps^2$ generates the full algebra
+$\OO/23\OO$ over $\F_{23}$, giving
+\[
+ 23\nmid\disc(\Z[\eps^{2k_2}]),\qquad
+ 23\nmid\calE_{\ff}(1).
+\]
+Finally, $\eps^2\equiv1\pmod{4\OO}$ gives
+\[
+ a=\eps^{11}\equiv\eps\pmod{4\OO},\qquad
+ a^2\equiv1\pmod{4\OO}.
+\]
+Thus $t=1/4$ and $\eta=1/2$ still satisfy $a^2t=t$ and
+$at\notin\{t,t+\eta\}$ modulo $L$ for the original power
+$a=u^d$ at this eligible prime.
+
+For the general moving case the target class
+$u_0=-t-at$ is $a$-fixed.  If $U$ represents $u_0$ in $\calH$,
+the vertical equation has a solution with $\pi(W)=-t$, since
+$(1+a)(-t)=u_0$.  At this potentially singular point the pairing
+\eqref{eq:vertical-pairing} and Proposition~\ref{prop:matched} give
+a finite nonzero joint germ.  Its valuation, including the
+derivative factor in \eqref{eq:vertical-sample}, is
+\[
+ v(B(W))=B_L(0,\eta)+B_L(at-t,\eta).
+\]
+Indeed, the first pair has initial classes $0,0$ and the second
+has classes $at-t,t-at$.  The two comparison multipliers lie in
+$\mu_\infty\langle a\rangle$ and have valuation zero.
+
+In particular, if $|B_L(t',\eta)|\leq D$ for all the paired classes
+in question, then $v(B(W))\geq-2D$.  At an odd prime with
+$v(a-1)>0$ we have $v(1+a)=0$.  For $v(\omega)=D$ it follows that
+\[
+ v\left(\frac{(1-a)\omega^2}{1+a}B(W)\right)
+ \geq v(1-a)>0.
+\]
+Thus the scaled vertical contribution vanishes modulo $\fm_v$,
+including at this singular anti-diagonal configuration.
+\end{remark}
+
+\section{Scaled full-group convolution and cyclic-primary support}
+\label{sec:conv}
+
+A common scaling eliminates the vertical terms upon reduction and
+turns the horizontal trace into a convolution on the full
+fixed-point group.  We then bound the support on each coset of its
+order-$q$ subgroup at arbitrary cyclic primary depth.
+
+\subsection{Reduction of the trace}
+
+Fix a valuation $v$ of $\C$ extending the valuation of $k$ at a
+degree-one prime above an odd rational prime $q$.  Write
+$\kappa_v=\OO_v/\fm_v$ and denote reduction by an overline.
+Assume $v(a-1)>0$.  In particular $a$ is a unit with residue one,
+and $1+a$ is a unit.  We shall reduce the entire trace on
+$G_a(L)$ before passing to its primary subgroups.
+
+\begin{proposition}[Scaled convolution]\label{prop:conv-zero}
+For one of the indexed constructions of
+Theorem~\ref{thm:indexed-trace}, suppose there is a nonnegative
+element $D$ of the value group such that
+\begin{equation}\label{eq:trace-bounds}
+ v(G^\circ(Z))\geq-D,\qquad v(B(W))\geq-2D
+\end{equation}
+at all the horizontal and vertical lifts required for every target.
+Choose $\omega\in\C^\times$ with $v(\omega)=D$ and choose
+$b_0\in\Q$ with $\beta=\ee(b_0)$.  Put
+\begin{equation}\label{eq:trace-character}
+ \chi(Z)=\ee(b_0\rho(Z)).
+\end{equation}
+Then
+\begin{equation}\label{eq:reduced-function}
+ f(\pi Z)=\overline{\omega G^\circ(Z)/\chi(Z)}
+ \qquad(Z\in\calH)
+\end{equation}
+defines a function on the full group $G_a(L)$ and satisfies
+\begin{equation}\label{eq:conv-zero}
+ \boxed{f*f=0\quad\text{on }G_a(L),}
+\end{equation}
+where convolution is taken with respect to counting measure.
+\end{proposition}
+
+\begin{proof}
+The additivity of $\rho$ makes $\chi$ a character of the rational
+cylinder points.  Its values are roots of unity,
+$\chi(\delta)=\beta$, and $\chi$ is trivial on the rational axis.
+By \eqref{eq:horizontal-multiplier},
+\[
+ \frac{\omega G^\circ(Z+\delta)}{\chi(Z+\delta)}
+   =a^{\nu_X(Z)}
+      \frac{\omega G^\circ(Z)}{\chi(Z)}.
+\]
+The two sides are integral by \eqref{eq:trace-bounds}, and the
+extra factor reduces to one even for a negative order.  The first
+bijection of \eqref{eq:cylinder-quotients} proves that
+\eqref{eq:reduced-function} is well defined on $G_a(L)$.
+
+For a target represented by $U$, multiply the trace
+\eqref{eq:indexed-trace} by
+\[
+ \frac{(1-a)\omega^2}{\chi(U)}
+\]
+before reducing.  Every vertical summand then has valuation at least
+\[
+ v(1-a)-v(1+a)+2D-2D=v(1-a)>0.
+\]
+It vanishes in the residue field.  In the horizontal summands the
+additional derivative factors of \eqref{eq:horizontal-sample}
+reduce to one.  The identity
+$\chi(Z)\chi(U-Z)=\chi(U)$ cancels the character, giving
+\[
+ \sum_{Z\in\calH}
+ (I(Z)-I(Z-\delta))f(\pi Z)f(\pi U-\pi Z)=0
+\]
+in $\kappa_v$.
+
+For a fixed lift $Z_0$ of any horizontal class,
+\[
+ \begin{aligned}
+ &\sum_{n\in\Z}
+ \bigl(I(Z_0+n\delta)-I(Z_0+(n-1)\delta)\bigr)\\
+ &\hspace{35mm}=1.
+ \end{aligned}
+\]
+Indeed, $\Im\delta=(\Im S-\Im T)/K>0$, and the winding function
+is eventually zero below and eventually one above, on every sheet.
+The finite telescoping sum therefore has the indicated value.
+Summing by horizontal classes yields
+\[
+ \sum_{x\in G_a(L)}f(x)f(\pi U-x)=0.
+\]
+The trace is available for every target, proving
+\eqref{eq:conv-zero}.
+\end{proof}
+
+\subsection{Support at arbitrary primary depth}
+
+The convolution assertion has a useful consequence on the smallest
+nonzero primary subgroup even when the primary part itself is much
+larger.  We give the group-algebra argument over an arbitrary
+residue field.
+
+\begin{theorem}[Cyclic-primary support]\label{thm:primary-support}
+Let $q$ be an odd prime, let $\kappa$ be a field of characteristic
+$q$, and let $G$ be a finite abelian group whose $q$-primary part
+is cyclic of order $Q=q^h$, $h\geq1$.  Suppose
+$f\colon G\to\kappa$ satisfies $f*f=0$.  On every coset of
+$G[q]$, after an affine identification with $\F_q$, the
+interpolation polynomial of $f$ has degree at most $(q-1)/2$.
+Consequently every coset on which $f$ is nonzero has at least
+$(q+1)/2$ points in its support.
+
+If $f$ is nowhere zero and the pointwise reciprocal $1/f$ also
+satisfies $(1/f)*(1/f)=0$, then $f$ is constant on every
+$G[q]$-coset.
+\end{theorem}
+
+\begin{proof}
+Write $G=G'\times C_Q$, where $|G'|$ is prime to $q$, and choose
+a generator of $C_Q$.  After extending the coefficient field to
+contain the character values of $G'$, the Fourier transform in
+$G'$ decomposes the group algebra into copies of
+\[
+ \kappa[X]/(X^Q-1)=\kappa[X]/((X-1)^Q).
+\]
+The square of each component polynomial $P$ is zero in this ring.
+If $P$ is nonzero, its order at $X=1$ is therefore at least
+$\lceil Q/2\rceil=(Q+1)/2$.  The same divisibility holds trivially
+for the zero polynomial.  In particular,
+\[
+ (X^{Q/q}-1)^{(q-1)/2}\mid P,
+\]
+because $X^{Q/q}-1=(X-1)^{Q/q}$ in characteristic $q$ and
+\[
+ \frac{Q}{q}\frac{q-1}{2}\leq\frac{Q+1}{2}.
+\]
+Inverse Fourier transformation preserves this divisibility in
+every $G'$-coordinate.
+
+Put $Y=X^{Q/q}$.  As a module over the group algebra of the
+order-$q$ subgroup, the cyclic group algebra is the direct sum
+\begin{equation}\label{eq:primary-modules}
+ \bigoplus_{0\leq b<Q/q}
+ X^b\kappa[Y]/((Y-1)^q).
+\end{equation}
+Multiplication by $(Y-1)^{(q-1)/2}$ preserves each summand.  The
+divisibility just proved therefore holds separately in every
+summand, which is to say separately on every $G[q]$-coset.
+This step retains the full depth $h$ of the original group.
+
+Write a coset polynomial as $\sum_{t=0}^{q-1}f_tY^t$.  Expanding
+at $Y=1$ shows that
+\[
+ \sum_{t=0}^{q-1}\binom{t}{i}f_t=0
+ \qquad\left(0\leq i\leq\frac{q-3}{2}\right).
+\]
+The binomial polynomials of these degrees form a basis of the
+corresponding polynomial space over $\kappa$.  Equivalently,
+\begin{equation}\label{eq:primary-moments}
+ \sum_{t\in\F_q}t^i f_t=0
+ \qquad\left(0\leq i\leq\frac{q-3}{2}\right).
+\end{equation}
+
+Let $P_f(T)$ be the unique interpolation polynomial of degree at
+most $q-1$ on this coset.  If its degree were
+$d>(q-1)/2$, the integer $q-1-d$ would lie between zero and
+$(q-3)/2$.  The moment of $P_f(t)$ against $t^{q-1-d}$ would be
+the negative of the leading coefficient of $P_f$, since
+\[
+ \sum_{t\in\F_q}t^i=0\quad(0\leq i<q-1),
+ \qquad
+ \sum_{t\in\F_q}t^{q-1}=-1.
+\]
+This contradicts \eqref{eq:primary-moments}.  Thus
+$\deg P_f\leq(q-1)/2$.  If $P_f$ is nonzero it has at most
+$(q-1)/2$ zeros, proving the support estimate.
+
+Under the reciprocal hypothesis let $P_{1/f}$ be the analogous
+interpolation polynomial.  The product $P_fP_{1/f}$ has degree
+at most $q-1$ and takes the value one at all $q$ elements of
+$\F_q$.  It is therefore the constant polynomial one.  Both
+factors are constant, proving the last assertion.
+\end{proof}
+
+\section{Uniform dyadic extremal descent, local translation, and algebraicity}
+\label{sec:local-trans}
+
+We combine the support estimate with lattice refinement to force
+the paired dyadic valuations to vanish.  Applying the trace to
+reciprocal quotients then gives local translation at the original
+unit power, from which we deduce algebraicity and the two local
+congruences.
+
+\subsection{The dyadic extremum}
+
+We first work with a real-contracting unit $a$ satisfying the
+additional dyadic condition
+\begin{equation}\label{eq:temporary-unit}
+ a\equiv1\pmod{2\OO},\qquad
+ a\equiv1\pmod{\fb},\qquad
+ a\not\equiv1\pmod{\fb'}.
+\end{equation}
+Here $q\geq5$ is unramified of splitting type $(1,2)$ and
+$q\OO=\fb\fb'$, with $\Nm\fb=q$ and $\Nm\fb'=q^2$.
+Fix once and for all a valuation $v$ of $\C$ extending the
+valuation of $k$ at $\fb$.
+
+For every fractional maximal-order ideal $L$, the $q$-primary part
+of $G_a(L)=(a-1)^{-1}L/L$ is cyclic.  Indeed, multiplication by
+$a-1$ identifies this group with $L/(a-1)L$.  The localization at
+$\fb'$ makes $a-1$ invertible, and at $\fb$ the completed lattice
+is a free rank-one module over
+$\widehat{\OO}_{\fb}=\Z_q$.  The primary part is therefore cyclic
+of order $q^{\ord_{\fb}(a-1)}$, allowing arbitrary positive depth.
+Its order-$q$ subgroup is
+\begin{equation}\label{eq:order-q-line}
+ G_a(L)[q]=C_q(L):=\fb^{-1}L/L.
+\end{equation}
+The identification follows either by localization or directly
+from $(a-1)\fb^{-1}L\subseteq L$ and the order of the quotient.
+
+\begin{proposition}[Uniform extremal descent]\label{prop:extremal-descent}
+Assume \eqref{eq:temporary-unit}.  For every fractional $\OO$-ideal
+$L$, every $t\in(a^2-1)^{-1}L/L$, and every nonzero
+$\eta\in\tfrac12L/L$, the paired valuation
+$B_L(t,\eta)$ of \eqref{eq:dyadic-valuation}, computed in any
+primitive chart generating the dyadic displacement, is zero.
+
+For $0\ne h\in C_q(L)$ define, in any $h$-generating chart,
+\begin{equation}\label{eq:q-paired-valuation}
+ W_L(t,h)=
+ v\left(
+ \frac{J_L(t+h)J_L(at+h)}
+      {J_L(t)J_L(at)}
+ \right).
+\end{equation}
+Then $W_L(t,h)=0$ for every such $L,t,h$.
+\end{proposition}
+
+\begin{proof}
+A nonzero dyadic class $\eta$ can be represented by $\gamma/2$
+for a primitive $\gamma\in L$.  To see this, lift $2\eta$ to a
+nonzero residue in $L/2L$ and divide an integral lift by its
+content.  The content is odd, so the dyadic residue is unchanged.
+Choose the row annihilating $\gamma,a^{-1}\gamma$ as in
+Proposition~\ref{prop:cyl}.  Changing the sign of $\gamma$ to
+obtain the required orientation does not change its half-class.
+The dyadic hypothesis gives $(a-1)\gamma\in2L$.
+
+We first check chart independence of \eqref{eq:dyadic-valuation}.
+For the one-edge chart $(C,Ca^{-1})$, covariance gives
+\[
+ J_L(at;C,Ca^{-1})=J_L(t;Ca,C).
+\]
+The product $J_L(t)J_L(at)$ is therefore the closing product on
+the two-edge path
+\begin{equation}\label{eq:two-step-path}
+ (Ca,C,Ca^{-1}),
+\end{equation}
+whose last row is the first translated by $a^{-2}$.  Its two axes
+are $a^{-1}\gamma$ and $\gamma$.  Since
+$a^{-1}\gamma\equiv\gamma\pmod{2L}$, both edges generate the
+dyadic enlargement.  The denominator of
+\eqref{eq:dyadic-valuation} is the same closing product with
+initial shift $t+\eta$, because $a\eta=\eta$ modulo $L$.
+Both shifts are fixed by $a^2$.  The displacement comparison
+\eqref{eq:displacement-triangle} and the cancellation of the
+translated connectors show that changing the chart multiplies
+the quotient by a dyadic root of unity.  Its valuation is
+unchanged.  This argument also proves chart independence of
+\eqref{eq:q-paired-valuation}, since $ah=h$ for $h\in C_q(L)$
+and the relevant displacement has order $q$.
+
+For $b\in k^\times$ with $b_R>0$, \eqref{eq:cov} transports a
+dyadic chart $\scrP$ on $bL$ for $(bt,b\eta)$ to the dyadic
+chart $\scrP b$ on $L$ for $(t,\eta)$.  By the chart independence
+just proved, the latter gives $B_L(t,\eta)$, so
+$B_{bL}(bt,b\eta)=B_L(t,\eta)$.  Every ideal class has a
+representative among a
+fixed finite set, and a homothety between two ideals can be made
+positive by changing its sign.  For each such representative both
+$(a^2-1)^{-1}L/L$ and $\tfrac12L/L$ are finite.  Thus all the
+valuations in \eqref{eq:dyadic-valuation}, as $L,t,\eta$ vary,
+belong to a finite subset of the value group.  Put
+\begin{equation}\label{eq:dyadic-maximum}
+ D=\max_{L,t,\eta}|B_L(t,\eta)|.
+\end{equation}
+The absolute value here is the ordered-group absolute value.  Since
+$2\eta=0$ modulo $L$ and $a\eta=\eta$, one has
+\begin{equation}\label{eq:dyadic-reversal}
+ B_L(t+\eta,\eta)=-B_L(t,\eta).
+\end{equation}
+
+We claim that $D=0$.  For each eligible Type I construction,
+Proposition~\ref{prop:matched} and the sheet-corrected products give
+\begin{equation}\label{eq:type-one-valuations}
+ \begin{aligned}
+ v(G^\circ(Z))&=B_L(t+\pi Z,\eta),\\
+ v(B(W))&=B_L(s+t,\eta)+B_L(s+at,\eta),
+ \qquad s=\pi W.
+ \end{aligned}
+\end{equation}
+For the first identity, $\pi Z$ is $a$-fixed, so the matched
+pair consists of the classes $t+\pi Z,at+\pi Z$.  For the second,
+$(1+a)s=\pi U$ is $a$-fixed and hence $a^2s=s$ modulo $L$.
+The two pairs in \eqref{eq:vertical-pairing} have initial classes
+$s+t$ and $s+at$, with their respective $a$-translates as the
+other classes.  The conversion multipliers in
+\eqref{eq:germ-group} have valuation zero, as do both sheet
+weights and the powers of $-a$ in the derivative formula.  This
+proves \eqref{eq:type-one-valuations}, including the occupied
+vertical points.  The moving case of
+Remark~\ref{rem:moving-dyadic} is covered by the same identities.
+
+It follows that the bounds \eqref{eq:trace-bounds} hold uniformly
+with $D$ from \eqref{eq:dyadic-maximum}.  If $at=t+\eta$, the
+numerator and denominator of \eqref{eq:dyadic-valuation} are the
+same pair in opposite order, so its valuation is zero.  Therefore
+any negative extremizer when $D>0$ is eligible for Type I.  At a
+horizontal lift of zero its scaled reduction
+\eqref{eq:reduced-function} is nonzero, because the first valuation
+in \eqref{eq:type-one-valuations} is exactly $-D$ there.
+
+Suppose $D>0$ and choose a negative extremizer $(L,t,\eta)$, using
+\eqref{eq:dyadic-reversal} if necessary.  By
+Proposition~\ref{prop:conv-zero} and
+Theorem~\ref{thm:primary-support}, at least $(q+1)/2$ elements
+$x\in C_q(L)$ satisfy
+\begin{equation}\label{eq:extremal-minima}
+ B_L(t+x,\eta)=-D.
+\end{equation}
+Indeed, the support of the reduction on this coset is exactly the
+set of points of valuation $-D$.
+
+Put $L'=\fb^{-1}L$.  The image $\eta'$ of $\eta$ in
+$\tfrac12L'/L'$ is nonzero, since $L'/L$ has odd order.  We may
+choose a primitive axis simultaneously representing $\eta$ and
+generating the enlargement $L'/L$.  Prescribe its residue modulo
+$2L$ to be $2\eta$, and its residue modulo $qL$ to be a nonzero
+vector in $qL'/qL$.  The Chinese remainder theorem gives a lift,
+and removing its content preserves the half-class and the
+projective direction modulo $q$.  Its primitive axis on $L'$ is
+$\gamma/q$.  The corresponding half-class is precisely $\eta'$,
+since
+\[
+ \frac{\gamma}{2}-\frac{\gamma}{2q}
+   =\frac{q-1}{2}\frac{\gamma}{q}\in L'.
+\]
+The same rational edge can thus be used for the two dyadic charts.
+
+Apply \eqref{eq:refinement} to all four products of
+\eqref{eq:dyadic-valuation}.  As $ax=x$ for every $x\in C_q(L)$,
+the result is
+\begin{equation}\label{eq:extremal-refinement}
+ \sum_{x\in C_q(L)}B_L(t+x,\eta)
+     =B_{L'}(t,\eta').
+\end{equation}
+Here $t$ on the right denotes its image modulo $L'$.  At least
+$(q+1)/2$ terms on the left are $-D$ by
+\eqref{eq:extremal-minima}, and all the others are at most $D$.
+Consequently the left side is at most
+\[
+ -\frac{q+1}{2}D+\frac{q-1}{2}D=-D.
+\]
+The right side is at least $-D$ by the definition of the uniform
+extremum.  Equality is forced.  There are exactly $(q+1)/2$ minima,
+and all the other $(q-1)/2$ terms are maxima equal to $D$.
+
+Let
+\[
+ M_{\max}=\{x\in C_q(L):B_L(t+x,\eta)=D\}
+\]
+and choose $x_0\in M_{\max}$.  By reversal, the new base
+$t+x_0+\eta$ is a negative extremizer.  Its coset of minima is
+\[
+ \begin{aligned}
+ &\{x\in C_q(L):B_L(t+x_0+\eta+x,\eta)=-D\}\\
+ &\hspace{35mm}=M_{\max}-x_0.
+ \end{aligned}
+\]
+The translation is by $-x_0$.  This set has cardinality
+$(q-1)/2$, contradicting the support estimate applied to the new
+negative extremizer.  We conclude that $D=0$.
+
+We now descend from dyadic translations to the paired quotient for
+$0\ne h\in C_q(L)$.  For any nonzero dyadic $\eta$, choose an axis
+simultaneously generating its displacement and the order-$q$
+enlargement, as above.  The chosen generator of the order-$q$ line
+may differ from $h$ by a nonzero scalar modulo $q$, which merely
+writes $h$ as a rational multiple of the primitive axis.  Subtracting
+the two dyadic identities at $t$ and $t+h$ gives
+\[
+ \begin{aligned}
+ W_L(t+\eta,h)-W_L(t,h)
+   &=B_L(t,\eta)-B_L(t+h,\eta)\\
+   &=0.
+ \end{aligned}
+\]
+The same invariance is automatic for the zero dyadic class.  Thus
+$W_L(t,h)$ is invariant under all eight translations by
+$\tfrac12L/L$.
+
+Refinement through $\tfrac12L$ and positive homothety by two now
+give
+\begin{equation}\label{eq:eightfold}
+ \begin{aligned}
+ 8W_L(t,h)
+   &=\sum_{\eta\in\tfrac12L/L}W_L(t+\eta,h)\\
+   &=W_{\frac12L}(t,h)=W_L(2t,2h).
+ \end{aligned}
+\end{equation}
+In the refinement $a\eta=\eta$, and the order of the image of $h$
+is still $q$.  The primitive enlarged axis is $\gamma/2$, so the
+homothetic chart is again generating.  Iterating
+\eqref{eq:eightfold} keeps $2^nt$ in the finite group
+$(a^2-1)^{-1}L/L$ and $2^nh$ in the finite order-$q$ line.
+Consequently the set of values $8^nW_L(t,h)$ is finite.  A
+nonzero element of an ordered abelian group has infinitely many
+distinct multiples by the positive powers of eight.  It follows
+that $W_L(t,h)=0$.
+\end{proof}
+
+\subsection{Removal of the additional unit power}
+
+We return to the ray unit $u=u_{\ff}$ and the exclusion integer
+\eqref{eq:excl-mod}.  The following argument explains why the
+temporary dyadic condition does not introduce an extra exponent in
+the local assertion.
+
+\begin{theorem}[Original-power local translation \textup{(LT)}]
+\label{thm:local-translation}
+Let $q$ be a rational prime of splitting type $(1,2)$ with
+$q\nmid\calE_{\ff}(1)$.  Write
+$q\OO=\fb\fb'$ with $\Nm\fb=q$ and $\Nm\fb'=q^2$, and put
+\[
+ d=\ord_{(\OO/\fb)^\times}(u),\qquad a=u^d.
+\]
+Let $L$ be any fractional $\OO$-ideal, $s\in k/L$ a class satisfying
+$(a-1)s=0$ modulo $L$, and $h\in\fb^{-1}L/L$.  For every
+$\fb$-generating path $\scrQ\colon C\to Ca^{-1}$ in the negative
+half-space and every valuation $v$ of $\C$ extending the valuation
+at $\fb$,
+\begin{equation}\label{eq:local-translation}
+ \boxed{\displaystyle
+ \frac{J_L(s+h;\scrQ)}{J_L(s;\scrQ)}
+ \in1+\fm_v.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The exclusion of $\Delta_k$ makes $q$ unramified, and the exclusion
+of $\disc(\Z[u^{2k_2}])$ implies that reduction of this order at
+$q$ gives the full algebra
+\[
+ \OO/q\OO\simeq\F_q\times\F_{q^2}.
+\]
+Indeed, the square of its index in $\OO$ divides the discriminant
+of the order.  The quadratic component of $u^{2k_2}$ must therefore
+lie outside $\F_q$, since an element whose two components belong to
+$\F_q$ cannot generate the quadratic component as an $\F_q$-algebra.
+
+We have $d\mid q-1$ and $a\equiv1\pmod{\fb}$.  If
+$u^{dk_2}\equiv1\pmod{\fb'}$, then the quadratic component of
+$u^{k_2}$ is a $d$-th root of unity.  All $d$-th roots of unity in
+$\F_{q^2}$ belong to $\F_q$ because $d\mid q-1$.  This contradicts
+the property just proved for $u^{2k_2}$.  The same argument, or
+raising $u^d$ to the $k_2$-th power, excludes
+$u^d\equiv1\pmod{\fb'}$.
+
+Thus both $a$ and $a^{k_2}$ are congruent to one at $\fb$ and
+different from one at $\fb'$, while
+$a^{k_2}\equiv1\pmod{2\OO}$.  The latter unit satisfies all the
+hypotheses of Proposition~\ref{prop:extremal-descent}.  For $a$
+itself the primary-group calculation preceding
+\eqref{eq:order-q-line} still applies.  In particular
+$G_a(L)[q]=\fb^{-1}L/L$.  Explicitly,
+\[
+ (a-1)\fb'L\subseteq\fb\fb'L=qL
+\]
+because $a-1\in\fb$.  Equivalently,
+$(a-1)\fb^{-1}L\subseteq L$, so every displacement in the
+order-$q$ line is $a$-fixed.
+
+Fix $t$ with $a^2t=t$ modulo $L$ and a nonzero displacement $h$
+in this line.  Take its actual two-step generating path
+$\scrD=(Ca,C,Ca^{-1})$ as in \eqref{eq:two-step-path}.  Concatenate
+\[
+ \scrD\,(\scrD a^{-2})\cdots
+       (\scrD a^{-2(k_2-1)}).
+\]
+The resulting path is closed by $a^{-2k_2}$.  Both $t$ and $t+h$
+are fixed by $a^2$, so \eqref{eq:cov} shows that the valuation of
+its displacement quotient is $k_2W_L(t,h)$, where $W_L$ is computed
+for the original unit $a$.  On the other hand, this is a generating
+closing path for the two-step product of $a^{k_2}$.  The
+fixed-shift connector comparison and
+\eqref{eq:displacement-triangle} identify its valuation with that
+in Proposition~\ref{prop:extremal-descent} for $a^{k_2}$.
+It is zero.  Torsion-freeness of the value group proves
+\begin{equation}\label{eq:original-paired-zero}
+ W_L(t,h)=0
+ \qquad(a^2t=t,\ 0\ne h\in\fb^{-1}L/L)
+\end{equation}
+for the original unit $a$.
+
+We now prove the congruence for an individually $a$-fixed class
+$s$.  The case $h=0$ is immediate, so assume that $h\ne0$.
+Choose a primitive generating axis $\gamma$ and write the
+displacement in divided coordinates as $l/q$ with $q\nmid l$.
+We use the same letter $h$ for this rational coordinate.  Since
+$(a-1)h\in\Lambda$ and $a=d_0+cS$, the element
+\[
+ (a-1)h=(d_0-1)h+chS
+\]
+belongs to the pure $S$-plane.  Its primitive boundary is
+$\Z+\Z S$, proving that both $(d_0-1)h$ and $ch$ are integral.
+This is precisely the compatibility needed for
+\eqref{eq:compatible-theta}.
+
+Use Type II in this chart.  For every horizontal class $s_1$,
+\eqref{eq:original-paired-zero} gives
+\[
+ 2v\left(\frac{J_L(s_1+h)}{J_L(s_1)}\right)
+      =W_L(s_1,h)=0,
+\]
+and likewise for $-h$.  The value group is torsion-free, so the
+one-step valuations vanish.  For $Z\in\calH$ with $s_1=\pi Z$,
+the Type II product satisfies
+\[
+ G^\circ(Z)^2=
+ \frac{\phi(Z)^2}{\phi(Z+h)^2}
+ \frac{\phi(Z)^2}{\phi(Z-h)^2}.
+\]
+Apply Proposition~\ref{prop:matched} to the repeated diagonal
+pair $(Z,Z)$, first with displacement $h$ on both arguments
+and then with displacement $-h$ on both.  The two factors on the
+right are the reciprocals of the limits of the corresponding
+displaced joint-germ quotients, giving
+\[
+ 2v(G^\circ(Z))=-W_L(s_1,h)-W_L(s_1,-h)=0.
+\]
+Hence $v(G^\circ(Z))=0$ by torsion-freeness of the value group.
+
+At a vertical sample $W$ put $s_1=\pi W$.  Since
+$(1+a)s_1=\pi U$ is $a$-fixed, we have $a^2s_1=s_1$.
+The pairings \eqref{eq:vertical-pairing} for Type II are the
+equal-sign pairs
+\[
+ (W+h,U-W+h),\qquad (W-h,U-W-h).
+\]
+Their physical comparisons have valuations $W_L(s_1,h)$ and
+$W_L(s_1,-h)$ relative to the undisplaced pair.  Both vanish by
+\eqref{eq:original-paired-zero}.  The derivative multiplier in
+\eqref{eq:vertical-sample} has valuation zero.  Hence $v(B(W))=0$
+for all vertical samples.  Interchanging the Type II multisets
+gives the same assertions for the reciprocal construction.
+
+We may therefore apply Proposition~\ref{prop:conv-zero} with $D=0$
+and $\omega=1$ to the construction and its reciprocal.  Choose
+opposite rational lifts of the two multipliers, so that the
+characters in \eqref{eq:trace-character} are inverse to one another.
+The two reduced functions are everywhere nonzero and are pointwise
+reciprocals.  By Theorem~\ref{thm:primary-support} the normalized
+residue quotient is constant on each $C_q(L)$-coset.
+
+Take the ordered lift $Z$ of $s$ in $\calH$.  Such a lift exists
+because $X(Z)=Y(Z)$ implies $\rho(Z)=-\tau_c(Z)$, and a multiple
+of $\delta$ places these two coordinates in
+\eqref{eq:ordered-representative}.  Addition of any rational
+multiple of $h$ preserves the sheet, the ordered period
+coordinates and the character $\chi$.  It also preserves $\calH$
+for integral multiples of $h$, by compatibility.  Put
+\[
+ z_i=\overline{\frac{J_L(s+ih)}{J_L(s)}}
+       \in\kappa_v^\times,\qquad i\in\F_q.
+\]
+All the ratios are units by the one-step valuation assertion
+applied to the nonzero multiples of $h$.  Using
+\eqref{eq:phi-physical} and the Type II quotient, the constancy
+just proved gives
+\begin{equation}\label{eq:cyclic-difference}
+ z_i^2=Cz_{i+1}z_{i-1}
+ \qquad(i\in\F_q)
+\end{equation}
+for a constant $C\in\kappa_v^\times$.  Multiplication over the
+cyclic indices gives $C^q=1$.  In characteristic $q$ this implies
+$C=1$.  Equation \eqref{eq:cyclic-difference} now makes all the
+successive ratios $z_{i+1}/z_i$ equal.  Their product is one, so
+their common value is again a $q$-th root of unity and hence one.
+Since $z_0=1$, all $z_i$ equal one.
+
+We have obtained \eqref{eq:local-translation} on the chosen
+one-edge closing chart.  For another generating closing path, the
+displacement comparison \eqref{eq:displacement-triangle} and
+fixed-shift connector cancellation change the quotient by a
+$q$-primary root of unity.  Its reduction in characteristic $q$ is
+one.  This proves the assertion for every prescribed generating
+closing path and completes the proof.
+\end{proof}
+
+\subsection{Moving units and distribution between ray levels}
+
+We next pass from fixed shifts of $a=u^d$ to the individual
+coordinates defined using $u$.  The construction uses a common
+generating path for two distinct rational norms, together with
+the complete orbits of the moving shifts.
+
+\begin{proposition}[Moving-unit distribution]\label{prop:moving-unit}
+Let $\fs$ be admissible at $\ff$ with $\Nm\fs=p$, and let $\fb$
+be a degree-one prime of norm $q$ with $q\nmid6p\Nm\ff$.  Put
+$d=\ord_{(\OO/\fb)^\times}(u)$ and $a=u^d$.  For every
+$L=L_g$ there exists a common generating path
+$\scrP=(C_0,C_1,C_0R)$ for the two prime enlargements.  Its
+concatenation
+\[
+ \scrP^{[d]}=\scrP(\scrP R)\cdots(\scrP R^{d-1})
+\]
+is closed by $a^{-1}$.  For $M=L$ or $\fs^{-1}L$ and
+$h\in\fb^{-1}L/L$, viewed also in $\fb^{-1}M/M$, one has
+\begin{equation}\label{eq:moving-orbit}
+ \begin{aligned}
+ &\frac{J_M(-1+h;\scrP^{[d]})}
+        {J_M(-1;\scrP^{[d]})}\\
+ &\qquad=\prod_{i=0}^{d-1}
+   \frac{J_M(-1+u^{-i}h;\scrP)}
+        {J_M(-1;\scrP)}.
+ \end{aligned}
+\end{equation}
+If, in addition, $q$ has splitting type $(1,2)$ and
+$q\nmid\calE_{\ff}(p)$, each of the two ratios on the left belongs
+to $1+\fm_v$ for every valuation $v$ above $\fb$.
+
+For the natural projection
+$\pi_{\ff\fb,\ff}\colon G_{\ff\fb}\to G_{\ff}$ one has
+\begin{equation}\label{eq:norm-new}
+ \boxed{\displaystyle
+ \prod_{\pi_{\ff\fb,\ff}(g')=x}F_{\ff\fb,\fs}(g')
+   =\frac{F_{\ff,\fs}(x)}
+          {F_{\ff,\fs}(x[\fb]^{-1})}.}
+\end{equation}
+For a degree-one prime $\fl\mid\ff$ the corresponding increment
+of the conductor satisfies
+\begin{equation}\label{eq:norm-old}
+ \prod_{\pi_{\ff\fl,\ff}(g')=x}F_{\ff\fl,\fs}(g')
+   =F_{\ff,\fs}(x).
+\end{equation}
+Finally, for admissible smoothings $\fs,\fb$ of distinct rational
+norms $p,q$ at the same level, write $T_xV(g)=V(gx)$ and use
+multiplicative notation for the action of the integral group ring.
+Then
+\begin{equation}\label{eq:exchange}
+ \boxed{\displaystyle
+ F_{\ff,\fs}^{\,q-T_{[\fb]}}
+     =F_{\ff,\fb}^{\,p-T_{[\fs]}}.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At each of $p$ and $q$ choose an initial compatible projective
+direction.  Multiplication by $R$ preserves the prime enlargement
+line and therefore determines a compatible terminal direction.
+Choose an intermediate direction distinct from the initial and
+terminal directions at each prime.  The Chinese remainder theorem
+and the open half-space lifting argument of
+Section~\ref{sec:setup} provide $C_0,C_1$ with these prescriptions.
+The path $\scrP=(C_0,C_1,C_0R)$ is generating at both primes.
+
+If an axis of an edge on $L$ is $\gamma$, its primitive axis on
+$\fs^{-1}L$ is $\gamma/p$ and that on $\fb^{-1}L$ is $\gamma/q$.
+At the other prime this division is by a local unit.  The
+generating property at that prime is unchanged.  In particular
+$\scrP^{[d]}$ is a $\fb$-generating path on both $L$ and
+$\fs^{-1}L$, and its endpoint is $C_0R^d=C_0a^{-1}$.
+The natural map from $\fb^{-1}L/L$ to $\fb^{-1}M/M$ is an
+isomorphism for $M=\fs^{-1}L$, since the two enlargement indices
+are coprime.
+
+Covariance \eqref{eq:cov} and $u^{-i}-1\in\ff\subseteq M$ give
+\[
+ J_M(-1+h;\scrP R^i)=J_M(-1+u^{-i}h;\scrP).
+\]
+Multiplying these identities, and then dividing by the product at
+$h=0$, proves \eqref{eq:moving-orbit}.  Under the additional
+hypotheses on $q$, the shift $-1$ is $a$-fixed and
+Theorem~\ref{thm:local-translation} applies separately to both
+lattices.  Their smoothed ratio consequently lies in $1+\fm_v$.
+
+We prove the distribution formula for a fresh prime.  Since
+$\fs$ and $\fb$ have distinct rational norms, refinement on both
+lattices, with the same quotient representatives, gives
+\begin{equation}\label{eq:smoothed-refinement}
+ \begin{aligned}
+ &\mathcal S_{\fs,\fb^{-1}L}(-1;\scrP)\\
+ &\qquad=\prod_{h\in\fb^{-1}L/L}
+           \mathcal S_{\fs,L}(-1+h;\scrP).
+ \end{aligned}
+\end{equation}
+Choose $\fd$ in the lower class $g$ prime to the upper modulus
+$\ff\fb$ and put $L=\ff\fd^{-1}$.  The left side of
+\eqref{eq:smoothed-refinement} is $F_{\ff,\fs}(g[\fb])$.
+Fix a generator $h_0$ of $\fb^{-1}L/L$.  For
+$t\in\F_q^\times$ choose $x_t\in k$ with
+\[
+ (x_t)_R>0,\qquad x_t\equiv1-th_0\pmod L.
+\]
+A positive representative can be obtained by adding a sufficiently
+large positive element of $L$.  Define
+\[
+ \fd_t=(x_t)\fb\fd.
+\]
+At $\fb$, the element $h_0$ has valuation $-1$ since
+$L_{\fb}=\OO_{\fb}$, and hence $x_t$ has valuation $-1$.
+At the primes of $\ff$, $x_t$ is congruent to one to the prescribed
+orders.  At every remaining prime, the defining congruence gives
+the lower bound on the valuation of $x_t$ needed for integrality
+of $(x_t)\fb\fd$.  Thus $\fd_t$ is integral and prime to the upper
+modulus.  Its lower ray class is $g[\fb]$.
+
+The upper shifted lattice is obtained from
+\[
+ \ff\fb\fd_t^{-1}=x_t^{-1}L.
+\]
+Scaling by $x_t$ identifies its shift $-1$ with $-1+th_0$ on $L$,
+and the same scaling identifies the smoothing enlargements.  Two
+of these ideals define the same upper narrow class exactly when
+the positive lower ray generator relating them can be adjusted by
+a power of $u$ to be one modulo $\fb$.  The elements $x_t$ and
+$x_{t'}$ have the same valuation at $\fb$, and the residue of
+$x_t/x_{t'}$ there is $t/t'$.  It follows that the equivalence
+classes are the orbits of $\langle u\rangle$ on $\F_q^\times$.
+
+For clarity, the ray class exact sequence at the fresh prime
+identifies the kernel of $\pi_{\ff\fb,\ff}$ with
+\[
+ (\OO/\fb)^\times/\langle u\bmod\fb\rangle.
+\]
+All upper lifts have therefore been obtained.  The orbit length
+is $d$, the upper positive ray generator is $u^d$, and the number
+of upper classes in the fiber is
+\begin{equation}\label{eq:fiber-size}
+ m=\frac{q-1}{d}.
+\end{equation}
+For the orbit represented by $t$, its upper coordinate is the
+product of the $d$ smoothed moving shifts on $\scrP$ in
+\eqref{eq:moving-orbit}.  This follows by scaling the upper
+generating path to $\scrP^{[d]}$ and applying covariance.
+The zero cell in \eqref{eq:smoothed-refinement} is the single
+lower coordinate $F_{\ff,\fs}(g)$.  Consequently
+\[
+ F_{\ff,\fs}(g[\fb])
+   =F_{\ff,\fs}(g)
+      \prod_{\pi_{\ff\fb,\ff}(g')=g[\fb]}
+          F_{\ff\fb,\fs}(g').
+\]
+Replacing $g[\fb]$ by $x$ proves \eqref{eq:norm-new}.
+
+For the conductor increment at a degree-one prime $\fl\mid\ff$,
+apply \eqref{eq:refinement} to $\fl L\subset L$, and also to
+$\fs^{-1}\fl L\subset\fs^{-1}L$.  The quotient $L/\fl L$ is
+cyclic of prime order $\Nm\fl$, and the natural map to the
+corresponding smoothed quotient is an isomorphism.  A path
+generating at $\fs$ remains generating on $\fl L$, because the
+index of the latter lattice is prime to $p$.  We obtain
+\[
+ \mathcal S_{\fs,L}(-1;\scrP)
+   =\prod_{h\in L/\fl L}
+       \mathcal S_{\fs,\fl L}(-1+h;\scrP).
+\]
+For every $h$ choose a positive $x_h\equiv1-h\pmod{\fl L}$.
+Now $(x_h)\fd$ is integral and prime to $\ff\fl$, since the
+reduction of $x_h$ at each prime of $\ff$ is already one.
+It represents a lift of $g$, with scaled upper lattice $\fl L$.
+
+The positive lower ray units act on these cells by
+$-1+h\mapsto u^{-1}(-1+h)$ modulo $\fl L$.  As
+$(u-1)L\subseteq\fl L$, the action on $h$ is translation by
+$1-u^{-1}$ modulo $\fl L$.  Its orbit length is the index of the
+positive ray units at $\ff\fl$ in those at $\ff$.  Equivalently,
+the local quotient of principal units at the raised prime,
+modulo the image of the lower ray units, parametrizes the fiber
+of the ray class projection.  The choices $x_h$ run through all
+these residues, and multiplication over each complete orbit gives
+the corresponding upper coordinate by covariance.  Every cell is
+primitive at the raised conductor.  There is no cell to remove,
+which proves \eqref{eq:norm-old}.
+
+Finally take a common generating path at the distinct smoothing
+norms $p$ and $q$.  Its use on the four lattices
+\[
+ L,\quad \fs^{-1}L,\quad \fb^{-1}L,\quad
+ \fs^{-1}\fb^{-1}L
+\]
+is legitimate by the local-unit observation at the beginning of
+the proof.  In the following calculation all products have shift
+$-1$ and this common path.  The common-path expansion over the
+four lattices gives
+\[
+ \begin{aligned}
+ \frac{F_{\ff,\fs}(g)^q}{F_{\ff,\fs}(g[\fb])}
+   &=\frac{J_{\fs^{-1}L}^{\,q}J_{\fb^{-1}L}^{\,p}}
+           {J_L^{\,pq}J_{\fs^{-1}\fb^{-1}L}}\\
+   &=\frac{F_{\ff,\fb}(g)^p}{F_{\ff,\fb}(g[\fs])}.
+ \end{aligned}
+\]
+This is \eqref{eq:exchange}.
+\end{proof}
+
+\subsection{Independent algebraicity and the two local congruences}
+
+The preceding calculation gives a relation at every extension of
+the valuation at $\fb$ without any algebraicity assumption on the
+analytic values.  We first exploit this freedom of extension, and
+then contract the resulting statements to finite number fields.
+
+\begin{theorem}[Algebraicity and the congruences \textup{(F)} and
+\textup{(U)}]\label{thm:algebraicity-F-U}
+For every nonzero proper integral ideal $\ff$ and every admissible
+smoothing $\fs$ of norm $p$, all coordinates of
+$F_{\ff,\fs}$ are nonzero algebraic numbers.
+
+Let $q$ have splitting type $(1,2)$ with degree-one prime $\fb$.
+If $q\nmid\calE_{\ff}(p)$, then for every finite extension $E_0/k$
+containing $F_{\ff,\fs}(g)$ for all $g\in\raygroup$ and every
+prime $\fB\mid\fb$ of $E_0$,
+\begin{equation}\label{eq:fixed-congruence}
+ \begin{aligned}
+ F_{\ff,\fs}(g)&\in\OO_{E_0,\fB}^{\times},\\
+ F_{\ff,\fs}(g)^q&\equiv
+       F_{\ff,\fs}(g[\fb])\pmod{\fB}.
+ \end{aligned}
+\end{equation}
+Separately, if $q\nmid\calE_{\ff}(1)$, then for every finite
+extension $E_0/k$ containing $F_{\ff,\fb}(g)$ for all
+$g\in\raygroup$ and every prime $\fB\mid\fb$ of $E_0$,
+\begin{equation}\label{eq:diagonal-congruence}
+ F_{\ff,\fb}(g)\equiv1\pmod{\fB}
+ \qquad(g\in\raygroup).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix the smoothing $\fs$ and an auxiliary transposition prime
+$q\nmid\calE_{\ff}(p)$.  Abbreviate $F=F_{\ff,\fs}$, fix a lower
+ray class $g$, and put
+\[
+ X=F(g),\qquad
+ d=\ord_{(\OO/\fb)^\times}(u),\qquad
+ m=(q-1)/d.
+\]
+Let $Y_1,\ldots,Y_m$ be the upper coordinates for the smoothing
+$\fs$ at conductor $\ff\fb$ above $g[\fb]$, with the indexing
+provided by Proposition~\ref{prop:moving-unit}.  Define
+\[
+ Z_i=\frac{Y_i}{X^d}.
+\]
+For every extension $v$ to $\C$ of the valuation at $\fb$, the
+moving-unit formula \eqref{eq:moving-orbit} and
+Theorem~\ref{thm:local-translation} applied on both $L_g$ and
+$\fs^{-1}L_g$ give
+\begin{equation}\label{eq:upper-ratios}
+ Z_i\in1+\fm_v\qquad(1\leq i\leq m).
+\end{equation}
+Indeed, the upper coordinate is the smoothed product over the
+corresponding complete orbit, and the denominator $X^d$ is the
+same product over the fixed shift.  The ratio on each lattice is
+a local translation quotient for the closing path $\scrP^{[d]}$.
+Their smoothing preserves membership in $1+\fm_v$.
+
+The distribution identity \eqref{eq:norm-new} and $1+dm=q$
+give
+\begin{equation}\label{eq:universal-ratio}
+ \begin{aligned}
+ \prod_{i=1}^m Z_i
+   &=\frac{F(g[\fb])}{X^{1+dm}}\\
+   &=\frac{F(g[\fb])}{F(g)^q}\in1+\fm_v.
+ \end{aligned}
+\end{equation}
+Taking valuations yields
+\begin{equation}\label{eq:valuation-permutation}
+ v(F(g[\fb]))=q\,v(F(g)).
+\end{equation}
+Translation by $[\fb]$ is a permutation of the finite group
+$\raygroup$.  If the cycle through $g$ has length $r$, iteration
+gives
+\[
+ (q^r-1)v(F(g))=0.
+\]
+The value group is torsion-free, so
+\begin{equation}\label{eq:universal-zero}
+ v(F(g))=0
+\end{equation}
+for every $g$ and every extension $v$ under consideration.
+
+We now prove algebraicity directly from \eqref{eq:universal-zero}.
+The normal closure of $k$ over $\Q$ has Galois group $S_3$, since
+a cubic field of signature $(1,1)$ is nonnormal and its
+discriminant is negative.  Chebotarev's theorem for the
+transposition conjugacy class gives infinitely many rational primes
+of splitting type $(1,2)$.  Only finitely many are excluded by
+$\calE_{\ff}(p)$, so an auxiliary prime as above exists for every
+fixed admissible smoothing.
+
+Suppose a coordinate $X_0=F(g_0)$ were transcendental over
+$\Qbar$.  Extend $\{X_0\}$ to a transcendence basis of $\C$ over
+$\Qbar$, and write the other members of the basis as a set
+$\mathcal B$.  Choose a prolongation of the valuation at $\fb$ to
+$\Qbar$ and normalize it by $v(q)=1$.  On the rational function
+field
+\[
+ \Qbar(X_0/q,\mathcal B)
+\]
+take the Gauss valuation in which $X_0/q$ and every member of
+$\mathcal B$ have weight zero and algebraically independent
+residues over the residue field of $\Qbar$.  On a nonzero polynomial
+in finitely many of these variables the value is the minimum of
+the values of its coefficients, and the quotient rule extends the
+valuation to the rational function field.  Algebraic independence
+of the residue variables ensures multiplicativity.  In particular,
+\[
+ v(X_0/q)=0,\qquad v(X_0)=1.
+\]
+The field $\C$ is algebraic over this rational function field.
+The extension theorem for valuations, equivalently domination by
+a valuation ring in the algebraic extension, supplies a prolongation
+to $\C$.  It still extends the valuation at $\fb$ and still has
+$v(X_0)=1$, contradicting \eqref{eq:universal-zero}.  This proves
+algebraicity of every coordinate.  Nonvanishing was already proved
+for the defining products in Proposition~\ref{prop:wedge}.
+
+Let $E_0/k$ now be any finite extension containing the fixed
+smoothing tuple and let $\fB\mid\fb$ be any of its primes.
+Extend the valuation of $E_0$ at $\fB$ to $\C$.  Such an extension
+can be obtained by first giving weight zero to a transcendence
+basis and then extending over the remaining algebraic extension.
+Contracting \eqref{eq:universal-zero} to $E_0$ proves that every
+coordinate is a local unit at $\fB$.  Contracting
+\eqref{eq:universal-ratio} and multiplying by the unit $F(g)^q$
+gives \eqref{eq:fixed-congruence}.  Since $\fB$ was arbitrary,
+this proves \textup{(F)} at every prolongation.
+
+It remains to prove the diagonal assertion.  Fix a transposition
+prime $q\nmid\calE_{\ff}(1)$, and use its degree-one prime $\fb$
+as the smoothing prime itself.  It is admissible at $\ff$.
+By the algebraicity argument just completed, applied to this fixed
+smoothing with other auxiliary transposition primes, all coordinates
+of $F_{\ff,\fb}$ are algebraic.  The congruence at the smoothing
+prime requires a separate calculation.
+
+For $L=L_g$ choose a $\fb$-generating path
+$\scrP\colon C\to CR$.  Direct refinement of the numerator of
+\eqref{eq:phys-family} gives
+\begin{equation}\label{eq:diagonal-refinement}
+ \begin{aligned}
+ F_{\ff,\fb}(g)
+   &=\frac{\displaystyle\prod_{h\in\fb^{-1}L/L}
+                    J_L(-1+h;\scrP)}
+           {J_L(-1;\scrP)^q}\\
+   &=\prod_{\substack{h\in\fb^{-1}L/L\\h\ne0}}
+       \frac{J_L(-1+h;\scrP)}{J_L(-1;\scrP)}.
+ \end{aligned}
+\end{equation}
+The nonzero elements of $\fb^{-1}L/L$ split into complete orbits
+of $u^{-1}$ of length $d=\ord_{(\OO/\fb)^\times}(u)$.  For an
+orbit represented by $h$, covariance gives
+\[
+ \begin{aligned}
+ &\prod_{i=0}^{d-1}
+    \frac{J_L(-1+u^{-i}h;\scrP)}{J_L(-1;\scrP)}\\
+ &\qquad=
+    \frac{J_L(-1+h;\scrP^{[d]})}
+         {J_L(-1;\scrP^{[d]})}.
+ \end{aligned}
+\]
+The path on the right closes by $a^{-1}=u^{-d}$ and is
+$\fb$-generating.  Its initial shift is $a$-fixed.  Hence
+Theorem~\ref{thm:local-translation} puts the orbit product in
+$1+\fm_v$ for every extension $v$ of the valuation at $\fb$.
+Multiplication over the complete orbits in
+\eqref{eq:diagonal-refinement} yields
+\[
+ F_{\ff,\fb}(g)\in1+\fm_v
+\]
+for every such extension.
+
+Finally, let $E_0/k$ be any finite extension containing the entire
+diagonal tuple, and let $\fB$ be any prime of $E_0$ with
+$\fB\mid\fb$.  Extend its valuation to $\C$ and contract the last
+inclusion to $\OO_{E_0,\fB}$.  This gives
+\eqref{eq:diagonal-congruence}, proving \textup{(U)}.
+\end{proof}
+
+The construction and Corollary~\ref{cor:real-inertia}, together
+with Theorem~\ref{thm:algebraicity-F-U}, establish
+\textup{(E)}, \textup{(F)} and \textup{(U)} of
+Theorem~\ref{thm:main}.  The availability of \textup{(F)} at every
+prolongation will allow us to compare an individually specified
+arithmetic Frobenius with the corresponding translated coordinate.

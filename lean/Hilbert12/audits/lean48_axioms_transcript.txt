@@ -1,0 +1,141 @@
+=== LEAN VERSION ===
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== LAKE BUILD ===
+✔ [18250/18292] Built Hilbert12.Spec (11s)
+✔ [18252/18292] Built Hilbert12.CoreSpec (15s)
+✔ [18254/18292] Built Hilbert12.Bernoulli (11s)
+✔ [18256/18292] Built Hilbert12.TraceSpec (19s)
+✔ [18258/18292] Built Hilbert12.Smoothing (26s)
+✔ [18260/18292] Built Hilbert12.GateBObstructions (26s)
+✔ [18262/18292] Built Hilbert12.CoreConvSupport (20s)
+✔ [18264/18292] Built Hilbert12.CylinderSpec (20s)
+✔ [18266/18292] Built Hilbert12.GeneralPhase7 (30s)
+✔ [18268/18292] Built Hilbert12.NonCyclotomic (31s)
+✔ [18270/18292] Built Hilbert12.EliminationCerts (31s)
+✔ [18272/18292] Built Hilbert12.CoreExtremalDescent (15s)
+✔ [18274/18292] Built Hilbert12.ResidueTraceAlgebra (15s)
+✔ [18276/18292] Built Hilbert12.CylinderGeometry (16s)
+✔ [18278/18292] Built Hilbert12.KroneckerRigidity (16s)
+✔ [18280/18292] Built Hilbert12.CoreGaussAlgebraicity (12s)
+✔ [18282/18292] Built Hilbert12.CoreReciprocityUnit (12s)
+✔ [18284/18292] Built Hilbert12.CoreMasterTheorem (13s)
+✔ [18286/18292] Built Hilbert12.Proofs (11s)
+ℹ [18288/18292] Built Hilbert12.Audit (11s)
+info: Hilbert12/Audit.lean:19:0: 'Hilbert12.Audit.audit_I1_SquareClassObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:24:0: 'Hilbert12.Audit.audit_I2_AbelianCompositumExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:29:0: 'Hilbert12.Audit.audit_I3_CyclotomicFieldExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:34:0: 'Hilbert12.Audit.audit_I4_Delta23NonVacuityWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:39:0: 'Hilbert12.Audit.audit_I5_RadicalCandidate931' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:46:0: 'Hilbert12.Audit.audit_II1_SimultaneousSmoothingQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:51:0: 'Hilbert12.Audit.audit_II2_EqualNormDifferenceQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:56:0: 'Hilbert12.Audit.audit_II3_OddTupleRootOfUnityRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:61:0: 'Hilbert12.Audit.audit_II4_SameRationalPrimeExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:66:0: 'Hilbert12.Audit.audit_II5_C6PhaseCohomologyAndMod61' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:73:0: 'Hilbert12.Audit.audit_III1_B33CoreIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:78:0: 'Hilbert12.Audit.audit_III2_B33GeneralDistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:83:0: 'Hilbert12.Audit.audit_III3_FelderVarchenkoModularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:88:0: 'Hilbert12.Audit.audit_III4_CochainSmoothingAndRationalSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:95:0: 'Hilbert12.Audit.audit_IV1_TwoPlaceNonAbelianRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:100:0: 'Hilbert12.Audit.audit_IV2_SingleComplexPlaceAbelianRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:105:0: 'Hilbert12.Audit.audit_IV3_QuadraticTraceRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:112:0: 'Hilbert12.Audit.audit_V1_MetabelianCommutatorAnd12Conjugates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Hilbert12/Audit.lean:117:0: 'Hilbert12.Audit.audit_V2_DE005NormAnnihilationAndTensorDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:122:0: 'Hilbert12.Audit.audit_V3_ToricCorankAnd931SmithTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:127:0: 'Hilbert12.Audit.audit_V4_FourierGerbeWindingAndShiftBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Hilbert12/Audit.lean:134:0: 'Hilbert12.Audit.audit_VI1_D931ResultantFactorizationAndMod181' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Hilbert12/Audit.lean:139:0: 'Hilbert12.Audit.audit_VI2_D243EliminantMod61GcdAndSylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:144:0: 'Hilbert12.Audit.audit_VI3_D23TraceFourthPowerReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:151:0: 'Hilbert12.Audit.audit_VII1_GeneralDyadicUltrametricAndSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:156:0: 'Hilbert12.Audit.audit_VII2_SimultaneousValuationPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:161:0: 'Hilbert12.Audit.audit_VII3_OptimalSmoothingIdealCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:166:0: 'Hilbert12.Audit.audit_VII4_FrobeniusComplementGeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:171:0: 'Hilbert12.Audit.audit_VII5_FixedPointCommutatorIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:176:0: 'Hilbert12.Audit.audit_VII6_SymmetricPhaseExtensionAndSplitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Hilbert12/Audit.lean:181:0: 'Hilbert12.Audit.audit_VII7_InverseCyclotomicTwistDistribution' depends on axioms: [propext, Quot.sound]
+info: Hilbert12/Audit.lean:188:0: 'Hilbert12.Audit.audit_VIII_A1_PrimarySupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:193:0: 'Hilbert12.Audit.audit_VIII_A2_ReciprocalConstancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:198:0: 'Hilbert12.Audit.audit_VIII_A3_ScaledTraceConvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:203:0: 'Hilbert12.Audit.audit_VIII_B1_ExtremalDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:208:0: 'Hilbert12.Audit.audit_VIII_B2_DyadicToQAndRemoveK2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:213:0: 'Hilbert12.Audit.audit_VIII_B3_LocalTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:218:0: 'Hilbert12.Audit.audit_VIII_C1_GaussAlgebraicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:223:0: 'Hilbert12.Audit.audit_VIII_C2_Theorem5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:228:0: 'Hilbert12.Audit.audit_VIII_D1_ArtinReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:233:0: 'Hilbert12.Audit.audit_VIII_D2_GlobalUnitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:238:0: 'Hilbert12.Audit.audit_VIII_E1_AbelianTowerGeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:243:0: 'Hilbert12.Audit.audit_VIII_E2_MasterTheorem1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:250:0: 'Hilbert12.Audit.audit_IX_1_PrimitiveCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:255:0: 'Hilbert12.Audit.audit_IX_2_MatchedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:260:0: 'Hilbert12.Audit.audit_IX_3_SheetCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:265:0: 'Hilbert12.Audit.audit_IX_4_OddSectionAndIncrements' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hilbert12/Audit.lean:270:0: 'Hilbert12.Audit.audit_IX_5_ResidueTraceBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18290/18292] Built Hilbert12 (11s)
+Build completed successfully (18292 jobs).
+BUILD_RC=0
+=== CHECK Hilbert12/Audit.lean ===
+'Hilbert12.Audit.audit_I1_SquareClassObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_I2_AbelianCompositumExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_I3_CyclotomicFieldExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_I4_Delta23NonVacuityWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_I5_RadicalCandidate931' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_II1_SimultaneousSmoothingQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_II2_EqualNormDifferenceQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_II3_OddTupleRootOfUnityRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_II4_SameRationalPrimeExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_II5_C6PhaseCohomologyAndMod61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_III1_B33CoreIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_III2_B33GeneralDistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_III3_FelderVarchenkoModularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_III4_CochainSmoothingAndRationalSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IV1_TwoPlaceNonAbelianRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IV2_SingleComplexPlaceAbelianRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IV3_QuadraticTraceRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_V1_MetabelianCommutatorAnd12Conjugates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Hilbert12.Audit.audit_V2_DE005NormAnnihilationAndTensorDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_V3_ToricCorankAnd931SmithTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_V4_FourierGerbeWindingAndShiftBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Hilbert12.Audit.audit_VI1_D931ResultantFactorizationAndMod181' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Hilbert12.Audit.audit_VI2_D243EliminantMod61GcdAndSylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VI3_D23TraceFourthPowerReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII1_GeneralDyadicUltrametricAndSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII2_SimultaneousValuationPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII3_OptimalSmoothingIdealCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII4_FrobeniusComplementGeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII5_FixedPointCommutatorIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VII6_SymmetricPhaseExtensionAndSplitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Hilbert12.Audit.audit_VII7_InverseCyclotomicTwistDistribution' depends on axioms: [propext, Quot.sound]
+'Hilbert12.Audit.audit_VIII_A1_PrimarySupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_A2_ReciprocalConstancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_A3_ScaledTraceConvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_B1_ExtremalDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_B2_DyadicToQAndRemoveK2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_B3_LocalTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_C1_GaussAlgebraicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_C2_Theorem5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_D1_ArtinReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_D2_GlobalUnitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_E1_AbelianTowerGeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_VIII_E2_MasterTheorem1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IX_1_PrimitiveCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IX_2_MatchedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IX_3_SheetCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IX_4_OddSectionAndIncrements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert12.Audit.audit_IX_5_ResidueTraceBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_RC=0
+

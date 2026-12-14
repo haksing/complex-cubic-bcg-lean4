@@ -1,0 +1,142 @@
+# Machine-readable formalization catalog for Hilbert12 (Lean 4.36.0 + Mathlib 4.36.0)
+package: Hilbert12
+lean_toolchain: leanprover/lean4:v4.36.0
+mathlib_revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+total_files: 21
+total_lines: 14716
+total_audited_declarations: 48
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+custom_axioms: 0
+sorry_count: 0
+
+sections:
+  - id: I
+    title: Non-cyclotomic exclusion and benchmark arithmetic
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/NonCyclotomic.lean
+    manuscript_sections: ["§8", "§11"]
+    declarations:
+      - audit_I1_SquareClassObstruction
+      - audit_I2_AbelianCompositumExclusion
+      - audit_I3_CyclotomicFieldExclusion
+      - audit_I4_Delta23NonVacuityWitness
+      - audit_I5_RadicalCandidate931
+
+  - id: II
+    title: Simultaneous smoothing and Kummer phases
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/Smoothing.lean
+    manuscript_sections: ["§7.2", "§9"]
+    declarations:
+      - audit_II1_SimultaneousSmoothingQuotient
+      - audit_II2_EqualNormDifferenceQuotient
+      - audit_II3_OddTupleRootOfUnityRigidity
+      - audit_II4_SameRationalPrimeExchange
+      - audit_II5_C6PhaseCohomologyAndMod61
+
+  - id: III
+    title: Bernoulli polynomials and Felder-Varchenko modularity
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/Bernoulli.lean
+    manuscript_sections: ["§2.2", "§9"]
+    declarations:
+      - audit_III1_B33CoreIdentities
+      - audit_III2_B33GeneralDistribution
+      - audit_III3_FelderVarchenkoModularity
+      - audit_III4_CochainSmoothingAndRationalSigns
+
+  - id: IV
+    title: Kronecker rigidity
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/KroneckerRigidity.lean
+    manuscript_sections: ["§6.4", "§11"]
+    declarations:
+      - audit_IV1_TwoPlaceNonAbelianRigidity
+      - audit_IV2_SingleComplexPlaceAbelianRigidity
+      - audit_IV3_QuadraticTraceRigidity
+
+  - id: V
+    title: Structural obstructions
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/GateBObstructions.lean
+    manuscript_sections: ["§11"]
+    declarations:
+      - audit_V1_MetabelianCommutatorAnd12Conjugates
+      - audit_V2_DE005NormAnnihilationAndTensorDet
+      - audit_V3_ToricCorankAnd931SmithTorsion
+      - audit_V4_FourierGerbeWindingAndShiftBoundary
+
+  - id: VI
+    title: Algebraic elimination certificates
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/EliminationCerts.lean
+    manuscript_sections: ["§8", "§10"]
+    declarations:
+      - audit_VI1_D931ResultantFactorizationAndMod181
+      - audit_VI2_D243EliminantMod61GcdAndSylvester
+      - audit_VI3_D23TraceFourthPowerReduction
+
+  - id: VII
+    title: General algebraic and phase-extension machinery
+    spec_file: Hilbert12/Spec.lean
+    proof_file: Hilbert12/GeneralPhase7.lean
+    manuscript_sections: ["§6", "§7.2", "§12.1"]
+    declarations:
+      - audit_VII1_GeneralDyadicUltrametricAndSpan
+      - audit_VII2_SimultaneousValuationPotential
+      - audit_VII3_OptimalSmoothingIdealCriterion
+      - audit_VII4_FrobeniusComplementGeneration
+      - audit_VII5_FixedPointCommutatorIntersection
+      - audit_VII6_SymmetricPhaseExtensionAndSplitting
+      - audit_VII7_InverseCyclotomicTwistDistribution
+
+  - id: VIII
+    title: Core proof chain (§4-§7.1) and conditional Master Theorem 1.1
+    spec_file: Hilbert12/CoreSpec.lean
+    proof_files:
+      - Hilbert12/CoreConvSupport.lean
+      - Hilbert12/CoreExtremalDescent.lean
+      - Hilbert12/CoreGaussAlgebraicity.lean
+      - Hilbert12/CoreReciprocityUnit.lean
+      - Hilbert12/CoreMasterTheorem.lean
+    manuscript_sections: ["§4", "§5", "§6", "§7.1", "Theorem 1.1"]
+    typed_interfaces:
+      - ScaledTraceData
+      - TypeIITraceBundle
+      - ResidueTraceSystem
+      - ClassicalArithmeticSystem
+    declarations:
+      - audit_VIII_A1_PrimarySupport
+      - audit_VIII_A2_ReciprocalConstancy
+      - audit_VIII_A3_ScaledTraceConvolution
+      - audit_VIII_B1_ExtremalDescent
+      - audit_VIII_B2_DyadicToQAndRemoveK2
+      - audit_VIII_B3_LocalTranslation
+      - audit_VIII_C1_GaussAlgebraicity
+      - audit_VIII_C2_Theorem5_4
+      - audit_VIII_D1_ArtinReciprocity
+      - audit_VIII_D2_GlobalUnitness
+      - audit_VIII_E1_AbelianTowerGeneration
+      - audit_VIII_E2_MasterTheorem1_1
+
+  - id: IX
+    title: Primitive cylinder, matched products, sheet correction, and residue trace bridge (§2.3-§3.2)
+    spec_files:
+      - Hilbert12/CylinderSpec.lean
+      - Hilbert12/TraceSpec.lean
+    proof_files:
+      - Hilbert12/CylinderGeometry.lean
+      - Hilbert12/ResidueTraceAlgebra.lean
+    manuscript_sections: ["§2.3", "§2.4", "§3.1", "§3.2"]
+    typed_interfaces:
+      - ThetaGammaSystem
+      - CylinderContourInput
+    declarations:
+      - audit_IX_1_PrimitiveCylinder
+      - audit_IX_2_MatchedProducts
+      - audit_IX_3_SheetCorrection
+      - audit_IX_4_OddSectionAndIncrements
+      - audit_IX_5_ResidueTraceBridge

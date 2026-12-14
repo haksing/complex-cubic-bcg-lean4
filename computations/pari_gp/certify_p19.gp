@@ -1,0 +1,27 @@
+/* Native PARI/GP 2.19.1 Certification for P8-C/D norm-19 pure-cubic quartic P_19 */
+print("=== MODEL: Delta = -3267 pure-cubic norm-19 quartic P_19 ===");
+B = bnfinit(y^3 - 11, 1);
+if(bnfcertify(B) != 1, error("P19 base bnfcertify failed"));
+N = B.nf;
+print("  bnfcertify = 1, disc(k) = ", N.disc, ", h_k = ", B.no);
+b = -4348 + 2834*y - 395*y^2;
+c = 10587815 - 8724248*y + 1782164*y^2;
+P19 = x^4 + b*x^3 + c*x^2 + b*x + 1;
+if(rnfisabelian(N, P19) != 1, error("P19 rnfisabelian failed"));
+print("  rnfisabelian = 1");
+C = rnfconductor(B, P19);
+P = idealhnf(N, 19, y - 5);
+if(idealnorm(N, P) != 19, error("P19 prime norm mismatch"));
+if(idealhnf(N, C[1][1]) != idealhnf(N, P), error("P19 finite conductor mismatch"));
+if(C[1][2][1] != 1, error("P19 infinite conductor mismatch"));
+D = rnfdisc(N, P19)[1];
+if(idealhnf(N, D) != idealhnf(N, idealpow(N, P, 2)), error("P19 rel disc mismatch"));
+A = abs(N.disc)^4 * idealnorm(N, D);
+Rabs = rnfequation(N, P19);
+Dmax = abs(nfdisc(Rabs));
+if(A != 41124794405985081 || Dmax != 41124794405985081, error("P19 abs disc mismatch"));
+print("  rnfconductor = ", C[1], ", N(f_fin) = ", idealnorm(N, C[1][1]), ", N(d_rel) = ", idealnorm(N, D));
+print("  |Delta_H| = ", Dmax, " [EXACT MATCH]");
+print("  STATUS: PASS_NATIVE_PARI_CERT");
+print("=== P19 NATIVE PARI/GP CERTIFICATIONS PASSED ===");
+quit;

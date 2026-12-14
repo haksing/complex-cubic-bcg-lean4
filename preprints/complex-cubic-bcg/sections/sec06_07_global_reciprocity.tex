@@ -1,0 +1,2043 @@
+\section{Artin reciprocity, global unitness, and effective conductors}
+\label{sec:global}
+
+We retain the arithmetic Frobenius convention and the physical
+normalization of \eqref{eq:phys-family}.  Throughout this section,
+unless the level is allowed to vary explicitly, write
+\[
+ H=H_{\ff},\qquad G=\raygroup,\qquad
+ F_{\fs}(g)=F_{\ff,\fs}(g),\qquad p=\Nm\fs.
+\]
+We identify $G$ with $\Cl_k^+(\ff)$ by the Artin map and denote the
+automorphism corresponding to $g$ by $\sigma_g$.  Let $j\in G$ be the
+image of inertia at the real place, allowing $j=1$.
+
+Theorem~\ref{thm:local-translation} and the distribution argument of
+Proposition~\ref{prop:moving-unit} gave the two congruences of
+Theorem~\ref{thm:algebraicity-F-U}.  The distinction between them
+will be important.  The congruence \textup{(F)} determines the
+arithmetic action on a fixed tuple, whereas the diagonal congruence
+\textup{(U)} will determine the remaining roots of unity in the
+Kummer formula of Section~\ref{sec:kummer}.
+
+\subsection{Individual arithmetic reciprocity}
+
+Let $M$ be the normal closure of $k$ over $\Q$.  Since $k$ has
+signature $(1,1)$, the group $\Gal(M/\Q)$ is $S_3$, and $M/k$ is
+quadratic.  Denote by $\mathscr B$ the set of degree-one primes
+$\fb$ of $k$ above unramified rational primes of splitting type
+$(1,2)$.  Each such rational prime gives exactly one member of
+$\mathscr B$.
+
+For a subset $\mathscr A\subseteq\mathscr B$, we use the relative
+upper Dirichlet density
+\[
+ \overline\delta_{\mathscr B}(\mathscr A)
+ =
+ \limsup_{s\downarrow1}
+ \frac{\displaystyle\sum_{\fb\in\mathscr A}(\Nm\fb)^{-s}}
+      {\displaystyle\sum_{\fb\in\mathscr B}(\Nm\fb)^{-s}}.
+\]
+When the limit exists, we write $\delta_{\mathscr B}(\mathscr A)$.
+Deleting finitely many primes leaves these densities unchanged.
+
+\begin{theorem}[Individual Artin reciprocity \textup{(AR)}]
+\label{thm:artin-reciprocity}
+For every proper nonzero integral ideal $\ff$ and every admissible
+smoothing prime $\fs$, one has
+\begin{equation}\label{eq:individual-artin}
+ F_{\ff,\fs}(1)\in H_{\ff}^{\times},
+ \qquad
+ F_{\ff,\fs}(g)=\sigma_g F_{\ff,\fs}(1)
+ \quad(g\in\raygroup).
+\end{equation}
+More generally, for a nonzero algebraic tuple indexed by $G$, the
+congruences \textup{(F)} at all prolongations on a set
+$\mathscr A\subseteq\mathscr B$ of relative upper Dirichlet density
+strictly greater than $1/2$ imply the same conclusion.  The strict
+inequality is sharp for this implication.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:algebraicity-F-U}, we may choose a finite Galois
+extension $\Omega/\Q$ containing $H$, $M$ and every coordinate of
+the tuple.  Put
+\[
+ \Gamma=\Gal(\Omega/k),\qquad
+ \Gamma_0=\Gal(\Omega/M),\qquad
+ \rho\colon\Gamma\longrightarrow G,
+\]
+where $\rho$ is restriction to $H$.  Thus $\Gamma_0$ is a normal
+subgroup of index two.  Write
+\[
+ D=\Gamma\setminus\Gamma_0.
+\]
+
+Fix $\tau\in D$.  By the Chebotarev density theorem over $k$,
+infinitely many primes of $k$ have Frobenius conjugate to $\tau$
+in $\Gamma$.  The primes of absolute residue degree greater than
+one have Dirichlet density zero, since their contribution to the
+prime sum is bounded as $s\downarrow1$.  We may consequently require
+these primes to have degree one.  We also omit primes ramified in
+$\Omega/\Q$ and those above divisors of the integer
+$\calE_{\ff}(p)$ of \eqref{eq:excl-mod}.
+
+The restriction of $\tau$ to $M$ is the nonidentity element of the
+stabilizer of $k$ in $S_3$, hence a transposition.  The resulting
+primes belong to $\mathscr B$.  For each of them choose a
+prolongation $\fP$ to $\Omega$ whose arithmetic Frobenius over $k$
+is $\tau$ itself.  If $q=\Nm\fb$, then $\rho(\tau)=[\fb]$, and
+\textup{(F)} gives, simultaneously for all $g\in G$,
+\begin{equation}\label{eq:artin-congruence-lift}
+ \tau F_{\fs}(g)
+ \equiv F_{\fs}(g)^q
+ \equiv F_{\fs}(g\rho(\tau))
+ \pmod{\fP}.
+\end{equation}
+Here the unit assertion in \textup{(F)} ensures that all the
+reductions are defined.
+
+A nonzero algebraic number has nonzero valuation at only finitely
+many finite primes of a number field containing it.  Applying this
+observation to each of the differences in
+\eqref{eq:artin-congruence-lift} yields
+\begin{equation}\label{eq:artin-exact-lift}
+ \tau F_{\fs}(g)=F_{\fs}(g\rho(\tau))
+ \qquad(g\in G,\ \tau\in D).
+\end{equation}
+The set
+\[
+ S=\{\tau\in\Gamma:
+       \tau F_{\fs}(g)=F_{\fs}(g\rho(\tau))
+       \text{ for every }g\in G\}
+\]
+is a subgroup.  Indeed, the translation identities are preserved
+under composition and inversion, since $G$ is abelian.  The whole
+coset $D$ lies in $S$.  For any fixed $\tau_0\in D$ and
+$\gamma\in\Gamma_0$, both $\gamma\tau_0$ and $\tau_0$ lie in $D$,
+so that
+\[
+ \gamma=(\gamma\tau_0)\tau_0^{-1}\in S.
+\]
+Thus $S=\Gamma$.  In particular $\ker\rho$ fixes the tuple
+coordinatewise.  Its coordinates belong to $H$, and specializing
+the resulting action to the identity coordinate proves
+\eqref{eq:individual-artin}.
+
+We prove the density assertion in the same finite realization for
+an arbitrary algebraic tuple $A=(A(g))_{g\in G}$.  Define $S$ by
+the preceding translation identities with $A$ in place of
+$F_{\fs}$, and put
+\[
+ S^{\mathrm{nor}}
+   =\bigcap_{\gamma\in\Gamma}\gamma S\gamma^{-1}.
+\]
+There are only finitely many differences
+\[
+ \tau A(g)-A(g\rho(\tau)),
+ \qquad \tau\in\Gamma,\quad g\in G.
+\]
+Outside the finite union of the supports of the nonzero ones,
+together with the primes of nonintegrality and ramification, a
+congruence at a given prolongation forces its Frobenius element to
+belong to $S$.  The hypothesis at every prolongation therefore
+forces the entire Frobenius conjugacy class into $S$, or
+equivalently its elements into $S^{\mathrm{nor}}$.
+
+Chebotarev gives $\delta(\mathscr B)=1/2$ among primes of $k$ and
+hence
+\[
+ \overline\delta_{\mathscr B}(\mathscr A)
+ \le
+ \frac{|D\cap S^{\mathrm{nor}}|}{|D|}.
+\]
+If $S^{\mathrm{nor}}$ meets $D$, its intersection with $D$ is a
+coset of $S^{\mathrm{nor}}\cap\Gamma_0$ in $S^{\mathrm{nor}}$.
+Consequently
+\[
+ \frac{|D\cap S^{\mathrm{nor}}|}{|D|}
+ =\frac{|S^{\mathrm{nor}}|}{|\Gamma|}.
+\]
+For a proper subgroup the last quantity is at most $1/2$, and the
+same bound is immediate when the intersection is empty.  Relative
+upper density greater than $1/2$ thus forces $S=\Gamma$.
+
+For sharpness, take the modulus $5\OO$ and the even quadratic
+character $\psi$ of its narrow ray group arising from
+$k(\sqrt5)/k$.  Equivalently,
+\[
+ \psi([\fd])=\left(\frac{\Nm\fd}{5}\right)
+ \qquad ((\fd,5\OO)=1).
+\]
+The quadratic extension $k(\sqrt5)/k$ is nontrivial because
+$[k:\Q]=3$.  It differs from $M/k$, since the real place of $k$
+splits in the former and becomes complex in the latter.  Their
+compositum over $k$ has Galois group of order four.  The algebraic
+unit tuple $A(g)=\psi(g)$ satisfies the inversion identity
+$A(jg)=A(g)^{-1}$.  At every odd degree-one prime away from the
+modulus its Frobenius congruences hold precisely when
+$\psi([\fb])=1$.  Among the primes in $\mathscr B$ this condition
+has relative density $1/2$ by Chebotarev in the compositum.  Yet
+$A(1)=1$ and $A$ is nonconstant, so individual Artin reciprocity
+fails for this tuple.
+\end{proof}
+
+\subsection{Distribution and exchange}
+
+We record the norm identities at the two sorts of conductor
+increment.  We shall also need the exchange identity for smoothing
+at distinct rational primes.  For a tuple $V$ on $G$ and $x\in G$,
+write
+\[
+ (T_xV)(g)=V(gx),\qquad
+ V^{m-T_x}=\frac{V^m}{T_xV}.
+\]
+All products and quotients of tuples are taken coordinatewise.
+For a prescribed path $\scrP$, put
+\[
+ \mathcal S_{\fs,L}(t;\scrP)
+  =\frac{J_{\fs^{-1}L}(t;\scrP)}
+         {J_L(t;\scrP)^p}.
+\]
+
+\begin{proposition}[Conductor distribution and smoothing exchange]
+\label{prop:global-distribution}
+The norm identities \eqref{eq:norm-new} and \eqref{eq:norm-old}
+of Proposition~\ref{prop:moving-unit} extend to every degree-one
+prime $\fl$ of norm $l\ne p$.  More precisely, let
+$\pi\colon G_{\ff\fl}\to G_{\ff}$ be restriction and let
+$x\in G_{\ff}$.  If $\fl\nmid\ff$, then
+\begin{equation}\label{eq:fresh-norm}
+ \prod_{\pi(g')=x}F_{\ff\fl,\fs}(g')
+ =
+ \frac{F_{\ff,\fs}(x)}
+      {F_{\ff,\fs}(x[\fl]^{-1})}.
+\end{equation}
+If $\fl\mid\ff$, then
+\begin{equation}\label{eq:raised-norm}
+ \prod_{\pi(g')=x}F_{\ff\fl,\fs}(g')
+ =F_{\ff,\fs}(x).
+\end{equation}
+For two admissible smoothing primes $\fs,\fb$ of distinct rational
+norms $p,q$, respectively, one has
+\begin{equation}\label{eq:smoothing-exchange}
+ F_{\fs}^{\,q-T_{[\fb]}}
+ =
+ F_{\fb}^{\,p-T_{[\fs]}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Only the original smoothing prime $\fs$ requires the
+prime-smoothing identity.  Refinement at $\fl$ uses the lattice
+distribution identity of Proposition~\ref{prop:wedge}, which also
+applies when $l=2$ or $3$, or when another prime above $l$ divides
+$\ff$.  Since $l\ne p$, the two lattices entering the smoothing
+have canonically identified displacement groups at $\fl$, and the
+path conditions at $l$ and $p$ can be imposed independently.
+
+For $\fl\nmid\ff$, take $L=L_{x[\fl]^{-1}}$ with a representative
+prime to $\ff\fl$.  The zero class in $\fl^{-1}L/L$ contributes
+$F_{\ff,\fs}(x[\fl]^{-1})$, and the nonzero classes give the
+fiber over $x$ upon passage to positive ray-unit orbits.
+For $\fl\mid\ff$, take $L=L_x$.  Every shifted class
+$-1+t+\fl L$ with $t\in L/\fl L$ is primitive at the raised
+modulus.  Both displacement groups have order $l$, so the orbit
+and concatenation arguments of Proposition~\ref{prop:moving-unit}
+apply unchanged, giving \eqref{eq:fresh-norm} and
+\eqref{eq:raised-norm}.  Finally, \eqref{eq:smoothing-exchange}
+is \eqref{eq:exchange} in the translation notation above.
+\end{proof}
+
+\subsection{Unitness at the ramified and unramified finite places}
+
+We first construct auxiliary ray fields in which a prescribed
+finite prime has large residue degree.  The construction takes
+place over $k$, before adjoining the ray field at the original
+level.  This order of operations allows the prescribed prime to
+ramify in that field.
+
+\begin{lemma}\label{lem:fresh-residue-degree}
+Fix a finite prime $\fq$ of $k$, a prime $\fP$ of $H$ above $\fq$,
+and $j\in G$ equal to real inertia.  For arbitrarily large odd
+rational primes $r$ there is a degree-one prime $\fl$, outside any
+prescribed finite set and prime to $\ff\fq$, such that
+\[
+ [\fl]=j\quad\text{in }G
+\]
+and, for $H'=H_{\ff\fl}$,
+\begin{equation}\label{eq:relative-residue-degree}
+ r\mid f(\fP'/\fP)
+ \qquad\text{for every }\fP'\mid\fP\text{ in }H'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $h_k$ be the ordinary class number of $k$.  Choose
+$\alpha\in k^\times$ and a fundamental positive unit $\eps$ such
+that
+\[
+ \fq^{h_k}=(\alpha),\qquad \sigR(\alpha)>0,\qquad
+ \OO^{\times,+}=\langle\eps\rangle .
+\]
+The sign of a generator of $\fq^{h_k}$ can be adjusted using
+$-1$.  Take an arbitrarily large odd prime $r$ avoiding the
+divisors of
+\[
+ 2h_k[H:k]\,|\Delta_k|\,\Nm\ff\,p\,\Nm\fq
+\]
+and the rational primes below the ramification support of $H/k$.
+
+Put $K_r=k(\zeta_r)$.  Since $r$ is unramified in $k$, the
+cyclotomic extension is totally ramified of degree $r-1$ at the
+primes of $k$ above $r$.  The field $H$ is unramified there.
+Every nontrivial subextension of $K_r/k$ is ramified there, so
+\begin{equation}\label{eq:cyclotomic-disjointness}
+ H\cap K_r=k.
+\end{equation}
+
+The classes of $\alpha$ and $\eps$ are independent in
+$K_r^\times/K_r^{\times r}$.  Indeed, in a relation
+\[
+ \alpha^m\eps^n=\beta^r,\qquad \beta\in K_r^\times,
+\]
+a valuation above $\fq$ implies $r\mid mh_k$, since $K_r/k$ is
+unramified at $\fq$.  Thus $r\mid m$.  After removing this
+$r$-th power, taking the norm to $k$ gives
+\[
+ \eps^{n[K_r:k]}\in k^{\times r}.
+\]
+The element whose $r$-th power occurs here is a unit.  The
+fundamental-unit property of $\eps$ and
+$r\nmid[K_r:k]$ imply $r\mid n$.
+
+Kummer theory now gives
+\[
+ [K_r(\eps^{1/r},\alpha^{1/r}):K_r]=r^2.
+\]
+This degree is prime to $[HK_r:K_r]=[H:k]$.  The two Galois
+extensions of $K_r$ are therefore linearly disjoint.  In view of
+\eqref{eq:cyclotomic-disjointness}, their compositum has an
+automorphism which restricts to $j$ on $H$, fixes $K_r$ and
+$\eps^{1/r}$, and acts nontrivially on $\alpha^{1/r}$.
+
+The compositum is Galois over $k$.  Chebotarev supplies degree-one
+primes $\fl$ of $k$ with a prolongation realizing the indicated
+automorphism.  We may avoid any prescribed finite set, including
+the primes above $6p\Nm\ff\,\Nm\fq$ and the ramification support
+of the compositum.  The residue field $\OO/\fl$ contains $\mu_r$,
+the image of $\eps$ is an $r$-th power, and the image of $\alpha$
+is not an $r$-th power.  For the last assertion, Frobenius acts
+nontrivially on the roots of $X^r-\alpha$ while fixing $\mu_r$,
+and these roots remain distinct upon reduction.  In particular
+every positive unit is an $r$-th power modulo $\fl$.
+
+Let $b_0$ be the order of $[\fq]$ in $\Cl_k^+(\fl)$.  If
+$r\nmid b_0$, there is a positive generator $\delta_0$ satisfying
+\[
+ \fq^{b_0}=(\delta_0),\qquad
+ \delta_0\equiv1\pmod{\fl}.
+\]
+Comparing the two generators of $\fq^{h_kb_0}$ gives
+\[
+ \alpha^{b_0}=\eps^n\delta_0^{h_k}
+ \qquad(n\in\Z).
+\]
+Reduction modulo $\fl$ contradicts the prescribed power residues,
+since raising to the power $b_0$ induces an automorphism of the
+quotient by $r$-th powers.  Hence $r\mid b_0$.
+
+The fresh ray field $k^+(\fl)$ is unramified at $\fq$, and its
+residue degree there is $b_0$ by arithmetic reciprocity.  It is a
+subfield of $H'=H_{\ff\fl}$.  For every $\fP'\mid\fP$, the residue
+field at $\fP'$ contains the residue field at the prime below it in
+$k^+(\fl)$.  Thus
+\[
+ r\mid f(\fP'/\fq).
+\]
+On the other hand,
+\[
+ f(\fP'/\fq)
+ =f(\fP'/\fP)f(\fP/\fq),\qquad
+ f(\fP/\fq)\mid[H:k].
+\]
+Our choice of $r$ proves \eqref{eq:relative-residue-degree}.
+This calculation uses multiplicativity of residue degrees, which
+holds also when $\fq$ ramifies in $H/k$.
+\end{proof}
+
+\begin{theorem}[Global unitness]\label{thm:global-unitness}
+Every coordinate of the physical family is a global unit in the
+narrow ray class field.  More precisely,
+\begin{equation}\label{eq:global-unit-artin}
+ \begin{aligned}
+ F_{\ff,\fs}(1)&\in\OO_{H_{\ff}}^\times,\\
+ F_{\ff,\fs}(g)&=\sigma_gF_{\ff,\fs}(1)
+                  \qquad(g\in\raygroup).
+ \end{aligned}
+\end{equation}
+The unit assertion holds at every finite prime, including the
+primes ramified in $H_{\ff}/k$ and the primes above the smoothing
+norm.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:real-inertia}, in the form \eqref{eq:inv},
+gives
+\begin{equation}\label{eq:real-inertia-inversion}
+ F_{\fs}(jg)=F_{\fs}(g)^{-1}.
+\end{equation}
+In particular, if $j=1$, every entry is a sign and the conclusion
+follows.
+
+Suppose $j\ne1$.  Fix $g\in G$ and a finite prime $\fP$ of $H$
+above $\fq$, with no restriction on the ramification of $\fq$.
+For each of the arbitrarily large primes $r$ in
+Lemma~\ref{lem:fresh-residue-degree}, choose $\fl$ as there and
+put $H'=H_{\ff\fl}$.  We take $\fl$ away from the rational
+smoothing norm, so that $\fs$ is admissible at both levels.
+
+Theorem~\ref{thm:artin-reciprocity} applies separately to the two
+levels, with the exclusion integer \eqref{eq:excl-mod} formed
+using the positive ray generator of the respective level.  Let
+$V=F_{\ff\fl,\fs}(g')$ for any lift $g'$ of $g$.  The relative
+Galois conjugates of $V$, counted with multiplicity, are the
+entries above $g$.  Consequently \eqref{eq:fresh-norm} and
+$[\fl]=j$ give
+\begin{equation}\label{eq:fresh-square-norm}
+ \Nm_{H'/H}V
+ =
+ \frac{F_{\fs}(g)}{F_{\fs}(g[\fl]^{-1})}
+ =F_{\fs}(g)^2,
+\end{equation}
+where we used \eqref{eq:real-inertia-inversion} in the last
+equality.
+
+Normalize all prime valuations to have value group $\Z$.
+The valuation formula for the relative norm gives
+\begin{equation}\label{eq:valuation-residue-descent}
+ 2v_{\fP}(F_{\fs}(g))
+ =
+ \sum_{\fP'\mid\fP}
+ f(\fP'/\fP)\,v_{\fP'}(V).
+\end{equation}
+Each coefficient on the right is divisible by $r$ by
+\eqref{eq:relative-residue-degree}.  The fixed integer on the
+left is therefore divisible by arbitrarily large rational primes,
+so it vanishes.  As $\fP$ and $g$ were arbitrary, all coordinates
+are global units.  The action in \eqref{eq:global-unit-artin} is
+\eqref{eq:individual-artin}.
+\end{proof}
+
+\subsection{Descent at the actual annihilator}
+
+Regard $k$ as a subfield of $\C$ through the chosen nonreal
+embedding, and write
+\[
+ \ee(k)=\{\ee(t):t\in k\},\qquad
+ \calU=\bigcup_{\substack{E\subset\Qbar\\ {[E:\Q]<\infty}}}
+                  \OO_E^\times.
+\]
+Thus $\calU$ is the group of global algebraic units.  For a full
+lattice $L\subset k$ and a positive real-expanding field unit $R$
+with $RL=L$, let $J_L(x;R)$ denote the raw endpoint along a
+prescribed path from $C$ to $CR$, whenever $Rx\equiv x\pmod{L}$.
+The different choices of such a path give the same class modulo
+$\ee(k)$ by the triangle identity and connector cancellation
+of Proposition~\ref{prop:wedge}.
+
+\begin{theorem}[Effective-conductor descent]
+\label{thm:effective-conductor}
+For every full lattice $L\subset k$ preserved by a unit $R$ with
+$\sigR(R)>1$, and every $R$-fixed class $x+L$, one has
+\begin{equation}\label{eq:effective-descent}
+ J_L(x;R)\in\ee(k)\calU.
+\end{equation}
+For a nonzero class on a fractional $\OO$-ideal, the conductor
+used in the descent is its actual annihilator
+\begin{equation}\label{eq:actual-annihilator}
+ \fc_x=\{b\in\OO:bx\in L\}.
+\end{equation}
+In particular,
+\[
+ x\in\ff^{-1}L/L\ \Longrightarrow\ \fc_x\mid\ff,
+ \qquad
+ Rx\equiv x\pmod{L}\ \Longrightarrow\ \fc_x\mid(R-1)\OO.
+\]
+Every algebraic element of the multiplicative group generated by
+these endpoints, $\ee(k)$ and $\calU$ is a global algebraic
+unit.
+\end{theorem}
+
+\begin{proof}
+We first record two properties of the exponential group.  It is
+saturated in $\C^\times$, since every $n$-th root of $\ee(t)$ has
+the form
+\[
+ \ee\bigl((t+m)/n\bigr),\qquad m\in\Z.
+\]
+Moreover,
+\begin{equation}\label{eq:exponential-algebraic-intersection}
+ \ee(k)\cap\Qbar^\times=\mu_\infty.
+\end{equation}
+For $t\in k\setminus\Q$, the value $\ee(t)$ is the determination
+of $(-1)^{2t}$ obtained from the logarithm $\pi\ii$ of $-1$.
+It is transcendental by the Gelfond--Schneider theorem.  Rational
+$t$ give exactly the roots of unity.
+
+The group $\calU$ is also saturated.  If $z^n$ is an algebraic
+unit, integrality applied to both $z$ and $z^{-1}$ shows that
+$z$ is an algebraic unit.  Taking roots of the two factors
+separately, and absorbing the remaining root of unity, proves
+that $\ee(k)\calU$ is saturated.
+
+Suppose first that $L$ is a fractional $\OO$-ideal and $x+L\ne0$.
+The ideal $\fc_x$ of \eqref{eq:actual-annihilator} is integral,
+nonzero and proper.  Its positive ray-unit group is precisely
+\[
+ \{\eta\in\OO^{\times,+}:(\eta-1)x\in L\}.
+\]
+The two divisibilities in the statement follow from
+$\ff x\subseteq L$ and $(R-1)x\in L$, respectively.  In
+particular the positive real-expanding generator at level $\fc_x$
+has a positive integral power equal to $R$.
+
+Choose $y\in k$ with $\sigR(y)>0$ and $y\equiv-x\pmod{L}$, and
+define
+\begin{equation}\label{eq:annihilator-representative}
+ \fd=(y)\fc_xL^{-1}.
+\end{equation}
+At any finite prime $\fq$,
+\[
+ v_{\fq}(\fc_x)
+ =\max\{0,v_{\fq}(L)-v_{\fq}(x)\}.
+\]
+If $\fq\mid\fc_x$, then $v_{\fq}(x)<v_{\fq}(L)$, so
+\[
+ v_{\fq}(y)=v_{\fq}(x)
+           =v_{\fq}(L)-v_{\fq}(\fc_x).
+\]
+At all other primes $v_{\fq}(y)\ge v_{\fq}(L)$.  It follows that
+$\fd$ is integral and prime to $\fc_x$.  Furthermore,
+\[
+ \fc_x\fd^{-1}=y^{-1}L,\qquad
+ y(-1+y^{-1}L)=x+L.
+\]
+Thus positive homothety realizes this shifted lattice at the
+conductor $\fc_x$.
+
+Choose a degree-one principal ray prime
+$\fp_0=(\pi_0)$ of norm $p_0\ge5$ with
+\[
+ \sigR(\pi_0)>0,\qquad
+ \pi_0\equiv1\pmod{\fc_x},\qquad p_0\nmid\Nm\fc_x.
+\]
+Chebotarev supplies such primes outside every prescribed finite
+set.  Write $R=R_{\fc_x}^{\,m}$ with $m\ge1$, where
+$R_{\fc_x}$ is the positive real-expanding generator at the
+effective level.  The smoothing for the closing unit $R$ is,
+by concatenation of fixed-shift paths, the $m$-th power of the
+corresponding physical coordinate at that level.  Hence
+Theorem~\ref{thm:global-unitness} gives
+\begin{equation}\label{eq:principal-effective-smoothing}
+ \frac{J_{\fp_0^{-1}L}(x;\scrP)}
+      {J_L(x;\scrP)^{p_0}}\in\calU
+\end{equation}
+for a generating path $\scrP$ closing by $R$.
+
+Multiplication by $\pi_0$ takes $\fp_0^{-1}L$ to $L$ and takes
+$x$ to its own class modulo $L$.  Covariance followed by the raw
+closed-path comparison gives
+\[
+ J_{\fp_0^{-1}L}(x;\scrP)
+ \in J_L(x;\scrP)\,\ee(k).
+\]
+Indeed, the triangle exponents of
+Proposition~\ref{prop:wedge} belong to $k$, and the translated
+connectors cancel because the shift is fixed.  Substitution into
+\eqref{eq:principal-effective-smoothing} yields
+\[
+ J_L(x;R)^{p_0-1}\in\ee(k)\calU.
+\]
+Saturation proves \eqref{eq:effective-descent} for every nonzero
+class on a fractional maximal-order ideal.
+
+For the zero class put $a=R^{-1}$.  On the primitive cylinder of
+Proposition~\ref{prop:cyl}, the zero endpoint satisfies
+\[
+ J_L(0;R)^2=\frac{\ee(\alpha_L)}{a}
+ \qquad\text{for some }\alpha_L\in k\pmod{\Z}.
+\]
+Here $\sigR(a)\in(0,1)$ and $a$ is a global unit.  The raw
+closed-path comparison and saturation therefore prove the same
+assertion at zero.
+
+Finally, let $L$ be an arbitrary full stable lattice.  Choose a
+fractional maximal-order ideal $I\subseteq L$, for instance
+$m_0\OO$ with $m_0$ a sufficiently divisible positive integer.
+Since $R$ is a field unit, $RI=I$.  Refinement gives
+\[
+ J_L(x;\scrP)
+ =\prod_{t\in L/I}J_I(x+t;\scrP).
+\]
+The shifted $I$-classes in this product are permuted by $R$.
+For an orbit of length $b$ with representative $s+I$, covariance
+identifies its product with
+\[
+ J_I\bigl(s;\scrP(\scrP R)\cdots(\scrP R^{b-1})\bigr).
+\]
+This is an endpoint for the stable class $s+I$ and the expanding
+unit $R^b$.  The preceding argument applies to each orbit, using
+its own annihilator when the class is nonzero.  Their product
+proves \eqref{eq:effective-descent}.
+
+The same concatenation covers a matched two-step product.
+Proposition~\ref{prop:matched} compares its joint germ with the
+ordered endpoint product by a multiplier in
+$\ee(k)\langle a\rangle$.  In the comparison with a common
+compatible rational displacement, the conversion multiplier
+belongs to $\mu_\infty\langle a\rangle$.  At every finite-place
+extension $v$ one has
+\[
+ v\bigl(\mu_\infty\langle a\rangle\bigr)=\{0\},
+\]
+because both roots of unity and the field unit $a$ have valuation
+zero.
+
+Every product under consideration now belongs to
+$\ee(k)\calU$.  If such a product is algebraic, division by
+its algebraic unit factor leaves an algebraic exponential.
+Equation~\eqref{eq:exponential-algebraic-intersection} makes this
+factor a root of unity, completing the proof.
+\end{proof}
+
+\section{Abelian tower generation and absolute Kummer reciprocity}
+\label{sec:kummer}
+
+We turn to the assertions \textup{(G)} and \textup{(K)} of
+Theorem~\ref{thm:main}.  Generation of the abelian tower follows
+from the logarithmic formula at primitive odd conductors and
+individual arithmetic reciprocity.  The Kummer assertion requires
+an additional comparison of the phases of different smoothings.
+We carry out that comparison at a fixed level.
+
+\subsection{The odd character components and the abelian tower}
+
+\begin{theorem}[Abelian tower generation \textup{(G)}]
+\label{thm:tower-generation}
+The identity coordinates of the physical family generate the
+maximal abelian extension of $k$.  Explicitly,
+\begin{equation}\label{eq:abelian-tower}
+ k^{\mathrm{ab}}
+ =
+ k\bigl(
+ F_{\ff,\fs}(1)\ \big|\ 
+ 0\ne\ff\subsetneq\OO,\ 
+ \Nm\fs=p,\ p\nmid6\Nm\ff
+ \bigr),
+\end{equation}
+where $p$ ranges over rational primes and $\fs$ over prime ideals
+of the indicated norm.
+\end{theorem}
+
+\begin{proof}
+Let $\chi$ be a primitive odd finite-order Hecke character of $k$
+with exact finite conductor $\ff_\chi$.  Its archimedean
+component at the real place is the sign character.  If its finite
+conductor were trivial, evaluation on the global unit $-1$ would
+contradict the principal-id\`ele relation.  Thus $\ff_\chi$ is
+proper.  The same relation shows that no unit congruent to one
+modulo $\ff_\chi$ can be negative at the real place.  Equivalently,
+real inertia is nontrivial in $H_{\ff_\chi}$, and all ray units
+at this finite conductor are positive.
+
+We compare our normalization with the construction of
+Bergeron--Charollois--Garc\'{\i}a in
+\cite[Sections~2.1--2.2, equations~(2.1)--(2.4) and~(2.13),
+and Definition~2.3]{BCG}.
+The preceding sign argument gives precisely the unit condition
+of \cite[Section~2.2]{BCG},
+\[
+ \OO_{\ff_\chi}^{+,\times}
+   =\OO^\times\cap(1+\ff_\chi).
+\]
+Write $g=[\fd]\in G_{\ff_\chi}$ with $\fd$ integral and prime
+to $\ff_\chi$, put $L=\ff_\chi\fd^{-1}$, and let $N$ be the
+order of $1$ modulo $L$.  Since
+$L\cap\Z=\ff_\chi\cap\Z$, this is the integer used in their
+division point.  For an admissible smoothing prime $\fs$ of
+norm $p$ and an admissible element $\lambda$ as in
+\cite[Section~2.2 and Definition~2.3]{BCG}, one has
+\[
+ \lambda\in L,\qquad
+ \lambda/N\equiv1\pmod{L},\qquad
+ \fs^{-1}L=L+\Z\lambda/p.
+\]
+
+Let $u$ be the positive real-contracting generator at this
+level and $C$ the primitive row attached to $\lambda$ by
+\cite[Lemma~2.1]{BCG}.  Let $v,w$ be a positively oriented
+basis of the kernel of $C$, with orientation determined by $C$.
+In the ambient real coordinates given by the real embedding
+followed by the real and imaginary parts of the chosen complex
+embedding,
+\[
+ \det(v,w,\eR)=-\Im(v\overline w),
+\]
+where the right side uses the complex images of $v,w$.
+Since $\det(v,w,\cdot)$ is a positive multiple of $C$, the
+positivity condition in \cite[equation~(2.1)]{BCG} selects
+precisely $C(\eR)<0$.  The dual action of $u$ is
+$C\mapsto Cu^{-1}$, and $(Cu^{-1})(\eR)=\sigR(u)^{-1}C(\eR)<0$.
+
+Both defining rows annihilate $\lambda$.  Let $\gamma$ be their
+oriented primitive axis on $L$ as in \cite[equation~(2.2)]{BCG}.
+Since $\lambda$ is an integral multiple of $\gamma$ and
+$\lambda/p\notin L$, that multiple is prime to $p$.  Hence
+$\fs^{-1}L=L+\Z\gamma/p$, the edge is generating, and its
+oriented primitive axis on the enlarged lattice is $\gamma/p$.
+
+In the cone product of \cite[equations~(2.3)--(2.4)]{BCG},
+evaluation at the division point replaces $\delta$ by
+$\delta-\lambda/N\in-1+L$.  This translation carries $L$
+bijectively onto $-1+L$ and preserves both row evaluations.
+The numerator uses $C\delta>0$ and $(Cu^{-1})\delta\le0$
+with the negative sign in the exponential, and the denominator
+uses $C\delta\le0$ and $(Cu^{-1})\delta>0$ with the positive
+sign.  These are exactly the sectors and boundary conventions
+of \eqref{eq:wedge-product}.  The same comparison on the
+enlarged lattice uses $-1+\fs^{-1}L$ and the axis $\gamma/p$.
+By \cite[equation~(2.13)]{BCG}, the enlarged-lattice product
+appears in the numerator and the $p$-th power of the original
+product in the denominator.  Thus \cite[Definition~2.3]{BCG}
+gives exactly \eqref{eq:phys-family} on the edge $(C,Cu^{-1})$.
+Path independence extends the comparison to every generating
+closing path from $D$ to $Du^{-1}$ for this same $u$.
+
+Let $\zeta_{\ff_\chi}(g,s)$ denote the partial zeta function of the
+narrow ray class $g$, and put
+\[
+ \ell(g)=\zeta_{\ff_\chi}'(g,0).
+\]
+By \cite[Section~3.2, equation~(3.3), and Theorem~3.2]{BCG},
+the smoothed partial zeta function is
+\[
+ \zeta_{\ff_\chi}(g[\fs],s)-p\zeta_{\ff_\chi}(g,s),
+\]
+and its derivative at zero gives
+\begin{equation}\label{eq:bcg-physical-log}
+ \log|F_{\ff_\chi,\fs}(g)|^2
+ =
+ \ell(g[\fs])-p\ell(g).
+\end{equation}
+In particular the complex modulus in
+\eqref{eq:bcg-physical-log} is squared.
+
+The archimedean factor of the primitive $L$-function of $\chi$ is
+\[
+ \Gamma_{\R}(s+1)\Gamma_{\C}(s).
+\]
+It has one simple pole at $s=0$.  The primitive functional
+equation and the nonvanishing of $L(1,\overline\chi)$ show that
+$L(s,\chi)$ has precisely a simple zero there.  Thus
+$L'(0,\chi)\ne0$.  With
+\[
+ L(s,\chi)=\sum_{g\in G_{\ff_\chi}}
+                  \chi(g)\zeta_{\ff_\chi}(g,s),
+\]
+the $\chi$-component of \eqref{eq:bcg-physical-log} is
+\begin{equation}\label{eq:odd-character-component}
+ \begin{aligned}
+ &\sum_{g\in G_{\ff_\chi}}
+       \chi(g)\log|F_{\ff_\chi,\fs}(g)|^2\\
+ &\hspace{2em}
+   =\bigl(\chi([\fs])^{-1}-p\bigr)L'(0,\chi)
+   \ne0.
+ \end{aligned}
+\end{equation}
+The smoothing factor cannot vanish because $\chi([\fs])$ is a
+root of unity and $p>1$.
+
+Suppose $x\in G_{\ff_\chi}$ fixes $F_{\ff_\chi,\fs}(1)$ under
+$\sigma_x$.  By Theorem~\ref{thm:artin-reciprocity} and
+commutativity of the ray group, $\sigma_x$ fixes every translated
+coordinate, so that
+\[
+ F_{\ff_\chi,\fs}(gx)=F_{\ff_\chi,\fs}(g)
+ \qquad(g\in G_{\ff_\chi}).
+\]
+Translation of the nonzero sum in
+\eqref{eq:odd-character-component} multiplies it by
+$\chi(x)^{-1}$.  Hence $\chi(x)=1$, and Galois correspondence
+gives
+\begin{equation}\label{eq:odd-cyclic-field}
+ H_{\ff_\chi}^{\ker\chi}
+ \subseteq k(F_{\ff_\chi,\fs}(1)).
+\end{equation}
+
+Let $\eta$ be the quadratic character of $k(\ii)/k$.  This
+extension is quadratic because $k$ has a real embedding, and
+$\eta$ is odd at that embedding.  For any even finite-order
+character $\psi$, both $\psi\eta$ and $\eta$ are odd, and
+\[
+ \psi=(\psi\eta)\eta^{-1},\qquad
+ \ker(\psi\eta)\cap\ker\eta\subseteq\ker\psi
+\]
+as subgroups of the absolute abelian Galois group.  Applying
+\eqref{eq:odd-cyclic-field} at the respective primitive finite
+conductors of the two odd characters shows that the field cut out
+by $\psi$ is contained in the field on the right of
+\eqref{eq:abelian-tower}.
+
+Every finite abelian extension of $k$ is the compositum of the
+cyclic fields cut out by its characters.  This proves the inclusion
+of $k^{\mathrm{ab}}$ in the right side of
+\eqref{eq:abelian-tower}.  The reverse inclusion follows from
+Theorem~\ref{thm:artin-reciprocity}.
+\end{proof}
+
+\subsection{The absolute Kummer formula}
+
+Fix again a proper level $\ff$, and write
+\[
+ H=H_{\ff},\qquad G=\raygroup,\qquad
+ w=|\mu(H)|,\qquad F_{\fp}=F_{\ff,\fp}.
+\]
+In particular $\mu(H)=\mu_w$ in the fixed complex embedding.
+For every admissible prime $\fp$ of norm $p$ put
+\begin{equation}\label{eq:kummer-smoothing-operator}
+ D_{\fp}=p-T_{[\fp]}.
+\end{equation}
+We use the multiplicative action of integral combinations of
+translations, so that, for example,
+$V^{D_{\fp}}=V^p/(T_{[\fp]}V)$.
+
+\begin{theorem}[Absolute Kummer reciprocity \textup{(K)}]
+\label{thm:kummer-law}
+There exist finitely many admissible primes $\fp_i$ of identity
+ray class, with pairwise distinct rational norms $p_i$, and
+integers $m_i$ such that
+\begin{equation}\label{eq:bezout-list}
+ \sum_i m_i(p_i-1)=w.
+\end{equation}
+Form the physical B\'ezout anchor
+\begin{equation}\label{eq:physical-anchor}
+ Y=\prod_i F_{\fp_i}^{\,m_i}.
+\end{equation}
+For any choice of $z$ with $z^w=Y(1)$, the field
+$K_*=H(z)$ is abelian over $k$, and every admissible smoothing
+prime is unramified in $K_*/k$.  For every such prime $\fp$ and
+every $g\in G$ one has
+\begin{equation}\label{eq:absolute-kummer}
+ F_{\ff,\fp}(g)
+ =
+ \sigma_g\left(
+   \frac{z^{\Nm\fp}}
+        {\Fr_{\fp,K_*}z}
+ \right).
+\end{equation}
+The quotient belongs to $H^\times$ and is independent of the
+choice of the $w$-th root $z$.
+\end{theorem}
+
+The proof will use the exchange identity first to construct the
+abelian radical and then to compare products of smoothings.
+Between these two applications we establish an exact comparison
+of closed-path displacement quotients and compute the sign of
+zero-shift smoothing.
+
+\subsubsection{The physical B\'ezout anchor}
+
+\begin{lemma}\label{lem:cofinite-cyclotomic-gcd}
+Every admissible rational smoothing norm $p$ is prime to $w$.
+Moreover, after deletion of any finite set of primes, one has
+\begin{equation}\label{eq:cofinite-gcd}
+ \gcd_{\substack{\fp\ \mathrm{admissible}\\ {[\fp]=1}}}
+       (\Nm\fp-1)=w.
+\end{equation}
+The corresponding assertion holds for every finite narrow ray
+level, with the order of the roots of unity in that ray field in
+place of $w$.
+\end{lemma}
+
+\begin{proof}
+If an admissible $p$ divided $w$, then $\zeta_p\in H$.  At a
+prime of $H$ above $p$, the ramification index over $k$ is one
+because $p\nmid\Nm\ff$.  Its absolute ramification index is
+therefore at most $[k:\Q]=3$.  Containment of $\Q(\zeta_p)$
+would require that index to be divisible by $p-1\ge4$, a
+contradiction.
+
+An identity-class prime splits completely in $H/k$.  Its
+arithmetic Frobenius acts on $\mu_w$ by the power $\Nm\fp$, so
+$w\mid\Nm\fp-1$.  Write $b_0$ for the gcd in
+\eqref{eq:cofinite-gcd} after the prescribed finite deletion.
+Consider the extension $H(\zeta_{b_0})/k$, which is abelian.
+Every automorphism of $H(\zeta_{b_0})/H$ is realized by
+Chebotarev at a degree-one prime of $k$ splitting in $H$, outside
+the given finite set and the primes dividing $6b_0\Nm\ff$.
+Its norm is one modulo $b_0$, so the automorphism fixes
+$\zeta_{b_0}$.  Hence $H(\zeta_{b_0})=H$ and $b_0\mid w$.
+This proves equality.  The argument uses only the ray field and
+the removal of finitely many rational primes, and applies at any
+other narrow ray level as well.
+\end{proof}
+
+\begin{lemma}\label{lem:anchor-identity}
+A list satisfying \eqref{eq:bezout-list} exists.  For its anchor
+\eqref{eq:physical-anchor} one has
+\begin{equation}\label{eq:anchor-smoothing}
+ Y^{D_{\fp}}=F_{\fp}^{\,w}
+\end{equation}
+for every admissible smoothing prime $\fp$.
+\end{lemma}
+
+\begin{proof}
+A finite subcollection realizes the gcd in
+\eqref{eq:cofinite-gcd}.  Repeated rational norms contribute the
+same integer to that gcd, so we may keep one prime for each such
+norm.  B\'ezout's identity gives the integers $m_i$.
+
+For a prime $\fp$ whose rational norm is distinct from all the
+$p_i$, the exchange identity \eqref{eq:smoothing-exchange} and
+$[\fp_i]=1$ give
+\[
+ \begin{aligned}
+ Y^{D_{\fp}}
+ &=\prod_i\bigl(F_{\fp_i}^{D_{\fp}}\bigr)^{m_i}\\
+ &=\prod_i\bigl(F_{\fp}^{D_{\fp_i}}\bigr)^{m_i}
+   =F_{\fp}^{\,\sum_i m_i(p_i-1)}
+   =F_{\fp}^{\,w}.
+ \end{aligned}
+\]
+To remove the restriction on the rational norm, apply
+Lemma~\ref{lem:cofinite-cyclotomic-gcd} after deleting all primes
+above the $p_i$.  This gives a second list, disjoint in rational
+norms from the first, and a second anchor $Y'$.
+
+The tuple $A=Y/Y'$ is killed by $D_{\fp}$ for every admissible
+prime outside the two lists of rational norms.  Taking
+identity-class primes among these gives
+$A(1)^{p-1}=1$.  The cofinite gcd shows that $A(1)\in\mu_w$.
+By Theorem~\ref{thm:artin-reciprocity},
+\[
+ A(g)=\sigma_gA(1).
+\]
+For every admissible $\fp$, arithmetic Frobenius acts on
+$\mu_w$ by the $p$-th power, whence $A^{D_{\fp}}=1$.  At each
+norm omitted in the first calculation, the calculation for $Y'$
+is valid and transfers to $Y$.  This proves
+\eqref{eq:anchor-smoothing} without exceptions.
+\end{proof}
+
+\subsubsection{The abelian radical and the diagonal congruence}
+
+\begin{proposition}\label{prop:abelian-radical}
+Let $z^w=Y(1)$ and $K_*=H(z)$.  Then $K_*/k$ is abelian,
+$z$ is a global algebraic unit, and $K_*/H$ is unramified at
+every finite place away from $w$.  For each admissible $\fp$ of
+norm $p$, define
+\begin{equation}\label{eq:residual-definition}
+ C_{\fp}
+ =
+ F_{\fp}(1)\frac{\Fr_{\fp,K_*}z}{z^p}.
+\end{equation}
+One has $C_{\fp}\in\mu_w$.  In addition,
+\begin{equation}\label{eq:diagonal-residual-one}
+ C_{\fb}=1
+ \quad\text{if }\fb\in\mathscr B,\quad
+ q=\Nm\fb\nmid\calE_{\ff}(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:global-unitness} makes $Y(1)$ a global algebraic
+unit.  The same holds for $z$, since $z^w=Y(1)$.  For any lift
+$\tau$ of $\sigma_{[\fp]}$ to the absolute Galois group,
+\eqref{eq:anchor-smoothing} at the identity coordinate gives
+\[
+ (\tau z)^w
+ =\sigma_{[\fp]}Y(1)
+ =\frac{Y(1)^p}{F_{\fp}(1)^w}.
+\]
+Consequently
+\begin{equation}\label{eq:radical-lift}
+ \tau z=\xi_\tau\,\frac{z^p}{F_{\fp}(1)},
+ \qquad \xi_\tau\in\mu_w.
+\end{equation}
+Choose admissible degree-one prime representatives of all the
+classes of $G$, with pairwise distinct rational norms.  Such
+representatives exist by Chebotarev and successive finite
+deletions.  Formula~\eqref{eq:radical-lift} puts every conjugate
+of $z$ over $k$ in $K_*$.  Since $H/k$ is Galois, this proves
+that $K_*/k$ is Galois.
+
+Let $\tau,\upsilon$ be lifts corresponding to representatives
+$\fp,\mathfrak r$ of distinct norms $p,r$.  The restrictions of
+the lifts to $H$ commute.  In their actions on $z$, the root of
+unity factors in the two compositions are both
+$\xi_\tau^{\,r}\xi_\upsilon^{\,p}$, by the cyclotomic action on
+$\mu_w$.  The denominators in the two expressions are
+\[
+ \begin{aligned}
+ &F_{\fp}(1)^r\,\sigma_{[\fp]}F_{\mathfrak r}(1),\\
+ &F_{\mathfrak r}(1)^p\,\sigma_{[\mathfrak r]}F_{\fp}(1).
+ \end{aligned}
+\]
+They agree by \eqref{eq:smoothing-exchange} and
+\eqref{eq:individual-artin}.  Thus the two lifts commute on $z$
+as well.
+
+An element $\kappa$ of $\Gal(K_*/H)$ acts by
+$\kappa z=\zeta z$ with $\zeta\in\mu_w$.  From
+\eqref{eq:radical-lift} and $\tau\zeta=\zeta^p$ we obtain
+\[
+ \tau\kappa z=\zeta^p\tau z=\kappa\tau z.
+\]
+The relative kernel is itself abelian, being a subgroup of
+$\mu_w$.  It and the chosen representatives generate
+$\Gal(K_*/k)$, proving abelianity.
+
+At a finite place of $H$ away from $w$, the equation
+$X^w-Y(1)=0$ is \'etale over the local integer ring, since its
+constant term is a unit and its derivative is a unit at every
+root.  Thus $K_*/H$ is unramified there.  By
+Lemma~\ref{lem:cofinite-cyclotomic-gcd}, an admissible norm is
+prime to $w$, and the corresponding prime of $k$ is already
+unramified in $H/k$.  Its Frobenius in $K_*/k$ is consequently
+defined.
+
+Taking $w$-th powers in \eqref{eq:residual-definition} and using
+\eqref{eq:anchor-smoothing} gives $C_{\fp}^w=1$.  Now let
+$\fb\in\mathscr B$ with $q\nmid\calE_{\ff}(1)$, and take a prime
+$\fQ$ of $K_*$ above $\fb$.  The diagonal congruence
+\textup{(U)} of Theorem~\ref{thm:algebraicity-F-U} and arithmetic
+Frobenius give
+\[
+ F_{\fb}(1)\equiv1\pmod{\fQ},\qquad
+ \Fr_{\fb,K_*}z\equiv z^q\pmod{\fQ}.
+\]
+Since $z$ is a unit, $C_{\fb}\equiv1\pmod{\fQ}$.
+Reduction is injective on $\mu_w$ in residue characteristic
+prime to $w$, proving \eqref{eq:diagonal-residual-one}.
+\end{proof}
+
+It remains to show that the residual factors have finite ray-class
+dependence.  For this purpose we need to compare raw displacement
+quotients exactly, including their roots of unity.
+
+\subsubsection{A congruence for primitive pairs}
+
+Let $h$ have additive order $N>1$ modulo a full lattice $L$, and
+put
+\[
+ L_*=L+\Z h.
+\]
+Choose an integral functional $\ell\colon L_*\to\Z$ lifting the
+quotient character $L_*/L\simeq\Z/N$ for which $h$ maps to one.
+In particular,
+\[
+ L=\{v\in L_*:\ell(v)\equiv0\pmod{N}\},\qquad
+ \ell(h)\equiv1\pmod{N}.
+\]
+Fix a positively oriented integral basis of $L_*$.  We represent
+integral rows and their cross products in this basis and its dual.
+A pair of rows is called saturated if its map
+$L_*\to\Z^2$ is surjective.  Equivalently, the cross product of
+the two rows is primitive.
+
+For three primitive rows $C_1,C_2,C_3$ in the prescribed open
+half-space, define, with cyclic indices,
+\begin{equation}\label{eq:primitive-pair-invariants}
+ \begin{aligned}
+ \Delta&=\det(C_1,C_2,C_3),&
+ b_i&=\ell(C_{i+1}\times C_{i+2}),\\
+ b&=b_1b_2b_3,& B_*&=b_1+b_2+b_3,\\
+ Q_*&=\sum_i b_i^2+3\sum_{i<j}b_ib_j.
+ \end{aligned}
+\end{equation}
+Let $\mathcal T_L(s)$ be the oriented triangle exponent of
+Proposition~\ref{prop:wedge} for these rows, with the zero
+exponent for a dependent triple.
+
+\begin{lemma}[Primitive-pair congruence]
+\label{lem:primitive-pair}
+Suppose that every pair of the three rows is saturated on $L_*$
+and $\gcd(b,N)=1$.  Put
+\[
+ R_h=\mathcal T_L(h)-\mathcal T_L(0).
+\]
+For each rational prime $l\mid N$,
+\begin{equation}\label{eq:primitive-pair-congruence}
+ R_h\equiv
+ \frac{(N-1)\bigl((N-2)\Delta^2+3\Delta B_*-Q_*\bigr)}
+      {12Nb}
+ \pmod{\Z_{(l)}}.
+\end{equation}
+In particular, subject to the stated hypotheses,
+$\ee(R_h)$ depends only on the three rows modulo $12N$ on $L_*$.
+\end{lemma}
+
+\begin{proof}
+First suppose $\Delta\ne0$.  Write
+$d=|\Delta|$, $\epsilon=\sgn\Delta$, and take the positive dual
+axes
+\[
+ V_i=\epsilon(C_{i+1}\times C_{i+2}).
+\]
+Then $C_j(V_i)=d\,\iverson{i=j}$ and
+$\ell(V_i)=\epsilon b_i$.  The determinant of the three axes has
+absolute value $d^2$.  Their upper fundamental parallelepiped
+therefore contains precisely $d^2$ representatives $\delta$ of
+$L_*$, with
+\[
+ \delta=\sum_i x_iV_i,\qquad
+ 0<x_i\le1,\qquad C_i(\delta)=dx_i.
+\]
+Every rectangular coset is included.  Primitivity of $C_i$ makes
+the values of $C_i(\delta)$ uniform on $\{1,\ldots,d\}$.
+Surjectivity of the pair map $(C_i,C_j)$ makes the corresponding
+two-coordinate grid uniform on $\{1,\ldots,d\}^2$.
+
+Use the axes $NV_i$ for the triangle on $L$.
+The subdivision lifts of a given $\delta$ have the form
+\[
+ \delta+\sum_i j_iV_i,\qquad 0\le j_i<N.
+\]
+Their membership in $L$ or $h+L$ is expressed by
+\[
+ \ell(\delta)+\epsilon\sum_i b_i j_i
+ \equiv 0\ \text{or}\ 1\pmod{N},
+\]
+respectively.  Since each $b_i$ is a unit modulo $N$, the
+projection of either affine plane onto any two coordinates is
+bijective.  In the difference of the centered cubic exponents,
+all terms involving at most two subdivision indices therefore
+cancel.  The remaining trilinear term has coefficient
+$\epsilon/N^3$.
+
+Finite Fourier inversion of the two congruence conditions uses
+the identity
+\[
+ \sum_{j=0}^{N-1}j\omega^{b_i j}
+ =-\frac{N}{1-\omega^{b_i}}
+ \qquad(\omega^N=1,\ \omega\ne1).
+\]
+The zero Fourier mode disappears in the difference.  We obtain
+\begin{equation}\label{eq:triangle-fourier}
+ \begin{aligned}
+ R_h&=\frac1N
+       \sum_{\substack{\omega^N=1\\\omega\ne1}}\Phi(\omega),\\
+ \Phi(T)&=
+ \epsilon(1-T^{-1})
+ \frac{\displaystyle\sum_\delta T^{\ell(\delta)}}
+      {\displaystyle\prod_i(1-T^{\epsilon b_i})}.
+ \end{aligned}
+\end{equation}
+
+To compute the polar part at $T=1$, set
+\[
+ c_\delta=\ell(\delta)-\epsilon B_*/2
+          =\epsilon\sum_i b_i(x_i-1/2).
+\]
+The uniform one-coordinate and two-coordinate distributions give
+\begin{equation}\label{eq:centered-box-moments}
+ \begin{aligned}
+ \sum_\delta c_\delta
+ &=\frac{\Delta B_*}{2},\\
+ \sum_\delta c_\delta^2
+ &=\frac{d^2+2}{12}\sum_i b_i^2
+     +\frac12\sum_{i<j}b_ib_j.
+ \end{aligned}
+\end{equation}
+Indeed, for each coordinate the mean of $x_i-1/2$ is $1/(2d)$,
+and the mean of its square is $(d^2+2)/(12d^2)$.  For distinct
+coordinates their product has mean $1/(4d^2)$.
+
+Substitute $T=\exp(t)$ and center the three denominator factors.
+This gives
+\[
+ \Phi(\exp(t))
+ =
+ -\frac{(1-\exp(-t))\sum_\delta\exp(c_\delta t)}
+        {bt^3}
+ \prod_i\frac{b_it/2}{\sinh(b_it/2)}.
+\]
+The three expansions needed through degree two are
+\[
+ \begin{aligned}
+ \frac{1-\exp(-t)}{t}
+   &=1-\frac t2+\frac{t^2}{6}+O(t^3),\\
+ \sum_\delta\exp(c_\delta t)
+   &=d^2+t\sum_\delta c_\delta
+        +\frac{t^2}{2}\sum_\delta c_\delta^2+O(t^3),\\
+ \prod_i\frac{b_it/2}{\sinh(b_it/2)}
+   &=1-\frac{t^2}{24}\sum_i b_i^2+O(t^4).
+ \end{aligned}
+\]
+Using \eqref{eq:centered-box-moments}, and then
+$t=\log(1+v)$, we find
+\begin{equation}\label{eq:triangle-laurent}
+ \Phi(1+v)
+ =
+ -\frac1b\left(
+   \frac{\Delta^2}{v^2}
+   +\frac{\Delta(\Delta+B_*)}{2v}
+   +\frac{Q_*}{12}
+ \right)+O(v).
+\end{equation}
+In this conversion one uses
+\[
+ \frac1t=\frac1v+\frac12-\frac v{12}+O(v^2),
+ \qquad
+ \frac1{t^2}=\frac1{v^2}+\frac1v+\frac1{12}+O(v).
+\]
+
+Fix $l\mid N$.  The Laurent coefficients in
+\eqref{eq:triangle-laurent} are $l$-integral.  This follows
+directly by expanding $v^2\Phi(1+v)$ over $\Z_{(l)}$, since the
+three divided factors of the denominator have constant terms
+$\epsilon b_i$, all $l$-units.  Subtract the three displayed
+Laurent terms from $\Phi(T)$, and denote the resulting rational
+function by $\Psi(T)$.  It is regular at one and $\Psi(1)=0$.
+Apart from monomials and $l$-units, its possible denominator
+factors are
+\[
+ \frac{1-T^{\epsilon b_i}}{1-T}.
+\]
+These factors are units in the localized group ring
+\[
+ \Z_{(l)}[T]/(T^N-1).
+\]
+Indeed, their values at one are $l$-units.  Any other common root
+with $T^N-1$ after reduction modulo $l$ would have order dividing
+$\gcd(b_i,N)=1$.  This proves invertibility, also when $l$ divides
+the multiplicity of a root of $T^N-1$ in the residue field.
+
+It follows that the average of $\Psi$ over all $N$-th roots of
+unity equals the constant coefficient of its representative in
+the localized group ring.  This coefficient lies in $\Z_{(l)}$,
+and the term at one is zero.  We may accordingly average just the
+three displayed terms of \eqref{eq:triangle-laurent} modulo
+$\Z_{(l)}$.  The elementary root sums are
+\[
+ \begin{aligned}
+ \sum_{\substack{\omega^N=1\\\omega\ne1}}
+      \frac1{\omega-1}
+   &=-\frac{N-1}{2},\\
+ \sum_{\substack{\omega^N=1\\\omega\ne1}}
+      \frac1{(\omega-1)^2}
+   &=\frac{(N-1)(5-N)}{12}.
+ \end{aligned}
+\]
+They follow, for example, by logarithmic differentiation of
+$(T^N-1)/(T-1)$ at $T=1$.  Substitution into
+\eqref{eq:triangle-fourier} gives
+\[
+ \begin{aligned}
+ R_h
+ &\equiv-\frac{N-1}{12Nb}
+ \bigl((5-N)\Delta^2
+       -3\Delta(\Delta+B_*)+Q_*\bigr)\\
+ &\equiv
+ \frac{(N-1)\bigl((N-2)\Delta^2+3\Delta B_*-Q_*\bigr)}
+      {12Nb}
+ \pmod{\Z_{(l)}}.
+ \end{aligned}
+\]
+
+If $\Delta=0$, saturation makes the three cross products equal
+up to signs.  The common strict half-space excludes three equal
+signs, since a relation with coefficients of one strict sign
+cannot hold among the rows.  Thus the $b_i$ have a common
+absolute value, with two signs of one kind and one of the other.
+It follows that $Q_*=0$.  Both sides of
+\eqref{eq:primitive-pair-congruence} then vanish, the left side
+by sector cancellation.
+
+Finally, the displacement calculation of
+Proposition~\ref{prop:wedge} gives $R_h\in N^{-3}\Z$.  Thus its
+denominator is supported on the primes dividing $N$.  Put
+\[
+ A=(N-1)\bigl((N-2)\Delta^2+3\Delta B_*-Q_*\bigr).
+\]
+If the three rows are replaced by congruent rows modulo $12N$
+on $L_*$ satisfying the same hypotheses, and $A',b'$ denote
+the corresponding quantities for the new triple, the polynomial
+formulas in \eqref{eq:primitive-pair-invariants} give
+\[
+ A'=A+12Nm_1,\qquad b'=b+12Nm_2,\qquad m_1,m_2\in\Z.
+\]
+For each $l\mid N$, both $b$ and $b'$ are units in $\Z_{(l)}$,
+and hence
+\[
+ \frac{A+12Nm_1}{12N(b+12Nm_2)}-\frac{A}{12Nb}
+ =\frac{m_1b-m_2A}{bb'}\in\Z_{(l)}.
+\]
+By \eqref{eq:primitive-pair-congruence} the difference of the
+two exponents belongs to $\Z_{(l)}$ for every $l\mid N$.
+Since its denominator is supported on the primes dividing $N$,
+this difference is an integer.  This proves the assertion about
+$\ee(R_h)$.
+\end{proof}
+
+\subsubsection{Exact comparison of closed paths}
+
+We need to realize simultaneous congruence and saturation
+conditions on rows.  In the following lemma, primitivity and
+saturation are always taken on the indicated lattice.
+
+\begin{lemma}[Choice of auxiliary rows]\label{lem:row-sieve}
+Fix at most four primitive rows on a rank-three lattice.  Suppose
+that finitely many congruence conditions prescribe a new row,
+with primitive reduction and independent reduction from each
+fixed row at the primes concerned.  There exists a primitive
+integral row in the prescribed open half-space satisfying the
+congruences and saturated with every fixed row.
+\end{lemma}
+
+\begin{proof}
+Work in an integral basis of the lattice.  At each prime $l$
+outside the prescribed set, exclude the lines in $\F_l^3$
+spanned by the reductions of the fixed rows, and require a
+nonzero reduction.  When there are four fixed rows the union has
+at most $1+4(l-1)$ points.  This is strictly less than $l^3$
+even for $l=2$.  The local allowed sets are therefore nonempty.
+Their excluded proportions are $O(l^{-2})$, and their infinite
+product of allowed proportions is positive.
+
+For completeness, dilate by $X$ a fixed axis-parallel unit cube
+contained in the open half-space.  Take $B\ge2$ larger than all
+the prescribed primes.  For fixed $B$, the Chinese remainder
+theorem expresses the finite congruences and the conditions at
+primes up to $B$ as a union of residue classes modulo a fixed
+integer.  Counting integral points in this dilated box gives
+\[
+ \delta_B X^3+O_B(X^2),\qquad \delta_B\ge c_0>0.
+\]
+Here $\delta_B$ is the product of the fixed congruence density
+and the allowed proportions at the remaining primes up to $B$.
+The positive infinite product above gives a lower bound $c_0$
+independent of $B$.
+
+For the tail, transform each fixed primitive row to the first
+coordinate vector by a fixed unimodular transformation.  Failure
+of saturation at $l$ then requires the other two coordinates of
+the new row to be divisible by $l$.  The number of such points
+in the transformed box is
+\[
+ O\left(\frac{X^3}{l^2}+\frac{X^2}{l}+X\right).
+\]
+Fix $c_1>0$ so that the absolute values of all coordinates in
+the original and transformed boxes are bounded by $c_1X$.
+Summation over primes $B<l\le c_1X$ gives
+\[
+ O\left(\frac{X^3}{B}+X^2\log X\right).
+\]
+Larger primes can contribute only points exactly proportional
+to a fixed row, of which there are $O(X)$.  For primitivity
+alone, divisibility of all three coordinates at $l\le c_1X$
+excludes $O((1+X/l)^3)=O(X^3/l^3)$ points.  Its tail is
+therefore $O(X^3/B^2)$, since primes $l>c_1X$ could exclude
+only the origin, which lies outside the box.
+
+The constants in these tail bounds are independent of $B$.
+Fix $B$ sufficiently large that the combined
+$O(X^3/B)+O(X^3/B^2)$ tail is less than $c_0X^3/4$.  With this
+$B$ fixed, take $X$ sufficiently large that the combined absolute
+error from $O_B(X^2)+O(X^2\log X)+O(X)$ is less than
+$c_0X^3/4$.  At least $c_0X^3/2$ allowed points remain.
+Two integral rows are independent modulo every prime if and
+only if they span a saturated rank-two sublattice.
+\end{proof}
+
+For $l\mid N$ let
+\[
+ V_l=\ker\bigl(\ell\colon L_*/lL_*\longrightarrow\F_l\bigr).
+\]
+A row whose restriction to $V_l$ is nonzero determines a point
+of $\mathbf P(V_l^\vee)$.  We call this its restricted direction
+at $l$.  Distinct restricted directions of a pair are equivalent
+to the nonvanishing modulo $l$ of $\ell$ evaluated on their cross
+product.
+
+\begin{proposition}[Closed-path comparison]
+\label{prop:closed-path-comparison}
+Consider two paths of the same length whose corresponding
+primitive vertices on $L_*$ are congruent modulo $12N$.
+Suppose that every adjacent pair in either path is saturated on
+$L_*$ and has distinct restricted directions at every $l\mid N$.
+If the paths have the same endpoints, then their raw displacement
+quotients
+\[
+ \frac{J_L(h;\scrP)}{J_L(0;\scrP)}
+\]
+are equal.  The same conclusion holds for paths closing by the
+same positive field unit preserving $L$ and fixing $h$ modulo $L$,
+even when their initial vertices differ.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ Q_h(C,D)=\frac{J^L_{C,D}(h)}{J^L_{C,D}(0)}.
+\]
+For corresponding edges $(C,D)$ and $(C',D')$, choose a common
+auxiliary row $E$ saturated with their four endpoints.  At every
+$l\mid N$ prescribe a restricted direction for $E$ different
+from those of $C$ and $D$.  These are also the directions of
+$C'$ and $D'$, respectively.  The two-dimensional space $V_l$
+has
+\[
+ |\mathbf P(V_l^\vee)|=l+1\ge3,
+\]
+so at least one permissible direction remains.  The Chinese
+remainder theorem and Lemma~\ref{lem:row-sieve} realize the
+prescriptions in the required half-space.
+
+The two triangles $(C,D,E)$ and $(C',D',E)$ satisfy the
+hypotheses of Lemma~\ref{lem:primitive-pair}.  Their displacement
+multipliers agree, and edge reversal gives
+\begin{equation}\label{eq:edge-comparison}
+ \frac{Q_h(C,D)}{Q_h(C',D')}
+ =
+ \frac{Q_h(C,E)/Q_h(C',E)}
+      {Q_h(D,E)/Q_h(D',E)}.
+\end{equation}
+
+We claim that the auxiliary ratio attached to a corresponding
+vertex pair,
+\[
+ \frac{Q_h(C,E)}{Q_h(C',E)},
+\]
+is independent of the permissible auxiliary row $E$.  If $E$
+and $E'$ form a saturated pair with distinct restricted
+directions at each $l\mid N$, the claim follows by comparing the
+triangles $(C,E,E')$ and $(C',E,E')$.  The common edge $(E,E')$
+cancels.
+
+For general $E,E'$, join them by a chain of rows saturated with
+$C,C'$ and with their consecutive neighbors.  At primes dividing
+$N$ the restricted directions along the chain must avoid the
+direction of $C$ and be distinct at consecutive vertices.
+At $l=2$, deleting the direction of $C$ leaves two directions.
+A chain of length two works for equal endpoint directions and
+one of length three works for different endpoint directions.
+At every larger conductor prime at least three directions remain
+after the deletion, so either length can be used.  If $2\nmid N$,
+we may use length two throughout.  The Chinese remainder theorem
+combines the choices at the finitely many conductor primes.
+Lemma~\ref{lem:row-sieve} supplies the intervening rows, prescribing
+saturation with the two fixed vertices and the necessary
+neighbors.  At most four fixed rows occur in any one application.
+Comparison along this chain proves the claim.
+
+Denote the resulting ratio by $r_h(C,C')$.  Multiplication of
+\eqref{eq:edge-comparison} over the paths telescopes at every
+internal vertex.  For common endpoints the two endpoint ratios
+are one.  In the closing case, let $b$ be the common closing
+unit.  Since $bL=L$ and $bh\equiv h\pmod{L}$, one has $bL_*=L_*$
+and $\ell(bv)\equiv\ell(v)\pmod{N}$.  Thus multiplication by $b$
+is unimodular on $L_*$ and induces an invertible linear map on
+each $V_l$ for $l\mid N$.  Simultaneous translation of the rows
+by $b$ preserves saturation and, by pullback along these maps,
+pairwise distinctness of restricted directions.  Since $b$ is
+positive, $Eb$ remains in the open half-space and is therefore a
+permissible auxiliary row for $(Cb,C'b)$.  Covariance gives
+\[
+ Q_h(Cb,Eb)=Q_h(C,E),
+\]
+and likewise for $C'$.  Hence
+$r_h(Cb,C'b)=r_h(C,C')$, so that the two remaining endpoint
+ratios cancel.  This proves exact equality of the displacement
+quotients.
+\end{proof}
+
+\subsubsection{The sign of zero-shift smoothing}
+
+For a positive real-contracting unit $a$ preserving a fractional
+$\OO$-ideal $L$, write $\mathcal S_{\fp,L}(0;a)$ for smoothing at
+zero along a generating path closing by $a^{-1}$.  The smoothed
+triangle identity makes this value independent of that path.
+For a unit $a$ and an odd degree-one prime $\fp$, write
+$\left(\frac{a}{\fp}\right)$ for the quadratic character of its
+residue.
+
+\begin{lemma}[Zero-shift sign]\label{lem:zero-shift-sign}
+Let $\Nm\fp=p\ge5$ be a rational prime.  For every such $a$ and
+$L$ one has
+\begin{equation}\label{eq:zero-shift-sign}
+ \mathcal S_{\fp,L}(0;a)
+ =
+ a^{(p-1)/2}\left(\frac{a}{\fp}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a primitive axis $\gamma$ generating the enlargement
+$\fp^{-1}L=L+\Z\gamma/p$ and use the one-edge chart of
+Proposition~\ref{prop:cyl}.  The primitive boundary periods in
+axis coordinates are denoted by $S,T$, and the period matrix
+satisfies
+\[
+ a=d_0+cS,\qquad aT=b+g_1S,\qquad
+ d_0g_1-bc=1.
+\]
+The class of $\gamma$ generates the enlargement line in $L/pL$.
+Multiplication by $a$ preserves this line and acts on it by its
+residue modulo $\fp$.  If $\lambda_0\in\Z$ represents this
+residue, then
+\[
+ (a-\lambda_0)\gamma\in pL.
+\]
+Since $a-\lambda_0$ lies in the pure $S$-plane, primitivity of
+that boundary implies
+\[
+ d_0-\lambda_0\in p\Z,\qquad c\in p\Z.
+\]
+In particular $p\mid c$.  Write $c=p\kappa$ with
+$\kappa\in\Z$.  We have $d_0\equiv a\pmod{\fp}$ and
+$\gcd(p\kappa,d_0)=1$.
+
+The primitive axis of the enlarged lattice is $\gamma/p$.
+In its coordinates the lattice is $\Z+p(L/\gamma)$, so the
+primitive pure periods are $pS,pT$, with all the intermediate
+sheets retained.  Put
+\[
+ P_0(S)=\prod_{n\ge1}(1-\ee(nS)),\qquad
+ \vartheta_S(z)=\ee(-z/2)\theta_S(z),
+\]
+and define $P_0(T)$ and $\vartheta_T$ similarly.  The zero
+endpoint formula \eqref{eq:zero-product} and the theta
+transformation \eqref{eq:theta-modular} give
+\begin{equation}\label{eq:odd-theta-transform}
+ \begin{aligned}
+ J_L(0)&=\frac{P_0(S)}{P_0(T)},&
+ J_{\fp^{-1}L}(0)&=\frac{P_0(pS)}{P_0(pT)},\\
+ \vartheta_T(z)
+   &=C_a\ee(caz^2/2)\vartheta_S(az),&
+ C_a&=\frac1{aJ_L(0)^2}.
+ \end{aligned}
+\end{equation}
+The odd theta function obeys
+\[
+ \vartheta_S(z+m+nS)
+ =
+ (-1)^{m+n}\ee(-nz-n^2S/2)\vartheta_S(z)
+ \qquad(m,n\in\Z).
+\]
+
+Let $H_p=(p-1)/2$.  For $1\le i\le H_p$, put
+\[
+ m_i=\lfloor d_0i/p\rfloor,\qquad
+ r_i=d_0i-pm_i\in\{1,\ldots,p-1\}.
+\]
+At $z=i/p$ one has $az=r_i/p+m_i+\kappa iS$.  Applying the
+translation formula to \eqref{eq:odd-theta-transform}, the
+quadratic terms involving $S$ cancel and give
+\begin{equation}\label{eq:theta-half-residue}
+ \vartheta_T(i/p)
+ =
+ C_a(-1)^{\kappa i+m_i}
+ \ee\left(-\frac{\kappa d_0i^2}{2p}\right)
+ \vartheta_S(r_i/p).
+\end{equation}
+The identity $\vartheta_S(1-z)=\vartheta_S(z)$ identifies the
+two residues of each opposite pair.  Multiplication by $d_0$
+permutes these pairs, so the product of the final theta factors
+in \eqref{eq:theta-half-residue} is
+$\prod_{i=1}^{H_p}\vartheta_S(i/p)$.
+
+Cyclotomic multiplication in the defining infinite product gives
+\begin{equation}\label{eq:theta-half-product}
+ \prod_{i=1}^{H_p}\vartheta_S(i/p)
+ =
+ c_p\,\frac{P_0(pS)}{P_0(S)},
+ \qquad
+ c_p=\prod_{i=1}^{H_p}
+       \ee(-i/(2p))(1-\ee(i/p)).
+\end{equation}
+Indeed, at each positive power of $\ee(S)$ the two complementary
+sets of residues give all the nonzero residues modulo $p$.
+The constant $c_p$ is independent of the period and hence is the
+same in the formula for $T$.
+
+Set $A_p=(p^2-1)/8$.  The elementary sums are
+\[
+ \sum_{i=1}^{H_p}i=A_p,\qquad
+ \sum_{i=1}^{H_p}i^2=\frac{pA_p}{3},\qquad
+ 3\mid A_p,
+\]
+the last divisibility following from $p\ge5$ prime.
+Multiplying \eqref{eq:theta-half-residue} and using
+\eqref{eq:theta-half-product} yields
+\[
+ \frac{P_0(pT)}{P_0(T)}
+ =
+ C_a^{H_p}(-1)^{E_p}\frac{P_0(pS)}{P_0(S)},
+\]
+where
+\begin{equation}\label{eq:theta-sign-exponent}
+ E_p=\kappa A_p+\frac{\kappa d_0A_p}{3}
+        +\sum_{i=1}^{H_p}\lfloor d_0i/p\rfloor.
+\end{equation}
+The two zero endpoints in \eqref{eq:odd-theta-transform} now give
+\[
+ \mathcal S_{\fp,L}(0;a)
+ =C_a^{-H_p}J_L(0)^{1-p}(-1)^{E_p}
+ =a^{H_p}(-1)^{E_p}.
+\]
+
+It remains to determine the parity in
+\eqref{eq:theta-sign-exponent}.  Let $\nu$ be the number of
+$r_i$ greater than $p/2$.  Replacing these $r_i$ by $p-r_i$
+permutes $1,\ldots,H_p$.  Comparing sums in
+$d_0i=pm_i+r_i$ therefore gives
+\[
+ \sum_i m_i-\nu\equiv(d_0-1)A_p\pmod{2}.
+\]
+By Gauss's lemma, $(-1)^\nu=\left(\frac{d_0}{p}\right)$.
+Since $A_p/3\equiv A_p\pmod{2}$, the total excess in the sign is
+\[
+ E_p-\nu
+ \equiv(\kappa+1)(d_0+1)A_p\pmod{2}.
+\]
+The right side is even, for $\gcd(p\kappa,d_0)=1$ excludes
+$\kappa$ and $d_0$ both even.  Thus
+\[
+ (-1)^{E_p}
+ =\left(\frac{d_0}{p}\right)
+ =\left(\frac{a}{\fp}\right).
+\]
+This proves \eqref{eq:zero-shift-sign}.
+\end{proof}
+
+\subsubsection{Principal products}
+
+Return to $L=\ff$, $h=-1$ and $a=u=u_{\ff}$.  Let $N$ be the
+order of $h$ modulo $L$, so that $N$ is the positive generator
+of $\ff\cap\Z$.  In particular $N>1$.  Retain $L_*=L+\Z h$
+and the quotient functional $\ell$ used above.
+
+Choose a reference path of length two
+\begin{equation}\label{eq:reference-path}
+ \scrP_*=(A_0,A_1,A_2),\qquad A_2=A_0u^{-1},
+\end{equation}
+whose adjacent pairs are saturated on $L_*$ and have distinct
+restricted directions at every $l\mid N$.  Such a path exists as
+follows.  Choose $A_0$ primitive with nonzero restricted
+directions at the conductor primes.  Multiplication by $u^{-1}$
+preserves $L_*$ and its quotient character modulo $N$, so $A_2$
+has the same required nonvanishing.  At each $l\mid N$ choose
+the direction of $A_1$ different from those of $A_0$ and $A_2$.
+There are $l+1\ge3$ directions available.  The Chinese remainder
+theorem and Lemma~\ref{lem:row-sieve} supply $A_1$ saturated with
+both endpoints.
+
+Define the nonzero constants
+\begin{equation}\label{eq:reference-constants}
+ R_*=\frac{J_L(h;\scrP_*)}{J_L(0;\scrP_*)},
+ \qquad
+ T_*=\frac{\sqrt u}{R_*},
+\end{equation}
+with either choice of the square root.
+
+For an integral ideal $I$ which is a product of admissible
+smoothing primes of pairwise distinct rational norms, define the
+iterated smoothing tuple by $F_{\OO}=1$ and
+\begin{equation}\label{eq:product-smoothing}
+ F_{IJ}=F_I^{\,\Nm J}\,T_{[I]}F_J
+\end{equation}
+whenever the rational norm supports of $I$ and $J$ are disjoint.
+To see that this is well defined, choose common generating paths
+at the constituent primes.  The smoothing quotient for the
+enlargement $(IJ)^{-1}L_g$ factors through $I^{-1}L_g$ as in
+\eqref{eq:product-smoothing}.  The identity
+\eqref{eq:smoothing-exchange} interchanges two adjacent factors,
+and associativity follows from $T_xT_y=T_{xy}$ and
+$\Nm(IJ)=\Nm I\,\Nm J$.  Thus the resulting tuple is independent
+of the order.
+
+\begin{proposition}[Principal product formula]
+\label{prop:principal-products}
+Suppose $x\in\OO$ satisfies
+\begin{equation}\label{eq:principal-product-conditions}
+ \sigR(x)>0,\qquad x\equiv1\pmod{12N^2\OO},
+ \qquad (x)=\prod_{r=1}^t\fp_r,
+\end{equation}
+where the $\fp_r$ are admissible smoothing primes with pairwise
+distinct rational norms $p_r$.  Put $n=\Nm_{k/\Q}(x)$.  Then
+\begin{equation}\label{eq:principal-product-formula}
+ F_{(x)}(1)=T_*^{\,n-1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We construct a path
+\[
+ \scrP=(B_0,B_1,B_2),\qquad B_2=B_0u^{-1},
+\]
+lifting the reference vertices $A_i$ modulo $12N$ on $L_*$ and
+generating each of the enlargements $\fp_r^{-1}L$.
+
+For each $r$ the inclusion $L\subset L_*$ induces an isomorphism
+modulo $p_r$, since $[L_*:L]=N$ and $\gcd(p_r,N)=1$.  In this
+space the enlargement is specified by the line
+\[
+ p_r\fp_r^{-1}L/p_rL\subset L/p_rL.
+\]
+The admissible row directions form the projective line of its
+annihilator plane.  Choose the direction of $B_0$ in this plane
+at each $p_r$, and impose $B_0\equiv A_0\pmod{12N}$.  These
+conditions are independent by the Chinese remainder theorem.
+A primitive lift in the prescribed half-space exists by the
+sieve of Lemma~\ref{lem:row-sieve}.  The row $B_2=B_0u^{-1}$
+is primitive, is congruent to $A_2$ modulo $12N$, and has a
+direction in the same annihilator plane, since $u$ preserves
+the enlargement line.
+
+Choose the direction of $B_1$ at $p_r$ different from those of
+$B_0$ and $B_2$.  The projective line here has
+$p_r+1\ge6$ points, so the choice is possible simultaneously with
+the condition $B_1\equiv A_1\pmod{12N}$.  The prescribed reductions
+are independent of both fixed endpoint rows at every prime
+dividing $12N\prod_r p_r$.  Another application of the Chinese
+remainder theorem and Lemma~\ref{lem:row-sieve} gives a lift
+saturated with $B_0,B_2$ on $L_*$.  Both adjacent edges are
+generating at every constituent prime.  At the primes dividing
+$N$ they retain the restricted directions of the reference path.
+
+The rows $B_i$ extend integrally to $x^{-1}L_*$.  To justify this,
+first note that
+\begin{equation}\label{eq:principal-lattice-congruence}
+ (x-1)L_*\subseteq12NL,
+\end{equation}
+because $L_*\subseteq\OO$, $N\OO\subseteq L$ and
+$x-1\in12N^2\OO$.  In particular $xL_*\subseteq L_*$.  The
+quotient $x^{-1}L_*/L_*$ has order $n=\prod_r p_r$ and is
+generated by the images of the groups $\fp_r^{-1}L/L$.  Indeed,
+these groups inject into the quotient by coprimality with $N$,
+have pairwise coprime orders, and their product has order $n$.
+The chosen generating-line conditions make every $B_i$ integral
+on these enlargements, proving the assertion.  The adjacent pair
+maps remain surjective on $x^{-1}L_*$ because their restrictions
+to $L_*$ already have image $\Z^2$.
+
+After scaling back to $L_*$, the rows
+\[
+ \widetilde B_i=B_ix^{-1}
+\]
+are integral and their adjacent pairs are saturated.  For
+$v\in L_*$ one has
+\[
+ (\widetilde B_i-B_i)(v)
+ =-B_ix^{-1}((x-1)v).
+\]
+Equation~\eqref{eq:principal-lattice-congruence} and the
+integrality of $B_ix^{-1}$ on $L_*$ show that
+$\widetilde B_i\equiv B_i\pmod{12N}$.  Also $xh\equiv h\pmod{L}$.
+The three paths with vertices $A_i$, $B_i$ and $\widetilde B_i$
+all close by $u^{-1}$.
+
+Apply Proposition~\ref{prop:closed-path-comparison} first to the
+reference and lifted paths, then to the scaled and lifted paths.
+Covariance under the positive homothety $x$ gives
+\begin{equation}\label{eq:principal-displacement-comparison}
+ \begin{aligned}
+ \frac{J_{x^{-1}L}(h;\scrP)}
+      {J_{x^{-1}L}(0;\scrP)}
+ &=
+ \frac{J_L(xh;\scrP x^{-1})}
+      {J_L(0;\scrP x^{-1})}\\
+ &=R_*
+  =\frac{J_L(h;\scrP)}{J_L(0;\scrP)}.
+ \end{aligned}
+\end{equation}
+This comparison is exact, including the displacement multipliers.
+
+We next compute the zero-shift product.  At the successive
+enlargements, Lemma~\ref{lem:zero-shift-sign} gives the factors
+\[
+ u^{(p_r-1)/2}\left(\frac{u}{\fp_r}\right).
+\]
+The product recursion raises each sign to an odd integer, so its
+contribution is unchanged.  The exponents of $u$ combine
+according to
+\[
+ \frac{m-1}{2}\,s+\frac{s-1}{2}
+ =\frac{ms-1}{2}
+ \qquad(m,s\text{ odd}).
+\]
+The product of the signs is the quadratic character of
+$k(\sqrt u)/k$ evaluated on $(x)$.  This character is trivial
+if $u$ is a square in $k$.  Otherwise the relative discriminant
+bound from the polynomial $X^2-u$ and the quadratic
+conductor--discriminant formula show that its finite conductor
+divides $4\OO$, since $u$ is a unit.  The real place splits
+because $\sigR(u)>0$.  In either case the character is one on
+the positive principal element $x\equiv1\pmod{4\OO}$.
+Consequently
+\begin{equation}\label{eq:principal-zero-product}
+ \frac{J_{x^{-1}L}(0;\scrP)}
+      {J_L(0;\scrP)^n}
+ =u^{(n-1)/2}.
+\end{equation}
+
+Finally the common-path expansion of \eqref{eq:product-smoothing}
+at the identity class gives
+\[
+ F_{(x)}(1)
+ =\frac{J_{x^{-1}L}(h;\scrP)}{J_L(h;\scrP)^n}.
+\]
+Substituting \eqref{eq:principal-displacement-comparison} and
+\eqref{eq:principal-zero-product} yields
+\[
+ F_{(x)}(1)
+ =R_*^{\,1-n}u^{(n-1)/2}=T_*^{\,n-1}.
+\]
+The exponent $n-1$ is even, so the choice of square root in
+\eqref{eq:reference-constants} has no effect.
+\end{proof}
+
+\subsubsection{Finite dependence of the residual factors}
+
+For any product $I$ as in \eqref{eq:product-smoothing}, let
+$\Fr_{I,K_*}$ denote the product of its arithmetic
+Frobenius elements.  This is well defined by
+Proposition~\ref{prop:abelian-radical}.  Extend
+\eqref{eq:residual-definition} by
+\begin{equation}\label{eq:product-residual}
+ C_I=F_I(1)\frac{\Fr_{I,K_*}z}{z^{\Nm I}}.
+\end{equation}
+
+\begin{proposition}\label{prop:finite-residual-dependence}
+There is a narrow ray modulus $\fm$, whose finite part is
+supported above the rational divisors of $6\Nm\ff$, and a
+character
+\[
+ \vartheta_{\fm}\colon\Cl_k^+(\fm_{\mathrm{fin}})
+       \longrightarrow\mu_w
+\]
+such that for every admissible smoothing prime $\fp$ of norm $p$,
+\begin{equation}\label{eq:residual-character}
+ \vartheta_{\fm}([\fp]_{\fm})
+ =C_{\fp}^{\,p^{-1}\pmod{w}}.
+\end{equation}
+Here the real place is included in the narrow modulus.
+\end{proposition}
+
+\begin{proof}
+Iteration of \eqref{eq:anchor-smoothing} using
+\eqref{eq:product-smoothing} gives
+\begin{equation}\label{eq:product-anchor}
+ Y^{\,\Nm I-T_{[I]}}=F_I^{\,w}.
+\end{equation}
+Indeed the operator identity underlying the induction is
+\[
+ \Nm(IJ)-T_{[IJ]}
+ =(\Nm J)(\Nm I-T_{[I]})
+       +T_{[I]}(\Nm J-T_{[J]}).
+\]
+For a principal product $(x)$ satisfying
+\eqref{eq:principal-product-conditions}, its class at level
+$\ff$ is trivial because $N\OO\subseteq\ff$.  At the identity
+coordinate, \eqref{eq:product-anchor} and
+Proposition~\ref{prop:principal-products} therefore give
+\[
+ z^{w(n-1)}=Y(1)^{n-1}
+          =F_{(x)}(1)^w=T_*^{w(n-1)}.
+\]
+Thus
+\begin{equation}\label{eq:principal-root-bound}
+ (T_*/z)^{w(n-1)}=1.
+\end{equation}
+
+Apply this identity to degree-one principal primes in the narrow
+identity class modulo $12N^2\OO$, omitting the finitely many
+inadmissible rational norms.  The cofinite gcd argument of
+Lemma~\ref{lem:cofinite-cyclotomic-gcd} at that level shows
+\begin{equation}\label{eq:auxiliary-root-bound}
+ (T_*/z)^B=1,\qquad
+ B=w\,|\mu(k^+(12N^2\OO))|.
+\end{equation}
+In particular the order of the ratio divides this explicit
+integer.
+
+The rational prime divisors of $N$ are exactly those of
+$\Nm\ff$.  Indeed, $N$ is the characteristic of the finite ring
+$\OO/\ff$, hence the exponent of its additive group, and
+$\Nm\ff$ is the order of that group.  Every rational prime
+dividing $B$ divides $6N$.  To see this, suppose $p\ge5$ and
+$p\nmid6N$.  Both ray extensions $H/k$ and
+$k^+(12N^2\OO)/k$ are unramified at primes above $p$.  In either
+field the absolute ramification index there is at most three,
+whereas containment of $\zeta_p$ would require a multiple of
+$p-1\ge4$.
+
+Let $\fc_*$ be the finite conductor of the abelian extension
+$K_*/k$.  Its support is contained in that of $\ff$ together
+with the primes above $w$, by the relative unramifiedness in
+Proposition~\ref{prop:abelian-radical}.  Choose the finite part
+of our modulus to be
+\begin{equation}\label{eq:residual-modulus}
+ \fm_{\mathrm{fin}}
+ =\operatorname{lcm}(12N^2\OO,\fc_*,B\OO),
+ \qquad
+ \fm=\fm_{\mathrm{fin}}\infty_{\R},
+\end{equation}
+where $\infty_{\R}$ denotes the real place.  The preceding
+ramification argument proves that the support of this modulus
+contains no admissible smoothing prime.
+
+Consider a product $(x)$ of admissible primes of pairwise
+distinct rational norms, principal in the narrow ray modulo
+$\fm$.  We may choose its positive generator with
+$x\equiv1\pmod{\fm_{\mathrm{fin}}}$.  In particular
+$x\equiv1\pmod{B\OO}$, so
+\[
+ n=\Nm_{k/\Q}(x)\equiv1\pmod{B}.
+\]
+This follows by taking the determinant of multiplication by $x$
+in an integral basis of $\OO$.  Equations
+\eqref{eq:principal-product-formula} and
+\eqref{eq:auxiliary-root-bound} now give
+\begin{equation}\label{eq:principal-kummer-product}
+ F_{(x)}(1)=T_*^{\,n-1}=z^{\,n-1}.
+\end{equation}
+Since the modulus contains the conductor of $K_*/k$ and the
+real place, $\Fr_{(x),K_*}=1$.  Thus $C_{(x)}=1$
+by \eqref{eq:product-residual}.
+
+We next compute the product law for the residuals.  By
+\eqref{eq:product-anchor}, $C_I\in\mu_w$ for every product $I$.
+Alternatively, this follows inductively from the prime case.
+Writing $m=\Nm I$, $s=\Nm J$ and
+$\varphi_I=\Fr_{I,K_*}$, we obtain
+\[
+ \begin{aligned}
+ C_{IJ}
+ &=F_I(1)^s\,\sigma_{[I]}F_J(1)
+       \frac{\varphi_I\varphi_J z}{z^{ms}}\\
+ &=\left(F_I(1)\frac{\varphi_Iz}{z^m}\right)^s
+   \varphi_I\left(F_J(1)\frac{\varphi_Jz}{z^s}\right)\\
+ &=C_I^s\,\varphi_I(C_J)
+  =C_I^s C_J^m.
+ \end{aligned}
+\]
+The last equality is the cyclotomic action on $\mu_w$.  All
+constituent norms are prime to $w$, so normalization by the
+inverse norm makes this law multiplicative.  In particular,
+for every principal product trivial modulo $\fm$ as above,
+\begin{equation}\label{eq:normalized-principal-relation}
+ \prod_{\fp\mid(x)}
+       C_{\fp}^{\,(\Nm\fp)^{-1}\pmod{w}}=1.
+\end{equation}
+
+Put $\widetilde C_{\fp}=C_{\fp}^{\,p^{-1}\pmod{w}}$.  If two
+admissible primes $\fp,\fp'$ represent the same ray class modulo
+$\fm$, choose a degree-one prime $\mathfrak r$ in its inverse
+class, with rational norm distinct from the two given norms and
+away from the finite exclusions.  Chebotarev supplies such a
+prime.  Applying \eqref{eq:normalized-principal-relation} to
+$\fp\mathfrak r$ and $\fp'\mathfrak r$ gives
+\[
+ \widetilde C_{\fp}\widetilde C_{\mathfrak r}
+ =1
+ =\widetilde C_{\fp'}\widetilde C_{\mathfrak r}.
+\]
+Thus $\widetilde C_{\fp}$ depends only on the ray class of $\fp$.
+Every ray class has an admissible degree-one representative,
+again by Chebotarev.
+
+The one-prime principal relation gives value one on the identity
+class, and the two-prime relation gives the inverse-class
+identity.  For two classes $x_1,x_2$, choose three admissible
+degree-one primes of distinct rational norms representing
+$x_1,x_2,(x_1x_2)^{-1}$.  The three-prime relation together with
+the inverse-class identity proves multiplicativity.  The resulting
+character is precisely \eqref{eq:residual-character}.
+\end{proof}
+
+\subsubsection{Elimination of the residual character}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:kummer-law}]
+The B\'ezout list and the physical anchor were constructed in
+Lemma~\ref{lem:anchor-identity}.  The abelianity of $K_*/k$ and
+the unramifiedness at all admissible smoothing primes follow from
+Proposition~\ref{prop:abelian-radical}.  It remains to identify
+the residual character of
+Proposition~\ref{prop:finite-residual-dependence}.
+
+By \eqref{eq:diagonal-residual-one} and
+\eqref{eq:residual-character},
+\begin{equation}\label{eq:residual-transposition}
+ \vartheta_{\fm}([\fb]_{\fm})=1
+ \qquad
+ \bigl(\fb\in\mathscr B,\ 
+        \Nm\fb\nmid\calE_{\ff}(1)\bigr).
+\end{equation}
+The exclusion here is the diagonal exclusion of the fixed
+original level $\ff$.  It entails only a finite deletion from
+the transposition primes.
+
+Choose a finite Galois extension $\Omega/\Q$ containing the
+normal closure $M$ of $k$ and the narrow ray field
+$k^+(\fm_{\mathrm{fin}})$.  Put
+\[
+ \Gamma=\Gal(\Omega/k),\qquad
+ \Gamma_0=\Gal(\Omega/M).
+\]
+Inflate $\vartheta_{\fm}$ to $\Gamma$ by restriction to the
+narrow ray field.  Every element of
+$\Gamma\setminus\Gamma_0$ is realized, at a suitable
+prolongation, by the arithmetic Frobenius of infinitely many
+degree-one transposition primes of $k$.  This follows from
+Chebotarev over $k$ exactly as in the proof of
+Theorem~\ref{thm:artin-reciprocity}.  We may impose the finite
+exclusions of \eqref{eq:residual-transposition} and omit the
+ramified primes of $\Omega/\Q$.
+
+The inflated character is therefore trivial on the entire
+nonidentity coset of the index-two subgroup $\Gamma_0$.  That
+coset generates $\Gamma$, so $\vartheta_{\fm}$ is trivial.
+Since $p$ is invertible modulo $w$, equation
+\eqref{eq:residual-character} gives
+\[
+ C_{\fp}=1
+ \qquad\text{for every admissible }\fp.
+\]
+The definition \eqref{eq:residual-definition} consequently yields
+the identity-coordinate formula
+\begin{equation}\label{eq:kummer-identity-coordinate}
+ F_{\fp}(1)=
+ \frac{z^p}{\Fr_{\fp,K_*}z}.
+\end{equation}
+
+For completeness, the field of definition and the independence
+of the radical can also be read directly from this quotient.
+Write $\varphi=\Fr_{\fp,K_*}$.  If
+$\kappa\in\Gal(K_*/H)$ and $\kappa z=\zeta z$ with
+$\zeta\in\mu_w$, then abelianity and the cyclotomic action give
+\[
+ \kappa\left(\frac{z^p}{\varphi z}\right)
+ =\frac{\zeta^p z^p}{\varphi(\zeta z)}
+ =\frac{z^p}{\varphi z}.
+\]
+Thus the quotient belongs to $H$.  The same calculation with
+$z$ replaced by $\zeta z$ proves independence of the chosen
+$w$-th root of $Y(1)$.
+
+Finally apply \eqref{eq:individual-artin} to
+\eqref{eq:kummer-identity-coordinate}.  For every $g\in G$ this
+gives
+\[
+ F_{\ff,\fp}(g)
+ =\sigma_g\left(
+       \frac{z^{\Nm\fp}}{\Fr_{\fp,K_*}z}
+            \right),
+\]
+which is \eqref{eq:absolute-kummer}.  Together with
+Theorems~\ref{thm:global-unitness},
+\ref{thm:effective-conductor} and \ref{thm:tower-generation},
+this proves the global assertions of Theorem~\ref{thm:main}.
+\end{proof}

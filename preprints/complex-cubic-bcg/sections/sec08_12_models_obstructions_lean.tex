@@ -1,0 +1,3740 @@
+\section{Explicit cubic ray-field models and maximal-order certificates}
+\label{sec:models}
+
+We give explicit presentations of the ray fields that occur in three
+examples with nontrivial ordinary class group. There are two separate
+questions in identifying a value by its polynomial. One must determine
+the maximal order and the arithmetic action on the roots, and one must
+select the root belonging to the normalization
+\eqref{eq:phys-family}. We compute the ray groups and the algebraic
+changes of generator here. The arithmetic identification of the
+physical coordinates uses the integral norm test in
+Section~\ref{sec:phases}.
+
+Throughout these calculations a triple $(x,y,z)$ denotes
+$x+y\omega+z\omega^2$ in the indicated cubic basis. We write
+$(x,y,z)/d$, or $(x,y,z,d)$ in a coefficient array, for the same
+element divided by $d$. Matrices representing lattices have their
+basis vectors as columns. In a specified power basis the notation
+$(p,r)$ for a degree-one place means $(p,\omega-r)$.
+
+For a reciprocal polynomial we specify the coefficients up to and
+including the middle coefficient by writing
+\[
+ \Rec[1,c_1,\ldots,c_h]
+ =X^{2h}+1+\sum_{j=1}^{h-1}c_j(X^{2h-j}+X^j)+c_hX^h.
+\]
+All the Artin symbols below are arithmetic.
+
+\subsection{The cubic orders and their strict ray groups}
+
+\begin{proposition}\label{prop:base-fields}
+The cubic presentations in Table~\ref{tab:cubic-bases} are maximal.
+The displayed units generate the positive unit groups, and the
+ordinary class groups are cyclic of the indicated orders. The strict
+ray groups and their arithmetic generators are those of
+Table~\ref{tab:small-rays}.
+\end{proposition}
+
+\begin{papertable}
+\caption{The cubic bases and the quadratic radicands}
+\label{tab:cubic-bases}
+\begin{tabular}{@{}rllcl@{}}
+\toprule
+$\Delta_k$ & Relation & $\eps$ & $h_k$ & $D$\\
+\midrule
+$-283$ & $a^3=1-4a$ & $a$ & $2$ & $1-a$\\
+$-1371$ & $a^3=1-8a-4a^2$ & $a$ & $4$ & $3+a$\\
+$-3267$ & $\theta^3=11$ & $1+4\theta-2\theta^2$ & $2$
+ & $5-\theta^2$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+In the first two fields put
+\[
+ P=(2,a-1),\qquad Q=(3,a+1),
+\]
+and in the second put also $R=(3,a-1)$. In the pure cubic field put
+\[
+ P=(2,\theta-1),\qquad B=(5,\theta-1),\qquad
+ \fn=(19,\theta-5).
+\]
+We denote by $j_\infty$ the real inertia element denoted by $j$
+in Sections~\ref{sec:setup} and~\ref{sec:global}.
+
+\begin{papertable}
+\caption{Strict ray groups at the five finite moduli}
+\label{tab:small-rays}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$\Delta_k$ & $\ff$ & $\raygroup$ & Generators\\
+\midrule
+$-283$ & $P^2$ & $C_4$ & $Q$\\
+$-1371$ & $P^2$ & $C_8$ & $Q$\\
+$-1371$ & $R$ & $C_4\times C_2$ & $P,j_\infty$\\
+$-3267$ & $P^3$ & $C_4$ & $B$\\
+$-3267$ & $\fn$ & $C_4$ & $B$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+\begin{proof}
+The discriminants of the first two defining polynomials are
+squarefree. The third polynomial is Eisenstein at $11$, and its
+translate
+\[
+ (X+2)^3-11=X^3+6X^2+12X-3
+\]
+is Eisenstein at $3$. These tests exhaust the possible index primes.
+
+We describe the finite norm calculations, including the bounds that
+make the exclusions exhaustive. For a relation
+$\omega^3=f_0+f_1\omega+f_2\omega^2$ put
+\[
+ \mathcal M_\omega(x,y,z)=(f_0z,x+f_1z,y+f_2z).
+\]
+The norm of a column $v$ is the determinant of the three columns
+$v,\mathcal M_\omega v,\mathcal M_\omega^2v$. The bases used in the
+search, which need not be the original presentation bases, are
+specified in Table~\ref{tab:cubic-boxes}. A box $(b_0,b_1,b_2)$
+means the three inclusive bounds $|v_i|\leq b_i$.
+
+\begin{papertable}
+\caption{Exhaustive cubic norm searches in the bases $1,g,g^2$}
+\label{tab:cubic-boxes}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+$\Delta_k$ & $g$ & $(H,J)$ & Box & Excluded norms\\
+\midrule
+$-283$ & $a$ & $(3,3)$ & $(29,6,9)$ & $2$\\
+$-1371$ & $-1-a$ & $(3,4)$ & $(11,8,3)$ & $2,4$\\
+$-3267$ & $\theta$ & $(17,6)$ & $(9,7,2)$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+In each case the displayed positive unit has real value less than
+one, with $\sigR(\eps)^{-1}\leq H^2$. Multiplication by a power of
+$\eps$ therefore brings the real value of a positive generator of
+norm $m$ into $[1/H,H]$. Its complex absolute value is then at most
+$J$ whenever $mH\leq J^2$. All the conjugates of the search generator
+$g$ have absolute value less than three. Applying the inverse trace
+pairing to the three numbers $\Tr(xg^j)$ gives the componentwise
+bound
+\begin{equation}\label{eq:gram-search-bound}
+ |v|\leq
+ \left\lfloor
+ |\Gram(g)^{-1}|(H+2J)(1,3,9)^{\mathsf t}
+ \right\rfloor ,
+\end{equation}
+where the absolute value on a matrix is entrywise. In the order of
+Table~\ref{tab:cubic-boxes}, the trace Gram matrices are
+\[
+ \begin{pmatrix}
+ 3&0&-8\\0&-8&3\\-8&3&32
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 3&1&-5\\1&-5&-26\\-5&-26&-17
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 3&0&0\\0&0&33\\0&33&0
+ \end{pmatrix}.
+\]
+Inserting their inverses in \eqref{eq:gram-search-bound} gives the
+three boxes. Evaluating the determinant above throughout each box
+gives the stated norm exclusions. For the unit calculation retain
+the columns of norm one satisfying
+\[
+ \Nm(1-x)\geq0,\qquad \Nm(x^2-\eps)\geq0.
+\]
+In all three searches the resulting set is $\{1\}$. Indeed the two
+inequalities impose
+$\sqrt{\sigR(\eps)}\leq\sigR(x)\leq1$. Any proper positive
+fundamental root of $\eps$ would occur in this interval.
+
+The floors of the Minkowski bounds are $4,10,16$, respectively.
+Factoring the defining polynomials at the rational primes in these
+ranges and taking determinants gives the ideal identities
+\begin{align*}
+ \Delta_k=-283:\quad
+ &P^2=(1-a),\qquad PQ=(1+a),\\
+ &Q^2=(2+a^2),\\[2pt]
+ \Delta_k=-1371:\quad
+ &P^4=(3+a),\qquad PQ=(1+a),\\
+ &P^2R=(1-a),\qquad Q^2R=(3),\\
+ &Q^4=(1-4a-2a^2),\\[2pt]
+ \Delta_k=-3267:\quad
+ &P^2=(5-\theta^2),\qquad PB=(\theta-1),\\
+ &B^2=(9+4\theta+2\theta^2).
+\end{align*}
+The complementary prime above two represents the inverse of the
+class of $P$. In the second field the polynomials modulo $5$ and $7$
+have no linear factor. In the pure cubic field the primes above
+$3$ and $11$ have generators $\theta-2$ and $\theta$, and the
+defining polynomial has no root modulo $7$ or $13$. Thus the small
+prime ideals generate the cyclic groups claimed in the proposition.
+The norm exclusions give the necessary lower bounds on their orders.
+
+For the strict ray calculation the kernel over the ordinary class
+group is
+\[
+ (\OO/\ff)^\times/\operatorname{im}(\OO^{\times,+}).
+\]
+Here the existence of a unit of negative real sign identifies the
+ordinary and narrow class groups at the trivial finite modulus.
+In the first two fields $a\equiv1\pmod{P^2}$, whereas the displayed
+positive generators of $Q^{h_k}$ are congruent to $-1$ there.
+In the pure cubic field the degree-one dyadic lift satisfies
+\[
+ \theta\equiv19\pmod {64},\qquad
+ \eps\equiv3\pmod 8,\qquad
+ 9+4\theta+2\theta^2\equiv7\pmod 8.
+\]
+At $\fn$ the last two residues are $9$ and $3$, of orders $9$ and
+$18$. These computations give the cyclic extensions of the ordinary
+class groups in the table, with real inertia at the midpoint of
+each cycle. At $R$ both $a$ and $3+a$ reduce to one. The lift of $P$
+has order four and the kernel is generated by $j_\infty$, giving the
+remaining direct product.
+\end{proof}
+
+For later use we record the calculation with both dyadic components
+present. In all three cases
+\[
+ (\OO/2\OO)^\times\simeq C_3,\qquad
+ (\OO/4\OO)^\times\simeq C_3\times C_2^3.
+\]
+The orders of the positive fundamental units modulo $2\OO$ are
+$3,3,1$ and those modulo $4\OO$ are $3,3,2$. In the first two
+cases the quotient onto the cyclic $P^2$ ray group determines the
+largest invariant factor. In the last case
+\[
+ 9+4\theta+2\theta^2-\eps=8+4\theta^2\in4\OO,
+\]
+so that the class of $B$ splits the ordinary class quotient.
+The invariant factors, in decreasing order, are consequently
+\begin{equation}\label{eq:full-dyadic-groups}
+\begin{array}{c|cc}
+ \Delta_k&\Cl_k^+(2\OO)&\Cl_k^+(4\OO)\\
+ \hline
+ -283 &[2]&[4,2,2]\\
+ -1371 &[4]&[8,2,2]\\
+ -3267 &[6]&[6,2,2].
+\end{array}
+\end{equation}
+
+\subsection{Five reciprocal presentations}
+
+\begin{theorem}\label{thm:five-models}
+Over the bases of Table~\ref{tab:cubic-bases}, the following five
+reciprocal polynomials define the strict ray fields in
+Table~\ref{tab:five-fields}:
+\begin{align*}
+ T_B&=\Rec[1,-3-a^2,4+a+a^2],\\
+ F_0&=\Rec[1,-2-a-a^2,3-a],\\
+ F_4&=\Rec[1,-3-a,2+8a+2a^2,\\
+     &\hspace{47mm}-1+14a+3a^2,-5+16a+3a^2],\\
+ F_R&=\Rec[1,2-17a+a^2,-20+157a+122a^2,\\
+     &\hspace{13mm}-228+1881a+403a^2,\\
+     &\hspace{13mm}-114+1026a-563a^2],\\
+ F_{11}&=\Rec[1,-89-27\theta+30\theta^2,\\
+     &\hspace{29mm}1926-459\theta-183\theta^2].
+\end{align*}
+The maximal-order discriminants and the indices of the relative
+power orders are as in Tables~\ref{tab:five-fields}
+and~\ref{tab:five-indices}. The substitutions below give arithmetic
+translation in the three cyclic presentations $F_0,F_4,F_{11}$.
+\end{theorem}
+
+\begin{papertable}
+\caption{Maximal-order discriminants of the reciprocal presentations}
+\label{tab:five-fields}
+\begin{tabular}{@{}lrcrr@{}}
+\toprule
+$F$ & $\Delta_k$ & Field & $\Nm\fd_{H/k}$ & $|\Delta_H|$\\
+\midrule
+$T_B$ & $-283$ & $H_{P^2}$ & $16$ & $102627966736$\\
+$F_0$ & $-283$ & $H_{P^2}$ & $16$ & $102627966736$\\
+$F_4$ & $-1371$ & $H_{P^2}$ & $256$ &
+ $3195505752003102093371433216$\\
+$F_R$ & $-1371$ & $H_R$ & $81$ &
+ $1011077991844731521730805041$\\
+$F_{11}$ & $-3267$ & $H_{P^3}$ & $64$ &
+ $7290822276961344$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+\begin{papertable}
+\caption{Indices of the relative power orders, with $v=X\bmod F$}
+\label{tab:five-indices}
+\begin{tabular}{@{}lr@{}}
+\toprule
+$F$ & $[\OO_H:\OO[v]]$\\
+\midrule
+$T_B$ & $16$\\
+$F_0$ & $64$\\
+$F_4$ & $5566277615616$\\
+$F_R$ & $2641817765132866776009003098433599232$\\
+$F_{11}$ & $41479112017022976$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+\begin{proof}
+We first explain the field identifications. For $F_0,F_4,F_{11}$
+the construction of \eqref{eq:arithmetic-chart-coordinates} and
+the integral norm test in Section~\ref{sec:phases} use
+Theorem~\ref{thm:main}, Proposition~\ref{prop:base-fields} and
+the physical chart comparisons independently of the present
+theorem. They give a root in the indicated ray field in each
+case. The enclosures in Table~\ref{tab:chart-roots}, together
+with their reciprocals, distinguish all $4,8,4$ arithmetic
+translates, respectively. These numbers exhaust the ray degrees
+in Table~\ref{tab:small-rays}. Thus the three polynomials are
+irreducible and their roots generate the indicated fields.
+The change of quartic generator below gives the assertion for
+$T_B$. For $F_R$ the construction in the proof of
+Proposition~\ref{prop:d1371-dict} identifies the Hilbert trace
+field of $F_4$, adjoins $\sqrt{-3}$ and exhibits eight distinct
+roots of $F_R$ in the resulting extension.
+
+The relative maximal-order discriminants now follow from the
+ray groups. At $P^2$ in the first two fields the strict ray group
+at $P$ is already the ordinary class group. In the pure cubic
+field the image of $\eps$ generates $(\OO/P^2)^\times$, so the
+strict ray group at $P^2$ is again the ordinary class group.
+At $R$ the kernel over the ordinary class group has order two.
+In each case exactly half the characters factor through the
+ordinary class group, and all the remaining characters have
+the full indicated finite conductor and are nontrivial at the
+real place. The conductor--discriminant formula gives the
+relative discriminant norms in Table~\ref{tab:five-fields}.
+The tower discriminant formula gives
+\[
+ |\Delta_H|=|\Delta_k|^{[H:k]}\Nm\fd_{H/k}.
+\]
+The independent relative maximal-order and conductor computations
+are specified in Subsection~\ref{sec:comp}.
+
+For an even-degree reciprocal polynomial write
+$F(X)=X^h R_F(X+X^{-1})$. Factoring into the quadratic pairs
+$X^2-SX+1$ gives
+\begin{equation}\label{eq:reciprocal-disc}
+ \disc F=R_F(2)R_F(-2)(\disc R_F)^2.
+\end{equation}
+The discriminants of the individual pairs give the endpoint factors,
+and the resultant of two different pairs is the square of the
+difference of their traces. Consequently
+\[
+ [\OO_H:\OO[v]]^2
+ =\frac{|\Nm_{k/\Q}(\disc F)|}{\Nm\fd_{H/k}}.
+\]
+For example,
+\[
+ \disc T_B=-35+146a-15a^2=a(1-a)^6,\qquad
+ \Nm(\disc T_B)=4096.
+\]
+Division by $16$ gives $16^2$ as required. Applying
+\eqref{eq:reciprocal-disc} to the other four half-arrays gives
+Table~\ref{tab:five-indices}.
+
+Here are explicit certificates for the cyclic actions. For a row
+$(b_0,b_1,b_2,d)$ let $[b]_\omega=(b_0+b_1\omega+b_2\omega^2)/d$.
+The substitution is $Tv=\sum_{j=0}^{n-1}[b_j]_\omega v^j$, with
+$n=\deg F$. The rows are in ascending order. For $F_0$ they are
+\[
+ \begin{pmatrix}
+ -3&-1&-1&2\\
+ 7&-1&1&2\\
+ -7&-1&-3&2\\
+ 5&1&1&2
+ \end{pmatrix}.
+\]
+For $F_4$ the matrix is
+\[
+ \begin{pmatrix}
+ 1321&677&181&128\\
+ -1671&-715&-187&128\\
+ -737&-253&-269&384\\
+ 1677&761&73&128\\
+ -533&-353&-177&128\\
+ -1461&-641&-209&128\\
+ 1335&699&171&128\\
+ -499&-263&-55&384
+ \end{pmatrix},
+\]
+and for $F_{11}$ it is
+\[
+ \begin{pmatrix}
+ 19101731&-18667967&4261755&4998096\\
+ 86235743&38571813&-34963561&1666032\\
+ 4331987&-5520879&1671371&1666032\\
+ 1656527&736501&282279&4998096
+ \end{pmatrix}.
+\]
+All three certificates can be checked by the same polynomial
+division. If $F=X^n+\sum_{j<n}f_jX^j$, replace $v^n$ at each
+multiplication by $-\sum_{j<n}f_jv^j$ and reduce the coefficients
+by the cubic relation. This gives
+\begin{equation}\label{eq:cyclic-translation-cert}
+ F(Tv)=0,\qquad T^nv=v,\qquad T^{n/2}v=v^{-1}.
+\end{equation}
+The iterates $T^jv$ for $0\leq j<n$ are pairwise distinct. Repeating
+the calculation in the indicated residue algebras gives
+Table~\ref{tab:arithmetic-frobenius}. The power discriminants
+are units at the tested places, so the Frobenius comparisons
+distinguish the automorphisms. In particular the exponent-one
+places represent the respective arithmetic generators $Q,Q,B$.
+For the middle field this follows also from
+\[
+ (2+7a+2a^2)=(17,a-10)Q^3,\qquad
+ 2+7a+2a^2\equiv-1\pmod{P^2},
+\]
+since $[Q]^4=j_\infty$.
+
+\begin{papertable}
+\caption{Frobenius comparisons in the original cubic bases}
+\label{tab:arithmetic-frobenius}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$F$ & Places in order & $e$ in $v^p=T^ev$\\
+\midrule
+$F_0$ & $(5,2),(3,2),(19,3)$ & $3,1,1$\\
+$F_4$ & $(17,10),(13,2),(11,5)$ & $1,7,2$\\
+$F_{11}$ & $(5,1),(11,0),(41,6)$ & $1,0,3$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+For the first family the substitution in
+\eqref{eq:cyclic-translation-cert} also supplies the change of
+quartic generator. Put $V_i=T^iv$ for $F_0$, where $i=0,1,2,3$
+corresponds to $[Q]^i$, and define
+\[
+ S_i=V_i+V_i^{-1},\qquad G(U)=1+a+aU.
+\]
+Reduction modulo $F_0$ gives $G(S_i)^2=(1-a)(2+S_i)$. Thus the
+elements
+\begin{equation}\label{eq:283-generator}
+ Z_i=\frac{(1+V_i)G(S_{i+1})}{(1+V_{i+1})G(S_i)}
+\end{equation}
+satisfy $Z_i^2=V_i/V_{i+1}$. Clearing the denominators and reducing
+again gives
+\[
+ T_B(Z_i)=0,\qquad T_B(-Z_i)\ne0
+ \qquad(0\leq i<4).
+\]
+The respective ascending reductions of $T_B,F_0$ at $(5,a-2)$ are
+\[
+ (1,3,0,3,1),\qquad (1,2,1,2,1).
+\]
+Both have trivial gcd with $X^{25}-X$ and divide $X^{625}-X$.
+This proves irreducibility and identifies the same quartic field
+in the two presentations.
+\end{proof}
+
+\subsection{The two levels at discriminant \texorpdfstring{$-1371$}{-1371}}
+
+\begin{proposition}\label{prop:d1371-dict}
+The change $t=1+a$ is an integral unimodular change of cubic
+generator. At level $P^2$ the norm-eleven generator is obtained from
+$F_4$ by the rational expression \eqref{eq:1371-A}. At level $R$
+the corresponding change of generator is given by
+\eqref{eq:R-generator}. The two changes preserve their respective
+ray fields.
+\end{proposition}
+
+\begin{proof}
+Substitution gives
+\[
+ t^3+t^2+3t-6=0,\qquad
+ (1,t,t^2)=(1,a,a^2)
+ \begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix}.
+\]
+In particular the following pairs of descriptions specify identical
+ideals.
+\begin{papertable}
+\caption{Residue labels under $t=1+a$}
+\label{tab:1371-base-change}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$t$-basis & $a$-basis & Ideal norm\\
+\midrule
+$(11,6)$ & $(11,5)$ & $11$\\
+$(11,7)$ & $(11,6)$ & $11$\\
+$(17,11)$ & $(17,10)$ & $17$\\
+$(53,30)$ & $(53,29)$ & $53$\\
+$(4,2)$ & $(4,1)$ & $4\quad(P^2)$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+First let $V_i=T^iv$ for $F_4$ and $S_i=V_i+V_i^{-1}$. Here
+$V_{i+4}=V_i^{-1}$ and the traces have period four. The polynomial
+\begin{align*}
+ G(U)={}&\frac{31+13a+3a^2}{2}
+       -\frac{37+21a+5a^2}{4}U\\
+       &-\frac{41+21a+5a^2}{8}U^2
+       +\frac{41+21a+5a^2}{16}U^3
+\end{align*}
+satisfies
+\[
+ G(S_i)^2=(3+a)(2+S_i).
+\]
+Indeed the difference is divisible by the trace polynomial
+\begin{equation}\label{eq:1371-trace}
+ R_4(U)=U^4-(3+a)U^3+(-2+8a+2a^2)U^2
+       +(8+17a+3a^2)U-7-a^2.
+\end{equation}
+The norm-eleven value at the identity, with the signed convention
+of Section~\ref{sec:phases}, is represented by
+\begin{equation}\label{eq:1371-A}
+ A=-\frac{(1+V_2)G(S_0)}
+            {(1+V_0)G(S_2)V_0^5}.
+\end{equation}
+Its reciprocal half-array is
+\begin{equation}\label{eq:1371-A-array}
+\begin{aligned}
+ 1,\quad&
+ -423+3577a-162a^2,\\
+ &-11923+93203a+68000a^2,\\
+ &62891-512858a-176701a^2,\\
+ &-42279+339013a+167644a^2.
+\end{aligned}
+\end{equation}
+For a direct check, substitute the right side of
+\eqref{eq:1371-A} into the reciprocal polynomial with half-array
+\eqref{eq:1371-A-array}, multiply by the eighth power of the
+denominator and divide by $F_4$. The remainder is zero, and the
+eight translates of $A$ are distinct. At $(11,t-7)$ the two
+ascending reductions, for the new generator and for $F_4$, are
+respectively
+\[
+ (1,5,6,5,8,5,6,5,1),\qquad
+ (1,2,1,4,1,4,1,2,1).
+\]
+Thus the change of relative generator is essential even after the
+base change has been made. The branch of $G(S_2)/G(S_0)$ in
+\eqref{eq:1371-A} will be determined explicitly below.
+
+For the level $R$ put
+\[
+ H_{\mathrm{Hilb}}=k(S_0),\qquad
+ \delta^2=-3,\qquad \eta=(1+\delta)/2.
+\]
+The trace field has degree four and real inertia acts trivially on
+it. The ordinary ray group at $P^2$ has order four, since the
+residue of $-1$ generates the finite residue unit group. Hence
+$H_{\mathrm{Hilb}}$ is the Hilbert class field. The valuations of
+$3$ at $R,Q$ are $1,2$, respectively. The quadratic extension
+$k(\delta)$ ramifies at $R$ and at the real place, is unramified
+at $Q$, and is unramified at the dyadic places by the integral
+equation for $\eta$. Comparison of degrees gives
+\[
+ H_R=H_{\mathrm{Hilb}}(\delta).
+\]
+
+We specify four polynomials of degree at most three by their
+ascending coefficients in Table~\ref{tab:R-coordinates}. In the
+following formulas $S=S_{2-i}$, with trace indices read modulo four,
+and a bar denotes the involution $\delta\mapsto-\delta$ fixing the
+trace field. Put
+\begin{align}
+ H_i&=\tfrac12\bigl(H_X(S)+(-1)^i\delta H_Y(S)\bigr),
+       \label{eq:R-H}\\
+ L_i&=\tfrac12\bigl(L_X(S)+(-1)^i\delta L_Y(S)\bigr).
+       \label{eq:R-L}
+\end{align}
+
+\begin{papertable}
+\caption{Cubic coefficient arrays for the $R$-level coordinates}
+\label{tab:R-coordinates}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Power & $H_X$ & $H_Y$\\
+\midrule
+$0$ & $(501,265,65)/8$ & $(-823,-459,-107)/48$\\
+$1$ & $(-359,-151,-35)/6$ & $(1391,595,131)/96$\\
+$2$ & $(-1951,-899,-211)/96$ & $(1099,511,111)/192$\\
+$3$ & $(853,401,97)/48$ & $(-1651,-775,-183)/384$\\
+\midrule
+Power & $L_X$ & $L_Y$\\
+\midrule
+$0$ & $(-205,-57,-9)/32$ & $(-479,-323,-51)/96$\\
+$1$ & $(167,107,27)/64$ & $(973,185,73)/192$\\
+$2$ & $(305,141,29)/128$ & $(715,255,47)/384$\\
+$3$ & $(-211,-103,-23)/256$ & $(-1169,-493,-125)/768$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+All reductions take place in the trace algebra
+\eqref{eq:1371-trace} using the rule
+\[
+ (A+B\delta)(C+D\delta)=AC-3BD+(AD+BC)\delta.
+\]
+In this algebra one obtains
+\begin{equation}\label{eq:R-unit-relations}
+ H_i\overline H_i=L_i\overline L_i=1,\qquad
+ L_i^3=H_iH_{i+1},\qquad L_0L_2=\eta^4L_1L_3.
+\end{equation}
+The eight elements $H_i^{\pm2}$ are distinct and their product
+polynomial is $F_R$. For comparison, the product polynomial of
+the eight elements $H_i^{\pm1}$ is
+\begin{align*}
+ K(X)=\Rec[1,&-2+a+a^2,\,2-2a-a^2,\\
+             &-6+29a+7a^2,\,8-39a-14a^2].
+\end{align*}
+One can recover this last half-array directly by taking the
+resultant of $R_4(U)$ and $X^2-H_X(U)X+1$ with respect to $U$.
+In particular $K(H_i)=0$ for all four indices.
+
+The adjacent products require a sixth-root correction. Set
+\[
+ (d_0,d_1,d_2,d_3)=(0,1,1,2),\qquad
+ C_iC_{i+1}=\eta^{-d_i}L_i.
+\]
+The alternating product of the right sides is one by
+\eqref{eq:R-unit-relations}. Choose $C_0^3=H_0$ and solve the
+successive product equations. Cubing them gives
+\begin{equation}\label{eq:R-calibrated-cubes}
+ C_i^3=(-1)^{\iverson{i=2}}H_i.
+\end{equation}
+Thus $C_0^3,C_1^3,C_3^3$ lie on $K(X)=0$, whereas
+$C_2^3=-H_2$ lies on $K(-X)=0$. The two monic polynomials are
+distinct and relatively prime, as is also seen from the degree
+of $H_i^2$ and the nonzero odd coefficients of $K$. At the complex
+embedding selected below one has $|K(-H_i)|>6$ for $0\leq i<4$.
+Before the first cube is fixed, the ambiguity among sixth-root
+changes preserving the products is precisely
+\[
+ (\eta^b,\eta^{-b},\eta^b,\eta^{-b}),\qquad b\in\Z/6\Z.
+\]
+
+For $Z_i=H_i^2$ and $(e_0,e_1,e_2,e_3)=(3,2,3,4)$ put
+\begin{equation}\label{eq:R-generator}
+ A_i=\eta^{e_i+d_{i+1}-d_i}
+        \frac{L_i}{L_{i+1}}Z_i^{-2}.
+\end{equation}
+The equality $C_i^6=Z_i$ identifies this expression with
+$\eta^{e_i}/(C_i^{11}C_{i+2})$. This is the norm-eleven change
+at the $R$-level. In particular it is different from the change
+\eqref{eq:1371-A} at the dyadic level. The common reciprocal
+half-array of the $A_i$ is
+\begin{equation}\label{eq:R-A-array}
+\begin{aligned}
+ 1,\quad&
+ 64-499a-65a^2,\\
+ &157-690a-4767a^2,\\
+ &-40892+328976a+153772a^2,\\
+ &-430394+3264323a+3290833a^2.
+\end{aligned}
+\end{equation}
+The multiplication rule above verifies the polynomial identity
+without extracting any roots.
+
+To see that the new element still has degree eight, recall that
+the trace quartic of a reciprocal octic with half-array
+$(1,b,c,d,e)$ has ascending coefficients
+\[
+ (e-2c+2,d-3b,c-4,b,1).
+\]
+For \eqref{eq:R-A-array} the reductions at $(11,t-7)$ and
+$(53,t-30)$ are
+\[
+ (6,1,5,10,1)\pmod {11},\qquad
+ (2,22,50,40,1)\pmod {53}.
+\]
+The first is irreducible. The second has the simple root $34$
+with derivative $14$. At this trace place the discriminant of the
+reciprocal quadratic is $39$, and $39^{26}\equiv-1\pmod {53}$.
+The quadratic therefore remains irreducible over the quartic
+trace field. This proves the claimed degree. The physical
+identification of the four $A_i$ is given by the lattice products
+in Section~\ref{sec:phases}.
+\end{proof}
+
+\subsection{Two quartics over the pure cubic field}
+
+\begin{proposition}\label{prop:pure-cubic-quartics}
+In the pure cubic field the signed coordinates at level $P^3$
+recover the quartic coordinates without radical extraction. At
+level $\fn$ a separate cyclic quartic presentation is
+\[
+ P_{19}(X)=X^4+bX^3+cX^2+bX+1,
+\]
+where
+\begin{align*}
+ b&=-4348+2834\theta-395\theta^2,\\
+ c&=10587815-8724248\theta+1782164\theta^2.
+\end{align*}
+Its maximal order satisfies
+\[
+ \Nm\fd_{H_{\fn}/k}=361,\qquad
+ |\Delta_{H_{\fn}}|=41124794405985081.
+\]
+\end{proposition}
+
+\begin{proof}
+In the dyadic calculation write $B_0,B_1$ for the two nonzero
+chart coordinates, reserving $B$ without a subscript for the
+prime of norm five. The four signed smoothing expressions are
+\begin{align*}
+ A_0&=B_1/B_0^5,& A_1&=-1/(B_0B_1^5),\\
+ C_0^{(11)}&=-B_0^{-10},& C_1^{(11)}&=-B_1^{-10}.
+\end{align*}
+Writing $C_i=C_i^{(11)}$ within this calculation, cancellation gives
+\begin{equation}\label{eq:pure-square-recovery}
+ V_0=-C_1/A_1^2=B_0^2,\qquad
+ V_1=-A_0^2/C_0=B_1^2.
+\end{equation}
+The subscript in $F_{11}$ refers to the radicand $\theta^3=11$.
+The superscript on $C_i^{(11)}$ records a smoothing norm.
+
+The trace equation for $F_{11}$ is $U^2-t_*U+c_*=0$, with
+\[
+ t_*=89+27\theta-30\theta^2,\qquad
+ c_*=1924-459\theta-183\theta^2.
+\]
+Its discriminant satisfies
+\[
+ t_*^2-4c_*
+ =(-12-81\theta+39\theta^2)^2(5+2\theta+\theta^2).
+\]
+The reduction of $F_{11}$ at $(5,\theta-1)$ is $(1,4,4,4,1)$.
+In the quotient $X^{625}=X$, and the gcd with $X^{25}-X$ is one.
+Thus the quartic is irreducible. Its field is $H_{P^3}$ by
+Theorem~\ref{thm:five-models}. The analytic identification of
+\eqref{eq:pure-square-recovery} with its designated roots follows
+from the signed comparison in Section~\ref{sec:phases}.
+
+We give a separate ramification argument for $P_{19}$. At
+$(17,\theta-12)$ its ascending reduction is $(1,14,6,14,1)$.
+The gcds with $X^{17}-X$ and $X^{17^2}-X$ are one, and the fourth
+Frobenius power fixes $X$. Hence $P_{19}$ is irreducible. Put
+\[
+ d=b^2-4(c-2),\qquad B_*=(c+2)^2-4b^2,\qquad
+ C=5+2\theta+\theta^2.
+\]
+Direct multiplication gives
+\begin{align}
+ dC&=(2013+948\theta-831\theta^2)^2,
+       \label{eq:p19-square-one}\\
+ B_*C&=(1366985-5774753\theta+2320208\theta^2)^2.
+       \label{eq:p19-square-two}
+\end{align}
+Let $S,S'$ be the roots of $U^2+bU+c-2$ and put
+$Z=S^2-4$, $Z'=(S')^2-4$. Then
+\[
+ ZZ'=B_*,\qquad Z-Z'=-b(S-S').
+\]
+The trace field is $K=k(\sqrt d)$ and the quartic field is
+$K(\sqrt Z)$. Equations \eqref{eq:p19-square-one} and
+\eqref{eq:p19-square-two} show that $\sqrt{B_*}\in K$ and that
+the nonidentity automorphism of $K/k$ negates it. The lift
+\[
+ S\longmapsto S',\qquad
+ \sqrt Z\longmapsto \sqrt{B_*}/\sqrt Z
+\]
+has square $\sqrt Z\mapsto-\sqrt Z$. This proves cyclicity of the
+quartic extension.
+
+The norm calculation gives
+\begin{align*}
+ \Nm(C)&=4,&\Nm(b)&=98825557,\\
+ \Nm(d)&=44959148676275625,\\
+ \Nm(B_*)&=45671705706072824219980850625.
+\end{align*}
+The relative power discriminant $d^2B_*$ has odd norm.
+At the odd primes the trace field is unramified, since the square
+class of $d$ is that of $C$. Furthermore
+\begin{align*}
+ \gcd(\Nm(b),\Nm(B_*))&=1,\\
+ \gcd(\Nm(d),\Nm(B_*))&=18275625\\
+                       &=3^4\,5^4\,19^2.
+\end{align*}
+Outside the common support of $d,B_*$ the two integral elements
+$Z,Z'$ cannot both have positive valuation at a prime dividing
+$B_*$. Their valuations sum to an even integer, by
+\eqref{eq:p19-square-two}. The quadratic step is unramified there.
+
+At the remaining places the valuations are as follows.
+\begin{papertable}
+\caption{Common support of the two trace discriminant factors}
+\label{tab:p19-valuations}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Place of $k$ & $v(d)$ & $v(B_*)$ & $v(Z)=v(Z')$\\
+\midrule
+$(3,\theta-2)$ & $10$ & $4$ & $2$\\
+$(5,\theta-1)$ & $4$ & $4$ & $2$\\
+$(19,\theta-5)$ & $2$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+For the support at $5$ one may use $d\equiv2+3\theta\pmod5$.
+At $19$ the other two roots $16,17$ give nonzero reductions of
+both $d$ and $B_*$. The last column follows from
+$v(Z-Z')=v(d)/2$ and $v(Z)+v(Z')=v(B_*)$, since unequal valuations
+would give their minimum as the valuation of the difference.
+
+It follows that precisely $\fn$ ramifies at finite places of the
+quartic. The two faithful characters have finite conductor $\fn$,
+and the quadratic character is unramified at every finite place.
+The ordinary ray group at $\fn$ has order two, so the extension
+also ramifies at the real place. Proposition~\ref{prop:base-fields}
+and conductor--discriminant equality now give
+\[
+ k[X]/(P_{19})\simeq H_{\fn},\qquad
+ \Nm\fd_{H_{\fn}/k}=19^2.
+\]
+Multiplication by $3267^4$ gives the asserted absolute discriminant
+magnitude.
+\end{proof}
+
+\section[Quadratic phases, incidence and degree-18 extensions]
+{Exact conductor-\texorpdfstring{$4\OO$}{4O} quadratic phase laws, incidence bridge,
+and degree-18 extensions}
+\label{sec:phases}
+
+The polynomial calculations leave a normalization problem. Even
+when the action on the roots is known, a quotient of neighboring
+coordinates can retain a sign invisible in their squares. The
+normalization \eqref{eq:phys-family} determines this sign by a
+quadratic character. We first give the exact comparison procedure
+and then determine its conductor.
+
+\subsection{Turns and signed sections}
+
+Write $\ee(z)=\exp(2\pi\ii z)$ in the chosen complex embedding.
+For a cyclic group of order $2h$ use indices $i$ modulo $2h$
+and write $T$ for arithmetic translation by its indicated generator.
+An exponent $\sum_j u_jT^j$ acts on a tuple $A$ by
+\[
+ A^{\sum_j u_jT^j}(i)=\prod_j A(i+j)^{u_j}.
+\]
+On reciprocal tuples $A(i+h)=A(i)^{-1}$, so the exponent ring is
+\[
+ \mathscr R_h=\Z[T]/(T^h+1).
+\]
+For an admissible smoothing prime $\fp$ of norm $p$ let
+$[\fp]=T^{d_{\fp}}$ and abbreviate
+\[
+ \mathcal F_{\fp}=F_{\ff,\fp},\qquad
+ D_{\fp}=p-T^{d_{\fp}}.
+\]
+Thus $\mathcal F_{\fp}$ denotes the entire physical tuple at the
+fixed finite level $\ff$. When the prime is identified by its norm
+we write $\mathcal F_p,d_p,D_p$. Where several primes of the same
+norm occur, a second subscript records the residue root, as in
+$\mathcal F_{61,r}=F_{\ff,(61,\beta-r)}$ in the $\beta$-basis.
+For an admissible product ideal $I$ we write
+$\mathcal F_I=F_{\ff,I}$ for the product smoothing of
+\eqref{eq:product-smoothing}, and $\mathcal F_{(x)}$ when
+$I=(x)$. The extension to the prime powers used below will be
+given before the norm-nineteen principal comparison.
+The exchange relation of Sections~\ref{sec:global}
+and~\ref{sec:kummer} reads
+\begin{equation}\label{eq:model-exchange}
+ \mathcal F_{\fp}^{D_{\fl}}
+ =\mathcal F_{\fl}^{D_{\fp}}
+ \qquad(\Nm\fp\ne\Nm\fl).
+\end{equation}
+
+We recall the finite form of the turn used in comparing paths.
+For a nonsingular integral matrix of rows $M$ in a positively
+oriented lattice basis, let $d=|\det M|$ and let $U_j$ be the
+physical vector with coordinate column $dM^{-1}e_j$. For a
+dependent triple put $\mathcal T_M(s)=0$. In the nonsingular case,
+for a shift $s$ in the chosen basis take the $d^2$ elements of
+$M\Z^3/d\Z^3$. If $r$ is such an element put
+\[
+ \ell_j=\left\langle\frac{(Ms+r)_j}{d}\right\rangle_+,\qquad
+ z_r=\sum_{j=1}^3(2\ell_j-1)U_j,
+\]
+where $\langle\cdot\rangle_+$ takes values in $(0,1]$. The oriented
+turn is
+\begin{equation}\label{eq:finite-model-turn}
+ \mathcal T_M(s)=
+ \sgn(\det M)\sum_r
+ \frac{z_r(z_r^2-U_1^2-U_2^2-U_3^2)}
+      {48U_1U_2U_3}.
+\end{equation}
+The summand before multiplication by the orientation sign is the
+negative constant Laurent coefficient of
+\[
+ \frac{\exp(t\sum_j\ell_jU_j)}
+      {\prod_{j=1}^3(1-\exp(tU_j))}.
+\]
+This follows by multiplying the Bernoulli expansions through
+degree three.
+
+For completeness, when every row pair spans a saturated
+sublattice, the principal part of the oriented sum of these
+series also has a simple expression. Write $w_j=U_j/d$ and
+let $M_j$ denote the $j$th row. For $r=0,1,2$ the coefficient of
+degree $r-3$ is
+\begin{equation}\label{eq:phase-laurent}
+ -\frac{1}{\det(M)\prod_j w_j}
+ \sum_{|\alpha|=r}
+ \prod_{j=1}^3
+ \frac{B_{\alpha_j}(\langle M_j(s)\rangle_+)
+                w_j^{\alpha_j}}{\alpha_j!}.
+\end{equation}
+Indeed saturation makes the projection of the grid onto any
+two coordinates bijective modulo $d$. Every term of total
+Bernoulli degree at most two involves at most two coordinates.
+Bernoulli multiplication on these coordinates gives the factor
+$d^{2-r}$ in the grid sum, yielding \eqref{eq:phase-laurent}.
+
+The three-plane wedge relation of
+Proposition~\ref{prop:wedge} identifies the exponential of
+\eqref{eq:finite-model-turn} with the path comparison.
+Refinement partitions the grid into cosets, with the axis
+correction given by
+$\prod_{j=0}^{m-1}(1-\ee(j/m)X)=1-X^m$.
+In particular, the same convention gives exact comparisons in a
+nonprimitive coordinate presentation after the common refinement.
+
+For signed unimodular subdivision, write an inserted row as
+$w=\sum_i b_iM_i$ and put $P_i(x)=\iverson{M_i(x)>0}$,
+$Q(x)=\iverson{w(x)>0}$ on $s+\Z^3$.
+Since all the rows lie in the same open half-space, some
+$b_i>0$, and hence
+\begin{align*}
+ (1-Q)\prod_{b_i\geq0}P_i
+       \prod_{b_i<0}(1-P_i)&=0,\\
+ Q\prod_{b_i\leq0}P_i
+  \prod_{b_i>0}(1-P_i)&=0.
+\end{align*}
+Multiplying these identities respectively by
+$(-1)^{\#\{i:b_i<0\}}$ and $(-1)^{\#\{i:b_i>0\}}$ and adding
+cancels $Q\prod_iP_i$ and gives, modulo terms with at most two
+constraints,
+\[
+ \prod_iP_i
+ =\sum_{b_i\ne0}\sgn(b_i)Q\prod_{j\ne i}P_j.
+\]
+Each discarded term is invariant under translation by a nonzero
+lattice vector $u$, so its rational generating function is
+annihilated by $1-X^u$ and has zero Laurent constant.
+Replacing row $i$ by $w$ multiplies the determinant by $b_i$,
+so taking negative Laurent constants with the determinant signs
+proves exact additivity of \eqref{eq:finite-model-turn} in
+rational coordinates, before any reduction modulo $\Z$.
+
+For the three dyadic charts use the period basis
+$1,\eps,-\eps^{-1}$ and the half-open rectangle of
+Section~\ref{sec:setup}. Let $J_i$ be the product of the ordinary
+elliptic gamma factors over the cells
+\begin{equation}\label{eq:model-chart-cells}
+ \bigcup_{r=0}^{m-1}
+ \frac{-\eps^rs_i+M_i}
+      {\Z+\Z\eps+\Z(-\eps^{-1})},
+ \qquad m=1,1,2,
+\end{equation}
+respectively. Here a lattice matrix in a quotient denotes its
+column lattice. The union retains the occurrences of the shifts.
+In particular the last product contains the entire two-element
+orbit. Write $B_i=\ee(-\tau_i)J_i$, using $\tau_i$ for the
+normalizing turns to distinguish them from smoothing operators.
+
+The lattice matrices $M_i$ and normalizing turn vectors $\tau_i$
+displayed below use the original cubic power basis $1,a,a^2$
+or $1,\theta,\theta^2$, as appropriate. The period basis
+$1,\eps,-\eps^{-1}$ specifies the denominator lattice in
+\eqref{eq:model-chart-cells}.
+
+At discriminant $-283$ the data are
+\begin{align*}
+ s_i&=(1-a)^{-1},&
+ M_0&=I,&
+ M_1&=\frac13\begin{pmatrix}3&0&2\\0&3&2\\0&0&1\end{pmatrix},\\
+ \tau_0&=(323,11,-1)/384,&
+ \tau_1&=(991,7,11)/1152.
+\end{align*}
+At discriminant $-1371$ take $s_i=(1-a)^{-1}$ and
+\begin{align*}
+ M_0&=\frac13\begin{pmatrix}3&0&1\\0&3&2\\0&0&1\end{pmatrix},
+ &M_1&=\frac13\begin{pmatrix}3&1&2\\0&1&0\\0&0&1\end{pmatrix},\\
+ M_2&=I/3,
+ &M_3&=\frac19\begin{pmatrix}3&0&2\\0&3&0\\0&0&1\end{pmatrix}.
+\end{align*}
+The four turns in order are
+\[
+ \begin{array}{ll}
+ (13781,97,17)/1152,&(959,-29,-13)/1152,\\
+ (319,-29,-13)/384,&(345,21,5)/384.
+ \end{array}
+\]
+In the pure cubic field put $d_0=5-\theta^2$, $e_0=\theta-1$,
+and use
+\begin{align*}
+ M_0&=\frac15\begin{pmatrix}5&0&1\\0&5&1\\0&0&1\end{pmatrix},
+ &M_1&=I,\\
+ s_0&=(d_0e_0)^{-1},&s_1&=e_0/d_0^2,\\
+ \tau_0&=(-54758799,-26869,-11639)/9600,\\
+ \tau_1&=(-437103,491,169)/384.
+\end{align*}
+The signed sections on the first half of each cycle are
+\begin{equation}\label{eq:model-signed-sections}
+ \widehat P_i=
+ \begin{cases}
+ (-1)^iB_i,&\Delta_k=-283,-1371,\\
+ \ii B_i,&\Delta_k=-3267.
+ \end{cases}
+\end{equation}
+Extend them by $\widehat P_{i+h}=\widehat P_i^{-1}$. In the pure
+cubic case the factor $\ii$ in both entries gives exactly the
+signs of $A_i,C_i^{(11)}$ in
+\eqref{eq:pure-square-recovery}.
+
+\subsection{Determination of the characters}
+
+\begin{theorem}\label{thm:phase-4O}
+There are three distinct quadratic phase characters governing all
+four cyclic models of Table~\ref{tab:small-rays}. Their Kummer
+radicands, in the order of the three base fields, are
+\[
+ D=1-a,\qquad 3+a,\qquad 5-\theta^2.
+\]
+Every character has exact finite conductor $4\OO$ and is trivial
+at the real place. At the three dyadic levels the signed law is
+\begin{equation}\label{eq:quadratic-signed-law}
+ F_{\ff,\fp}(i)=
+ \left(\frac D{\fp}\right)
+ \frac{\widehat P_{i+d_{\fp}}}{\widehat P_i^p}.
+\end{equation}
+At the pure cubic level $\fn$ the same character as at $P^3$
+occurs, with the potential specified in
+Proposition~\ref{prop:bridge-1371}. Four degree-one probes in each
+base field determine the quadratic character among the characters
+unramified outside two and infinity.
+\end{theorem}
+
+\begin{proof}
+We first reduce the comparison to a sign. The roots of unity in
+each of the four cyclic ray fields are precisely $\{\pm1\}$.
+For an odd cyclotomic prime, a component of odd absolute ramification
+index outside the modulus excludes the corresponding cyclotomic
+extension. At the norm-nineteen level the other components above
+$19$ give the same exclusion. At two the complementary dyadic
+component excludes $\ii$.
+
+The cofinite ideal of smoothing operators in $\mathscr R_h$ is
+$(1-T)$. Indeed, on the identity ray class the operators are
+$p-1$. If an integer $m$ divides all these integers outside a
+finite set, Chebotarev applied to the compositum with $k(\mu_m)$
+forces $k(\mu_m)$ into the ray field. The roots of unity calculation
+therefore gives gcd $2$. A fresh prime in the generator class then
+gives $1-T$, and conversely
+\[
+ 2=(1-T)(1+T+\cdots+T^{h-1}).
+\]
+Every $p-T^{d_{\fp}}$ belongs to $(1-T)$ since $p$ is odd.
+
+Choose a finite expression $1-T=\sum_j A_jD_{\fp_j}$ with distinct
+rational norms and put $W=\prod_j\mathcal F_{\fp_j}^{A_j}$.
+Equation~\eqref{eq:model-exchange} gives
+\[
+ W^{D_{\fp}}=\mathcal F_{\fp}^{1-T}
+\]
+away from those norms. Another cofinite expression compares the
+two choices of $W$ on their common set of fresh primes. Their
+quotient is annihilated by $1-T$, hence is a constant sign on a
+reciprocal tuple. Every odd smoothing operator annihilates this
+sign. This also proves the equality at the initially omitted
+primes. It follows that
+\begin{equation}\label{eq:model-potential}
+ \mathcal F_{\fp}=\chi(\fp)W^{D_{\fp}/(1-T)},
+ \qquad \chi(\fp)\in\{\pm1\}.
+\end{equation}
+The quotient exponent is well defined since multiplication by
+$1-T$ is injective in $\mathscr R_h$. The four-lattice expansion
+extends the sign multiplicatively to products of admissible primes
+of distinct rational norms.
+
+For the three dyadic charts the first two probes in each block of
+Table~\ref{tab:phase-probes} already generate $(1-T)$. The three
+integer elimination gcds are
+\[
+ \gcd(26,18)=2,\qquad
+ \gcd(17^4+1,13+17^3)=2,\qquad
+ \gcd(26,10)=2.
+\]
+For instance at $-1371$ one eliminates $T$ by $T=17$ in the
+other generator and in $T^4+1$. The signed comparison of these
+pairs permits the choice
+\begin{equation}\label{eq:dyadic-chart-potential}
+ W_i=\widehat P_{i+1}/\widehat P_i.
+\end{equation}
+Indeed the product of the corresponding powers of the signed
+quotients has this value up to a constant sign, which may be
+absorbed into the choice of potential.
+
+We describe the finite computation of the comparisons. Write
+$h=2,4,2$, respectively, and take
+\[
+ (\mathcal B,w)=
+ (Q,2+a^2),\quad (Q,1-4a-2a^2),\quad
+ (B,9+4\theta+2\theta^2).
+\]
+Thus $(w)=\mathcal B^h$. For each row of
+Table~\ref{tab:phase-probes} one has
+$(\beta)=\fp\mathcal B^J$. For $0\leq i<h$ choose $0\leq j<h$
+with $j\equiv i-J\pmod h$ and form
+\[
+ g=\frac{\beta s_j}{w^{(J-i+j)/h}s_i}.
+\]
+Multiplying the column lattices gives $g\fp^{-1}M_i=M_j$. The
+reference row is the primitive negative coefficient-of-$\eps$
+row in the period basis. For the upper comparison pull a row
+back by $M_j^{-1}gM_i$. Given the initial row $C$ and the
+comparison row $E$, sum the turns on
+\[
+ (C,E,E\eps^{-1}),\qquad
+ (C,E\eps^{-1},C\eps^{-1})
+\]
+over the shifts in \eqref{eq:model-chart-cells}. The convention
+for row multiplication is the contragredient convention of
+Section~\ref{sec:setup}. For the second pure cubic chart in the
+norm-five comparison the upper row is $(-1,0,0)$.
+If the upper transport has sign $\sigma$, the exponent before
+the signed-section adjustment is
+\[
+ \sigma\tau_j+r_{\mathrm{up}}-p(\tau_i+r_{\mathrm{low}}).
+\]
+Using \eqref{eq:finite-model-turn} and then
+\eqref{eq:model-signed-sections} gives the bits $b$ in the table,
+where the multiplier is $(-1)^b$.
+
+\begin{papertable}
+\caption{Four signed comparisons in each cubic field}
+\label{tab:phase-probes}
+\begin{tabular}{@{}rcc lcc@{}}
+\toprule
+$\Delta_k$ & $(p,r)$ & $J$ & $\beta$ & $d_{\fp}$ & $b$\\
+\midrule
+$-283$ & $(5,2)$ & $1$ & $2-a$ & $3$ & $0$\\
+ & $(17,15)$ & $0$ & $2+a$ & $2$ & $1$\\
+ & $(19,3)$ & $1$ & $1+2a^2$ & $1$ & $0$\\
+ & $(31,24)$ & $1$ & $2+a+2a^2$ & $3$ & $0$\\
+\midrule
+$-1371$ & $(17,10)$ & $3$ & $2+7a+2a^2$ & $1$ & $0$\\
+ & $(13,2)$ & $1$ & $2-a$ & $7$ & $1$\\
+ & $(11,5)$ & $2$ & $2-2a-a^2$ & $2$ & $1$\\
+ & $(29,10)$ & $3$ & $2+4a-a^2$ & $5$ & $0$\\
+\midrule
+$-3267$ & $(5,1)$ & $1$ & $9+4\theta+2\theta^2$ & $1$ & $0$\\
+ & $(11,0)$ & $0$ & $\theta\eps$ & $0$ & $0$\\
+ & $(17,12)$ & $1$ & $2+2\theta+\theta^2$ & $3$ & $1$\\
+ & $(23,10)$ & $1$ & $3+2\theta$ & $3$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+We now deduce the character property and the finite ramification
+bound directly from the absolute Kummer law (K) of
+Theorem~\ref{thm:kummer-law}. Put $H=H_\ff$ and, in
+$\mathscr R_h$, set
+\[
+ N_d=1+T+\cdots+T^{d-1}\quad(d\geq1),\qquad
+ N_0=0,\qquad Y_0=W^{N_h}.
+\]
+In the notation of that theorem each cyclic example has
+$w=|\mu(H)|=2$. Since $(1-T)N_h=2$, the potential relation gives
+\[
+ Y_0^{D_{\fp}}
+ =\bigl(\mathcal F_{\fp}^{1-T}\bigr)^{N_h}
+ =\mathcal F_{\fp}^2
+\]
+for every admissible smoothing prime. Let $Y$ be the B\'ezout
+anchor of Theorem~\ref{thm:kummer-law}. The quotient $Y_0/Y$ is
+annihilated by every $D_{\fp}$, hence by $1-T$, because these
+operators generate $(1-T)$. It is therefore a constant sign on
+the reciprocal tuple.
+
+Choose $z_0^2=Y_0(1)$. If $z^2=Y(1)$, then $z_0/z\in\mu_4$.
+Consequently
+\[
+ L=H(z_0)\subseteq K_*(\ii)
+\]
+is abelian over $k$ and unramified at finite primes away from
+$2\ff$. The cyclotomic action on $\mu_4$ preserves the absolute
+Kummer formula. Indeed, writing $z_0=\xi z$ with $\xi\in\mu_4$,
+arithmetic Frobenius at an admissible $\fp$ acts on $\xi$ by
+$\xi\mapsto\xi^p$. Thus (K) gives
+\[
+ \mathcal F_{\fp}(1)
+ =\frac{z_0^p}{\Fr_{\fp,L}z_0}.
+\]
+
+For $\tau\in\Gal(L/k)$ restricting to $T^d$ on $H$, put
+\[
+ \chi(\tau)=
+ \frac{z_0}{\tau(z_0)W^{N_d}(1)}.
+\]
+The identity $N_{2h}=0$ in $\mathscr R_h$ proves independence
+of the chosen nonnegative representative of $d$. By arithmetic
+reciprocity for $W$ and the identity
+\[
+ (1-T^d)N_h=2N_d
+\]
+we have
+\[
+ \chi(\tau)^2
+ =\frac{Y_0(1)}{\tau(Y_0(1))W^{2N_d}(1)}
+ =1.
+\]
+If $\upsilon$ restricts to $T^e$, the relation
+$N_{d+e}=N_d+T^dN_e$ gives
+\begin{align*}
+ \chi(\tau\upsilon)
+ &=\frac{z_0}{\tau(z_0)W^{N_d}(1)}
+   \,\tau\left(
+      \frac{z_0}{\upsilon(z_0)W^{N_e}(1)}
+         \right)\\
+ &=\chi(\tau)\chi(\upsilon),
+\end{align*}
+since $\chi(\upsilon)\in\{\pm1\}$. This proves multiplicativity.
+
+Finally the quotient exponent has the integral expression
+\[
+ \frac{p-T^d}{1-T}
+ =\frac{p-1}{2}N_h+N_d.
+\]
+Taking $\tau=\Fr_{\fp,L}$ and $d=d_{\fp}$ therefore gives
+\begin{align*}
+ \mathcal F_{\fp}(1)
+ &=\chi(\tau)z_0^{p-1}W^{N_d}(1)\\
+ &=\chi(\tau)W^{D_{\fp}/(1-T)}(1).
+\end{align*}
+This identifies $\chi(\tau)$ with the sign in
+\eqref{eq:model-potential}. The sign is a quadratic character
+unramified outside the dyadic primes and the finite level.
+At the norm-nineteen level its only possible additional finite
+ramification is at $\fn$. The character calculation at this level
+is completed in Proposition~\ref{prop:bridge-1371}.
+
+For the three dyadic levels it remains to determine a quadratic
+character unramified at every odd finite prime. In a Kummer
+representative the valuations at those primes are even. The two
+dyadic prime classes are inverse generators of an even cyclic
+ordinary class group, so their valuation parities agree.
+Multiplication by $2$ removes a common odd parity. The remaining
+square ideal has a square root whose class has order dividing two.
+The nontrivial possibility is represented by the ideal whose square
+is generated by $D$. Finally the two unit square classes are
+generated by $-1,\eps$. Thus the four radicands
+\begin{equation}\label{eq:four-kummer-radicands}
+ -1,\quad 2,\quad\eps,\quad D
+\end{equation}
+span the space of possibilities.
+
+For a probe $\fp$ encode the four nonsquare bits in this order
+with weights $1,2,4,8$. Euler's criterion gives the matrices
+specified by their row masks in Table~\ref{tab:kummer-masks}.
+A mask is paired with a vector by the ordinary scalar product of
+their four binary expansions over $\F_2$.
+
+\begin{papertable}
+\caption{Quadratic residue matrices for the ordered probes}
+\label{tab:kummer-masks}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$\Delta_k$ & Row masks & First three rows' kernel & Rank\\
+\midrule
+$-283$ & $(6,8,7,5)$ & $\{0,6\}$ & $4$\\
+$-1371$ & $(4,14,11,6)$ & $\{0,10\}$ & $4$\\
+$-3267$ & $(6,3,8,9)$ & $\{0,7\}$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+The fourth column of each matrix is exactly the signed comparison
+vector in Table~\ref{tab:phase-probes}. This proves
+\eqref{eq:quadratic-signed-law}. For the first two fields omission
+of $(-1)^i$ from the section multiplies the law by the ordinary
+quadratic character represented by $\eps$. Indeed
+$\eps^3\equiv1\pmod{4\OO}$ makes its dyadic unit class a square
+modulo four. Its odd valuations vanish and its real value is
+positive. The nonsquare probes distinguish it from the trivial
+character.
+
+We finish by determining the exact conductor of the character of
+$D$. The degree-one lifts in Table~\ref{tab:dyadic-lifts} are
+modulo $256$. The unit residue is obtained after dividing $D$ by
+the indicated power of two in that completion.
+
+\begin{papertable}
+\caption{The two dyadic components of the radicand}
+\label{tab:dyadic-lifts}
+\begin{tabular}{@{}rccclc@{}}
+\toprule
+$\Delta_k$ & Lift & $v_P(D)$ & Unit mod $4$ &
+ Other factor mod $4$ & $D$ mod $4$\\
+\midrule
+$-283$ & $149$ & $2$ & $3$ & $X^2+X+1$ & $(1,3)$\\
+$-1371$ & $45$ & $4$ & $3$ & $X^2+X+1$ & $(3,1)$\\
+$-3267$ & $211$ & $2$ & $3$ & $X^2+3X+1$ & $(2,3)$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+At the other component the pairs give the coefficients of
+$1,X$. The square sets obtained from $(x+yX)^2$ with
+$0\leq x,y<4$ are, in order,
+\begin{align*}
+ &\{(0,0),(1,0),(3,3),(0,1)\},\\
+ &\{(0,0),(1,0),(3,3),(0,1)\},\\
+ &\{(0,0),(1,0),(3,1),(0,3)\}.
+\end{align*}
+Each radicand is excluded from the corresponding set. For a
+dyadic unit $d$ over an unramified dyadic base, the order generated
+by $\sqrt d$ has discriminant $4d$. A proper enlargement would
+contain an element $(b+\sqrt d)/2$ with $b^2\equiv d\pmod 4$.
+The degree-one residue $3$ and the complementary exclusions rule
+this out at both components. The local discriminant exponents are
+therefore exactly two. Since $D$ is positive at the real place
+and has even odd-prime valuations, quadratic
+conductor--discriminant equality gives
+\[
+ \ff_{\chi,\mathrm{fin}}=4\OO.
+\]
+\end{proof}
+
+\subsection{Identification of the arithmetic chart coordinates}
+
+The preceding computation concerns the actual family
+\eqref{eq:phys-family}. Its use in identifying algebraic coordinates
+rests on Theorem~\ref{thm:main}. In particular the comparison
+potential is a tuple of global units with arithmetic translation.
+For the moving dyadic chart the argument at the exceptional
+vertical point is exactly that of Remark~\ref{rem:moving-dyadic}.
+If $(a-1)t\notin L$, neither $-t$ nor $-at$ is in
+$(a-1)^{-1}L/L$. Thus the horizontal points are unoccupied, and
+the finite nonzero joint germ at the singular vertical projection
+has the valuation bound used there. No evaluation of a function
+on the fixed diagonal group at a moving point is involved.
+
+For the dyadic potential \eqref{eq:dyadic-chart-potential} one has
+\[
+ W^{N_h}(i)=\widehat P_i^{-2}.
+\]
+It follows that
+\begin{equation}\label{eq:arithmetic-chart-coordinates}
+ V_i=
+ \begin{cases}
+ \widehat P_i^2,&\Delta_k=-283,-1371,\\
+ -\widehat P_i^2,&\Delta_k=-3267
+ \end{cases}
+\end{equation}
+are arithmetic translates of a global unit in the respective ray
+field. Their values at the complex places above the real place
+of $k$ have absolute value one, by the reciprocal midpoint action.
+
+We spell out the integral norm test used to pass from the chosen
+complex branch to the polynomial identity. For a monic integral
+polynomial $P$ and an algebraic integer $v\in H$ a strict upper
+bound less than one for $|\Nm_{H/\Q}P(v)|$ proves $P(v)=0$.
+All complex conjugates above the selected nonreal embedding of
+$k$ are available from the translated coordinates. Those above
+the other nonreal embedding are their complex conjugates. At the
+remaining embeddings one can use the sum of the absolute values
+of the specialized coefficients, since $|v|=1$ there.
+
+The following enclosures specify the branches. Each listed real
+and imaginary part is within $10^{-6}$ of the corresponding
+entry. The smaller residuals used in the norm test are obtained
+before rounding these coordinates.
+
+\begin{papertable}
+\caption{Complex branches of the dyadic arithmetic coordinates}
+\label{tab:chart-roots}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Polynomial & $i$ & $\Re V_i$ & $\Im V_i$\\
+\midrule
+$F_0$ & $0$ & $-0.67748677$ & $1.98311283$\\
+ & $1$ & $-0.65401087$ & $0.74281616$\\
+\midrule
+$F_4$ & $0$ & $-1.94216811$ & $1.05715356$\\
+ & $1$ & $-0.24701865$ & $1.17280195$\\
+ & $2$ & $5.02653779$ & $0.90322698$\\
+ & $3$ & $-0.75682065$ & $0.64738587$\\
+\midrule
+$F_{11}$ & $0$ & $6.54267429$ & $-10.80575542$\\
+ & $1$ & $126.58149791$ & $191.24742300$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+For reproducibility, choose the nonreal cubic generator of positive
+imaginary part and enumerate \eqref{eq:model-chart-cells} in the
+period basis. The cell counts in the three cases are respectively
+$(1,3)$, $(3,9,27,81)$ and $(1520,304)$, with both moving shifts
+retained in the last case. For periods $u,v$ of positive imaginary part, write $\Gamma(z;u,v)$
+for the ordinary elliptic gamma factor, whose numerator and
+denominator monomials are $YP^jQ^l$ and $XP^jQ^l$, respectively, where
+\[
+ \begin{aligned}
+ X&=\ee(z),&Y&=\ee(u+v-z),\\
+ P&=\ee(u),&Q&=\ee(v).
+ \end{aligned}
+\]
+The sum of their absolute values outside a rectangle of sides
+$I,J$ is bounded by
+\begin{equation}\label{eq:gamma-rectangle-bound}
+ \mathcal D=
+ \frac{(|X|+|Y|)(|P|^I+|Q|^J)}
+      {(1-|P|)(1-|Q|)}.
+\end{equation}
+For $\mathcal D<1$ the relative error is at most
+$\mathcal D/(1-\mathcal D)$, by majorizing the product expansion.
+One may take $I=\lceil55/\Im u\rceil$ and
+$J=\lceil55/\Im v\rceil$ and evaluate the finite products by
+outward rational disks. The period lattice in the pure cubic
+case has index $152$ in $\OO$, as follows from
+$\eps^{-1}=89+40\theta+18\theta^2$.
+
+For the three polynomials the resulting residual bounds at the
+first entries are $|F(V_0)|<10^{-100}$. The other complex
+coordinates and their reciprocals give the crude common bound
+$10^{11}$ for the polynomial evaluations, and the real-base
+coefficient sums are less than $10^4$. With $n=[H:k]\leq8$ the
+absolute norm is bounded above by
+\[
+ 10^{-200}\,(10^{11})^{2(n-1)}(10^4)^n<1.
+\]
+This proves the three identities. The distinct translated roots
+exhaust the respective ray degrees and hence generate the three
+ray fields. Table~\ref{tab:arithmetic-frobenius} identifies the
+automorphisms in \eqref{eq:cyclic-translation-cert} with their
+prescribed arithmetic actions.
+
+At $-283$ the four identities in \eqref{eq:283-generator} now
+read $Z_i=\widehat P_i/\widehat P_{i+1}$ for $0\leq i<4$.
+For example, the square identity for $G(S_i)$ shows that the
+quotients $(1+V_i)/(G(S_i)\widehat P_i)$ have a common square.
+The first two have the same sign by substitution of the selected
+chart branches, and the other two follow by inversion. At
+$-1371$ the same argument gives
+\[
+ \frac{G(S_2)}{G(S_0)}
+ =\frac{(1+V_2)\widehat P_0}{(1+V_0)\widehat P_2}.
+\]
+In fact both expressions have real part between $1.72$ and $1.73$
+and imaginary part between $-2.25$ and $-2.24$. They have the
+same square, so the intervals decide the sign. The $(11,5)$ row
+of Table~\ref{tab:phase-probes} therefore gives precisely
+\eqref{eq:1371-A}. For the $R$-level branch, substitution of the
+four traces in \eqref{eq:R-H} with $\delta=\ii\sqrt3$ gives
+$|K(-H_i)|>6$ in all four cases. This distinguishes the two
+branches in \eqref{eq:R-calibrated-cubes}.
+
+We next identify the physical norm-eleven products at level $R$.
+Take
+\[
+ \fp=(11,a-5),\qquad M_i=2^iRP^{-i},\qquad 0\leq i<4,
+\]
+with shift $-2^i$. In the cubic basis $1,a,a^2$ use the following
+primitive axes. The last column gives the lower cell count.
+\[
+ \begin{array}{c|r|r|r}
+ i&\gamma_i&\Nm(\gamma_i)&\text{Cells}\\ \hline
+ 0&(6,-49,-14)&3\cdot121&121\\
+ 1&(12,-98,-28)&12\cdot242&242\\
+ 2&(7,-37,-9)&48\cdot363&363\\
+ 3&(53,9,1)&192\cdot363&363
+ \end{array}
+\]
+The cubic multiplication determinant gives the displayed norms.
+Direct ideal membership gives $\gamma_i\in M_i$ and
+$\gamma_i/11\in\fp^{-1}M_i$. The latter element generates
+$\fp^{-1}M_i/M_i$, as is also seen by evaluating $\gamma_i$
+at the three roots $5,6,7$ modulo eleven. It vanishes at $6,7$
+and is nonzero at $5$. Since $\Nm M_i=3\cdot4^i$, the indices
+$[M_i:\gamma_i\OO]$ are the four displayed cell counts. None is
+divisible by the cube of a rational prime, which also verifies
+primitivity in $M_i$.
+
+In the divided lattice the periods are $a,-a^{-1}$, with
+$a^{-1}=8+4a+a^2$. Let $\mathcal C_i$ be the rectangular
+representatives of
+\[
+ \frac{(-2^i+M_i)/\gamma_i}
+      {\Z+\Z a+\Z(-a^{-1})}.
+\]
+The denominator lattice is $\OO$. The enlarged lattice has
+primitive axis $\gamma_i/11$, and its product is obtained on
+the same cells with arguments and both periods multiplied by
+eleven. Thus the physical comparison is
+\[
+ F_{R,\fp}(P^i)=
+ \prod_{z\in\mathcal C_i}
+ \frac{\Gamma(11z;11a,-11a^{-1})}
+      {\Gamma(z;a,-a^{-1})^{11}}.
+\]
+At the embedding $\Im a>0$, $\delta=\ii\sqrt3$, the coordinates
+of \eqref{eq:R-generator}, rounded to eleven decimal places,
+are
+\[
+ \begin{array}{c|rr}
+ i&\Re A_i&\Im A_i\\ \hline
+ 0&  0.03052544117&-0.00601226571\\
+ 1& -0.00273540953& 0.02717100944\\
+ 2& -0.00074796904&-0.00034353812\\
+ 3&-15.63420861334&-0.18229780973
+ \end{array}
+\]
+Using \eqref{eq:gamma-rectangle-bound} with the preceding
+rectangular cutoffs for each of the two period pairs, outward
+disk evaluation of the products and of \eqref{eq:R-generator}
+gives, before rounding,
+\[
+ \begin{aligned}
+ |F_{R,\fp}(P^i)-A_i|&<1/4,\\
+ |F_{R,\fp}(P^i)^{-1}-A_i^{-1}|&<1/4
+ \end{aligned}
+ \qquad(0\leq i<4).
+\]
+
+The class of $P$ acts on the Hilbert trace field by inverse
+$Q$-translation, since $PQ=(1+a)$. It negates $\delta$ by
+the cyclotomic action at norm two. Equations
+\eqref{eq:R-H} and \eqref{eq:R-L} therefore give
+$H_i\mapsto H_{i+1}$ and $L_i\mapsto L_{i+1}$. The four
+exponents $e_i+d_{i+1}-d_i$ are $4,2,4,2$ modulo six, so the
+same action carries $A_i$ to $A_{i+1}$. Real inertia inverts
+the $A_i$ by \eqref{eq:R-unit-relations}. These are precisely
+the arithmetic translations and inversions of the physical
+tuple.
+
+Both $F_{R,\fp}(1)$ and $A_0$ are algebraic integers in $H_R$,
+by Theorem~\ref{thm:main} and \eqref{eq:R-A-array}. The eight
+differences above the chosen nonreal embedding have absolute
+value less than $1/4$, and the same holds above its conjugate.
+At the eight embeddings above the real place both terms have
+absolute value one, so their difference has absolute value at
+most two. Hence
+\[
+ \left|\Nm_{H_R/\Q}\bigl(F_{R,\fp}(1)-A_0\bigr)\right|
+ <(1/4)^{16}2^8<1.
+\]
+Integrality proves $F_{R,\fp}(1)=A_0$. Arithmetic reciprocity
+now proves
+\[
+ F_{R,\fp}(P^i)=A_i\qquad(0\leq i<4).
+\]
+
+\subsection{The norm-nineteen potential and the principal incidence bridge}
+
+\begin{proposition}\label{prop:bridge-1371}
+At level $\fn$ in the pure cubic field, put $T=[B]$ and
+\[
+ X=F_{\fn,B},\qquad
+ Y_{11}=F_{\fn,(11,\theta)},\qquad
+ W=X^{-19-4T}Y_{11}^{10}.
+\]
+Then
+\begin{equation}\label{eq:norm19-law}
+ F_{\fn,\fp}=
+ \left(\frac{5-\theta^2}{\fp}\right)
+ W^{(p-T^{d_{\fp}})/(1-T)}.
+\end{equation}
+The principal residue calculation determining the sign has
+$1536$ elements.
+
+In the incidence calculation at discriminant $-1371$ specified
+below, the product relations have rank $411$ on $413$ prime
+labels. A reference value and the principal relation for
+$x=-1+8t-t^2$ raise the rank successively to $412$ and $413$.
+The corrected physical vector has $212$ negative entries and
+checksum $995019$.
+\end{proposition}
+
+\begin{proof}
+At $\fn$ we have $T^2=-1$ on reciprocal tuples. The identities
+\begin{align*}
+ 1-T&=(-19-4T)(5-T)+100,\\
+ (5-T)(5+T)&=26
+\end{align*}
+give the stated potential. Using the exchange relation
+$X^{10}=Y_{11}^{5-T}$ gives
+\begin{equation}\label{eq:norm19-bezout}
+ X=W^{3+2T},\qquad
+ W^{1+T}=(X^{5+T})^7Y_{11}^{-18}.
+\end{equation}
+In particular the sign at $B$ is positive. This agrees with
+the quadratic residue symbol of $5-\theta^2$ at $B$, since
+$5-\theta^2$ reduces to $4$.
+
+We extend \eqref{eq:product-smoothing} to products containing
+powers of an unramified degree-one prime $\fp$, with no other
+constituent above the same rational prime $p$. In this situation
+$\widehat{\OO}_{\fp}=\Z_p$, and $\fp^{-e}L/L$ is cyclic of
+order $p^e$. Choose a primitive axis $\gamma\in L$ for which
+$\gamma/p^e$ generates this quotient. Such an axis is obtained
+from a representative of a generator by dividing its coordinate
+column by its content, which is prime to $p$. For $0\leq j\leq e$
+one has
+\[
+ \fp^{-j}L=L+\Z\gamma/p^j,
+\]
+and $\gamma/p^j$ is primitive in this lattice. Indeed a proper
+integral divisor of this axis would, after multiplication by
+$p^j$, give the same divisor of $\gamma$ in $L$.
+
+To construct a common closing path, choose a primitive initial
+row annihilating the line
+$\ell=(\Z/p^e\Z)\gamma\subset L/p^eL$.
+The closing unit preserves $\fp^{-e}L/L$, which multiplication
+by $p^e$ identifies with $\ell$, so the closing row also
+annihilates $\ell$.
+Since $\gamma$ is primitive, its annihilator modulo $p^e$ is
+a free direct summand of rank two, in which we choose an
+intermediate row whose projective direction modulo $p$ differs
+from those of both endpoints.
+Combine these local choices with the conditions at the other
+rational primes by the Chinese remainder theorem and lift to a
+row in the open half-space before dividing by its content,
+which is prime to every prescribed prime.
+Each adjacent pair then has a unit minor modulo $p$, so its
+primitive common axis generates $\ell$ modulo $p^e$ and the
+corresponding line at every lower level.
+
+Refinement along the common path and cancellation of successive
+intermediate products give
+\[
+ \begin{aligned}
+ \mathcal F_{\fp^e}
+ &=\mathcal F_{\fp}^{\,\sum_{j=0}^{e-1}
+                         p^{e-1-j}T_{[\fp]}^j}\\
+ &=\mathcal F_{\fp}^{\,p^{e-1}
+             +p^{e-2}T_{[\fp]}+\cdots+T_{[\fp]}^{e-1}}.
+ \end{aligned}
+\]
+Equivalently, multiplication of the exponent by $p-T_{[\fp]}$
+gives $p^e-T_{[\fp]}^e$. Since $p$ is odd, the resulting
+quadratic sign is $\chi(\fp)^e$. The same construction applies
+to each prime-power constituent of a product of pairwise
+distinct rational prime supports.
+
+The reference axes in the two principal comparisons below are
+compatible with these successive enlargements. The norm-nineteen
+reference axis has cubic coordinates $(17,7,4)$ and norm $722$,
+and the bridge reference axis $2-t$ has norm $12$. Both are
+units at the respective smoothing primes. For a principal
+product $(x)$ of norm $n$, transport of a reference axis
+$\gamma_{\mathrm{ref}}$ gives the lower axis
+$n\gamma_{\mathrm{ref}}/x$, whose division by $n$ is the
+transported upper axis. In particular for
+$w=9+4\theta+2\theta^2$ one has
+\[
+ \frac{25(17+7\theta+4\theta^2)}{w}
+ =79-\theta-6\theta^2.
+\]
+The corresponding bridge transport is recorded below.
+
+For the principal comparison use the identity lattice and row
+\[
+ L=\begin{pmatrix}19&-5&-6\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad C=(-47,16,19).
+\]
+The closing row is $(-1,0,1)$. In the lattice coordinates the
+nine shifts are
+\[
+ (-[9^i]_{19},0,0)/19,\qquad 0\leq i<9,
+\]
+where $[z]_m$ denotes the least nonnegative residue of an integer
+modulo $m$. For a positive principal generator $x$ of norm $n$
+put
+\[
+ \epsilon_x=\left(\frac{x(5)}{19}\right),
+\]
+where $x(5)$ denotes evaluation at $5$ of the polynomial in
+$\theta$ representing $x$. The raw identity product $J$ then has
+principal comparison
+$\mathcal F_{(x)}(1)=\ee(-nr_x)J^{\epsilon_x-n}$. For
+$w=9+4\theta+2\theta^2$ one has $(w)=B^2$, and the two successive
+norm-five enlargements give
+\[
+ \mathcal F_{(w)}(1)=X^{5+T}(1)
+                    =\ee(-25r_w)J^{-26}.
+\]
+Since $\epsilon_\theta=1$, the norm-eleven comparison gives
+$Y_{11}(1)=\ee(-11r_\theta)J^{-10}$. Consequently
+\begin{align*}
+ \bigl((X^{5+T})^7Y_{11}^{-18}\bigr)(1)
+ &=\ee(-175r_w+198r_\theta)J^{-182+180}\\
+ &=\ee(-175r_w+198r_\theta)J^{-2}.
+\end{align*}
+This explains the two coefficients in the normalized turn
+\begin{align}
+ \rho_{19}
+ &=175r_w-198r_\theta-18172 \notag\\
+ &=\frac{-2006832+4\theta+5\theta^2}{114}.
+ \label{eq:rho19}
+\end{align}
+The integer removed in the first line has trivial exponential.
+It follows from \eqref{eq:norm19-bezout} that the sign is the
+parity of the integer
+\begin{equation}\label{eq:norm19-residual}
+ 2\calR(x)=(n-\epsilon_x)\rho_{19}-2nr_x.
+\end{equation}
+Here $r_x$ is obtained from the two triangles in
+\eqref{eq:finite-model-turn} with the nine shifts above, the
+comparison row $E=Cx$ and the corresponding closing translates.
+
+\begin{papertable}
+\caption{Principal comparisons at the norm-nineteen level}
+\label{tab:norm19-principal}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$x$ & $\Nm x$ & $2\calR(x)$ & Closure order\\
+\midrule
+$14+6\theta+3\theta^2$ & $71$ & $-1231479$ & $24$\\
+$10-2\theta-\theta^2$ & $131$ & $-2326127$ & $48$\\
+$5-2\theta$ & $37$ & $-669143$ & $96$\\
+$-13+6\theta$ & $179$ & $-3133329$ & $192$\\
+$9+4\theta+2\theta^2$ & $25$ & $-457712$ & $384$\\
+$-6+2\theta+\theta^2$ & $389$ & $-6867347$ & $768$\\
+$\theta$ & $11$ & $-175980$ & $1536$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+A unit congruent to one modulo eight at a dyadic place is a square
+by Hensel's inequality. The first principal-unit group at an odd
+place is uniquely $2$-divisible. By the Kummer argument above,
+the only possible additional finite support is $\fn$. The three
+roots of the cubic modulo $19$ are $5,16,17$. Retaining all three
+residue bits, including the two redundant components, gives the
+following sufficient residue group for the positive principal
+comparison:
+\begin{equation}\label{eq:norm19-residue-space}
+ (\OO/8\OO)^\times\times C_2^3.
+\end{equation}
+The first factor has order $192$. For each $x$ in
+Table~\ref{tab:norm19-principal} retain its cubic column modulo
+eight and the three nonsquare bits of its evaluations at the roots
+modulo $19$. Multiply the first components using $\theta^3=11$
+modulo eight, and add the last three coordinates modulo two.
+Starting with the subgroup of order four generated by the
+positive fundamental unit and adjoining the rows successively
+gives the closure orders in the last column. In particular the
+generated subgroup has order $192\cdot8=1536$.
+
+For the six prime norms, in the order of the table, the roots
+defining the principal prime ideals are $33,49,21,32,119,0$.
+Euler's criterion for $5-\theta^2$ gives the parities of
+\eqref{eq:norm19-residual}. The norm-$25$ row is even, as follows
+also from $(w)=B^2$. Agreement on \eqref{eq:norm19-residue-space}
+and on the ordinary class generator $B$ proves
+\eqref{eq:norm19-law}. In particular no prime over $19$ remains
+in the conductor of the sign. The calculation of
+Table~\ref{tab:dyadic-lifts} gives its exact conductor $4\OO$.
+
+There is a direct relative check in the same chart. For
+$x_{71}=14+6\theta+3\theta^2$ and $x_{11}=\theta$, the two
+principal turns obtained with the declared row $C$, its closing
+row and the nine shifts are
+\begin{align*}
+ r_{71}&=\frac{-44817+140\theta+175\theta^2}{8094},\\
+ r_{11}&=\frac{-3300+20\theta+25\theta^2}{1254}.
+\end{align*}
+They satisfy simultaneously
+\begin{align*}
+ 70\rho_{19}-142r_{71}&=-1231479,\\
+ 10\rho_{19}-22r_{11}&=-175980,\\
+ -71r_{71}+77r_{11}&=\frac{381}{2}.
+\end{align*}
+The first two equalities recover the corresponding principal
+rows of Table~\ref{tab:norm19-principal}. In the relative
+comparison the raw chart powers cancel, and
+$\ee(381/2)=-1$. Arithmetic translation therefore gives
+\begin{equation}\label{eq:norm19-71-control}
+ F_{\fn,(71,\theta-33)}
+ =-F_{\fn,(11,\theta)}^7.
+\end{equation}
+
+We turn to the principal bridge at $-1371$. Use the $t$-basis,
+so $t^3=6-3t-t^2$, and put
+\[
+ x=-1+8t-t^2,\qquad
+ \tau_0'=\frac{13701+63t+17t^2}{1152}.
+\]
+The latter is the first dyadic turn written in the new basis.
+Direct evaluation gives
+\begin{align*}
+ \Nm(x)&=3179=11\cdot17^2,\\
+ x(6)&=11,\qquad x(215)=-154\cdot289.
+\end{align*}
+Moreover $215\equiv11\pmod {17}$ and
+\[
+ 215^3+215^2+3\cdot215-6\equiv0\pmod {289}.
+\]
+With $P_{p,r}=(p,t-r)$ these facts give
+\begin{equation}\label{eq:bridge-factorization}
+ (x)=P_{11,6}P_{17,11}^2.
+\end{equation}
+The primitive-axis transport follows from
+\[
+ x(122+117t+133t^2)=3179(2-t).
+\]
+Use the lattice and rows
+\[
+ M=\begin{pmatrix}4&-2&0\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad
+ \begin{array}{ll}
+ C=(-1,0,2),&D=(-1,0,-1),\\
+ E=(-23,30,-11),&V=(-11,-3,10).
+ \end{array}
+\]
+The determinants of $(C,E,V)$ and $(C,V,D)$ are $531,-9$, and the
+cell counts in \eqref{eq:finite-model-turn} are $281961,81$.
+For the positive shift $s=(1/4,0,0)$ in the indicated lattice
+coordinates, define the third moment by
+\[
+ M_3^+(M)=\sum_r\prod_{j=1}^3\left\lfloor d\ell_j(r)\right\rfloor.
+\]
+The two positive-shift third moments are $5246961026085$ and $4968$,
+respectively. The physical comparison uses the negative shift
+$s=(-1/4,0,0)$ and gives
+\begin{equation}\label{eq:bridge-turn}
+ r_x=\frac{222915-16695t-4505t^2}{305184}.
+\end{equation}
+Since $x\equiv-1\pmod {P^2}$, the doubled residual is
+\begin{align}
+ 2\calR(x)
+ &=2(-1-3179)\tau_0'-2\cdot3179r_x\notag\\
+ &=-80285.
+ \label{eq:bridge-residual}
+\end{align}
+If $(-1)^{b(\fp)}$ denotes a binary sign discrepancy, with
+$b(\fp)\in\F_2$, the prime-power smoothing formula and
+\eqref{eq:bridge-factorization} give the incidence equation
+\begin{equation}\label{eq:bridge-incidence}
+ b_{11,6}+2b_{17,11}\equiv1\pmod2.
+\end{equation}
+The coefficient of the norm-seventeen label vanishes. In
+particular $b_{11,6}=1$ independently of the norm-seventeen
+reference value.
+
+For completeness we specify the full finite incidence calculation.
+Order the prime labels lexicographically by $(p,r)$, where
+$5\leq p\leq3000$ is prime and $r$ is the least nonnegative
+representative of a degree-one root. Omit $p=19$ in the third
+field. Use the cubic generators $a,t,\theta$, respectively, and
+the symmetric coefficient boxes in Table~\ref{tab:incidence-counts}.
+For a column in a box compute its norm by the multiplication
+determinant. Retain positive norms $p$ and $pq$, with $p,q$
+distinct eligible rational primes. The evaluations of the column
+at the residue roots determine its incident prime labels.
+A singleton joins its label to a constant vertex. A two-prime
+norm joins the two labels. For each unordered pair of distinct
+endpoints admitting such a column, retain the lexicographically
+first qualifying column in the box.
+
+\begin{papertable}
+\caption{Principal incidence graphs with the constant vertex included}
+\label{tab:incidence-counts}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$\Delta_k$ & Box & Labels & Edges & Components & Rank\\
+\midrule
+$-283$ & $(50,24,12)$ & $412$ & $3358$ & $(208,205)$ & $411$\\
+$-1371$ & $(50,24,14)$ & $413$ & $2701$ &
+ $(103,211,100)$ & $411$\\
+$-3267$ & $(95,45,20)$ & $413$ & $10568$ & $(197,217)$ & $412$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+The rank is the number of vertices minus the number of components,
+by leaf elimination on a spanning forest. In the middle graph
+$102$ of the $2701$ retained edges are singleton equations.
+We evaluate the doubled principal-turn comparison directly for
+each of the $2701$ retained columns before selecting a forest.
+With the constant vertex assigned zero, the resulting right
+side agrees modulo two on every edge with the sum of the
+endpoint entries of the character vector. Exactly $1331$ of
+these right sides are odd.
+
+The $211$-vertex component contains $(17,11)$, and the
+$100$-vertex component contains $(11,6)$. The reference
+condition on the first raises the rank to $412$.
+Equation~\eqref{eq:bridge-incidence} fixes the last component,
+giving
+\[
+ 411\longrightarrow412\longrightarrow413.
+\]
+For a reproducible reconstruction, index the ordered prime labels
+from zero and put the constant vertex last. Scan the edges in
+decreasing order of the absolute difference of their endpoint
+indices, breaking ties by increasing lexicographic order of the
+retained columns. Accept an edge precisely when it joins two
+current components. The resulting $411$ forest edges have $205$
+odd right sides. The two additional conditions in the physical
+convention contribute two more, giving $207$ odd right sides
+among the $413$ selected equations. With the signed reference
+convention the corresponding count is $206$.
+
+In the incidence calculation the reference vector records the
+character relative to the signed section
+$\widehat P_i=(-1)^iB_i$. The physical incidence vector records
+the sign relative to the original chart $B_i$. Since $p$ is odd,
+changing sections multiplies the smoothing quotient by
+$(-1)^{d_{\fp}}$. In this field that unramified quadratic
+character is represented by $\eps=t-1$. Consequently
+\[
+ b_{\mathrm{signed}}=b_{\mathrm{ref}},\qquad
+ b_{\mathrm{raw}}=b_{\mathrm{phys}}
+ \equiv b_{\mathrm{ref}}+d_{\fp}\pmod2.
+\]
+The signed character has radicand $D=2+t$, and the raw character
+has radicand $\eps D$. At $(17,t-11)$ one has
+\[
+ \left(\frac{13}{17}\right)=+1,\qquad
+ \left(\frac{10}{17}\right)=-1.
+\]
+Thus the signed probe bit is zero and the physical incidence
+bit is one. In the $t$-basis the two vectors are given explicitly by
+\begin{align}
+ b_{\mathrm{ref}}(p,r)
+ &=\iverson{\left(\frac{2+r}{p}\right)=-1},
+ \label{eq:incidence-ref}\\
+ b_{\mathrm{phys}}(p,r)
+ &\equiv b_{\mathrm{ref}}(p,r)
+    +\iverson{\left(\frac{r-1}{p}\right)=-1}\pmod2.
+ \label{eq:incidence-phys}
+\end{align}
+The second term is the unramified unit character. The first
+vector has $213$ negative entries, including $106$ in the
+$211$-vertex component. Changing its reference value there gives
+\[
+ 213+211-2\cdot106=212.
+\]
+To specify the checksum, start with $h_0=0$ and read the bits in
+label order, with
+\begin{equation}\label{eq:sign-checksum}
+ h_{j+1}\equiv257h_j+b_j\pmod {1000000007},
+ \qquad 0\leq h_{j+1}<1000000007.
+\end{equation}
+
+\begin{papertable}
+\caption{Sign counts and ordered checksums}
+\label{tab:sign-checksums}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Vector & Negative entries & Checksum\\
+\midrule
+$-283$, character of $1-a$ & $209$ & $17386085$\\
+$-1371$, reference zero & $213$ & $804611817$\\
+$-3267$, norm-nineteen filter & $214$ & $428653700$\\
+$-1371$, physical reference one & $212$ & $995019$\\
+$-1371$, extra reference sign & $206$ & $500358384$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+The last row gives the result of inserting a further reference
+sign into \eqref{eq:bridge-incidence}. It changes all $100$
+coordinates in the last component, which contains $53$ physical
+negatives. Its count is consequently
+\[
+ 212+100-2\cdot53=206.
+\]
+The factorization \eqref{eq:bridge-factorization} and the odd
+integer \eqref{eq:bridge-residual} select the preceding row of the
+table.
+\end{proof}
+
+\subsection{The two sextic relative extensions}
+
+For the next two examples $s$ denotes the arithmetic generator
+of a cyclic ray group of order six. Exponents on reciprocal tuples
+are taken in $\Z[s]/(s^3+1)$, so that
+\begin{equation}\label{eq:sextic-operators}
+ s^3=-1,\qquad D_p:=p-s^{d_p},\qquad [\fp_p]=s^{d_p}.
+\end{equation}
+The notation $[\fp_p]$ in this equality records the group element
+before passage to the exponent ring.
+
+\begin{proposition}\label{prop:deg18}
+Let $k=\Q(c)$, where $c^3=2$, and choose the embedding with
+$\Im c>0$. Let $\zeta_m=\ee(1/m)$. The cubic discriminant is
+$-108$, and the strict ray field of finite modulus $3\OO$ is
+$k(\zeta_9)$. It has absolute discriminant
+$-2529990231179046912$. With
+$\vartheta_9=\zeta_9+\zeta_9^{-1}$, the tensor orders
+$\Z[c,\zeta_9]$ and $\Z[c,\vartheta_9,\sqrt{-3}]$ have indices
+$2187$ and $30233088$, respectively. Put
+\[
+ \begin{aligned}
+ \fp_5&=(5,c-3),&s&=[(5,c-3)],\\
+ \fp_{17}&=(1+2c),&
+ \fp_{23}&=(1+c+2c^2).
+ \end{aligned}
+\]
+For these smoothing primes one has
+\begin{align}
+ \frac{\mathcal F_{23}(1)}
+      {\mathcal F_5(1)\mathcal F_{17}(1)}
+   &=\zeta_{18}^7,\label{eq:deg18-phase-first}\\
+ \frac{\mathcal F_5^{25+5s+s^2}(1)}
+      {\mathcal F_{17}(1)^7}
+   &=\zeta_{18}^2.\label{eq:deg18-phase-second}
+\end{align}
+At the conjugate nonreal embedding the two phase factors are
+$\zeta_{18}^{-7}$ and $\zeta_{18}^{-2}$, respectively.
+
+For $k=\Q(\beta)$ with $\beta^3-\beta^2+5\beta+1=0$ and
+$\Im\beta>0$, of discriminant $-588$, put $\ff=(3,\beta+1)$.
+The strict ray field is
+\[
+ H_\ff=k(\zeta_7+\zeta_7^{-1},\sqrt{-3}),
+ \qquad |\Delta_{H_\ff}|=1115906277282951168.
+\]
+The tensor order formed from the three displayed generators has
+index $1626379776$. Write
+\begin{align*}
+ s&=[(5,\beta-2)],&X&=\mathcal F_5,&
+ Z&=\mathcal F_{61,33},\\
+ U&=X^{25+5s+s^2},&
+ R_*&=XZ,&\widehat E&=R_*^2/U.
+\end{align*}
+For $\eta=\ee(1/6)$ the relative phases are
+\begin{align}
+ U(1)&=\eta^2\widehat E(1)^{21},
+          \label{eq:deg18-phase-U}\\
+ \mathcal F_{61,r}(1)
+   &=\eta^{e_r}\frac{\widehat E(1)^{11}}{X(1)},
+          \label{eq:deg18-phase-61}\\
+ (e_{33},e_{38},e_{52})&=(1,5,0).\notag
+\end{align}
+\end{proposition}
+
+The two cubic base fields have ordinary class numbers one and
+three, respectively. Their ray fields have different sources of
+cyclotomic ramification. In both cases the comparison turns yield
+relative identities before any absolute root is identified.
+
+\section{Maximal orders and relative phases in degree-18 fields}
+\label{sec:degree-eighteen}
+
+We prove Proposition~\ref{prop:deg18} by determining the ray
+fields and their maximal-order discriminants, then computing the
+oriented turns that cancel the raw lattice products. For the
+second field we also identify the published sextic generators
+and determine the sixth-root change required by the physical
+normalization.
+
+\subsection{The field of discriminant \texorpdfstring{$-108$}{-108}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:deg18}, first case]
+Let $c^3=2$, $\Im c>0$, and $a=c-1$. The defining polynomial is
+Eisenstein at $2$, and the polynomial after translating by $-1$
+is Eisenstein at $3$. These two primes exhaust the discriminant
+support. The Minkowski bound and the principal primes over $2$
+and $3$, generated by $c$ and $1+c$, give class number one.
+For the norm-one search put $a_R=\sigR(a)$ and take $m=1$
+and $(H,J)=(3,3)$ in \eqref{eq:gram-search-bound}.
+Indeed $a_R^{-1}<4\leq9=H^2$ and $mH=3\leq9=J^2$.
+In the basis $1,c,c^2$ the resulting box is $(3,13,4)$.
+Exhaustion of this box, as in the proof of
+Proposition~\ref{prop:base-fields}, proves that $a$ is the
+positive fundamental unit.
+
+The group $(\OO/3\OO)^\times$ has order eighteen and $a$ has
+order three in it. Hence the strict ray degree is six. The
+intersection of the non-Galois cubic field with the abelian
+cyclotomic field $\Q(\zeta_9)$ is trivial. For $v\in\OO$ the trace
+$\Tr(v)$ is divisible by three, whence
+\[
+ \Nm(1+3v)\equiv1+3\Tr(v)\equiv1\pmod9.
+\]
+The cyclotomic action therefore factors through the strict ray
+group at $3\OO$. Equality of degrees proves $H_\ff=k(\zeta_9)$.
+
+Let $\fp_3=(1+c)$. The ray group orders at
+$\fp_3,\fp_3^2,\fp_3^3$ are $2,2,6$. Of the five nontrivial
+characters, one has finite conductor exponent one and four have
+exponent three. The relative discriminant norm is $3^{13}$,
+since $1+4\cdot3=13$. All the archimedean places of $H_\ff$ are
+complex, so
+\[
+ \Delta_{H_\ff}=-108^6\,3^{13}
+               =-2529990231179046912.
+\]
+The cyclotomic polynomial is $X^6+X^3+1$ and its discriminant
+has magnitude $3^9$. The real generator
+$\vartheta_9=\zeta_9+\zeta_9^{-1}$ satisfies
+$\vartheta_9^3-3\vartheta_9+1=0$, of discriminant $81$.
+The quadratic order $\Z[\sqrt{-3}]$ has discriminant $-12$.
+The determinant of the tensor trace pairing thus gives
+\begin{align*}
+ [\OO_{H_\ff}:\Z[c,\zeta_9]]
+  &=\sqrt{\frac{3^{27}}{3^{13}}}=2187,\\
+ [\OO_{H_\ff}:\Z[c,\vartheta_9,\sqrt{-3}]]
+  &=\sqrt{\frac{81^6\,12^9}{3^{13}}}=30233088.
+\end{align*}
+
+For the relative phase calculation put
+\[
+ s=[(5,c-3)],\qquad
+ x_5=1+c^2,\quad x_{17}=1+2c,\quad x_{23}=1+c+2c^2.
+\]
+Their norms are $5,17,23$ and their ray shifts are $1,3,1$,
+respectively. The classes of $x_5^i$ represent $s^i$. Use the
+row $C=(-1,1,-1)$, closing row $(-1,-2,-1)$, and the three
+shifts
+\[
+ -x_5^ia^r/3,\qquad 0\leq r<3.
+\]
+The lower comparison rows $Cx_p$ for $p=5,17,23$ are,
+respectively,
+\[
+ (-2,-1,1),\qquad(1,-1,-5),\qquad(-2,-4,1).
+\]
+For $p=5,17,23$ let $r_{p,i}$ be the sum of
+\eqref{eq:finite-model-turn} over the two ordered triangles
+\[
+ (C,Cx_p,Cx_pa^{-1}),\qquad
+ (C,Cx_pa^{-1},Ca^{-1})
+\]
+and the three shifts $-x_5^ia^r/3$, $0\leq r<3$.
+The lower path occurs to the $p$th power in the denominator,
+so the turn entering the quotient is $b_{p,i}=-p\,r_{p,i}$.
+In the basis $1,c,c^2$ we obtain
+\begin{align*}
+ b_{5,0}&=(-137,2,-21)/108,\\
+ b_{5,1}&=(-73,-14,-15)/108,\\
+ b_{5,2}&=(7,-22,-9)/108,\\
+ b_{17,0}&=(-83,-2,-29)/36,\\
+ b_{23,0}&=(-248,-1,-27)/27.
+\end{align*}
+The two combinations that cancel the raw products are rational:
+\begin{align}
+ b_{23,0}-b_{5,0}-b_{17,0}
+   &=-101/18,\label{eq:108-turn-one}\\
+ 25b_{5,0}+5b_{5,1}+b_{5,2}-7b_{17,0}
+   &=-170/9.\label{eq:108-turn-two}
+\end{align}
+Indeed, by \eqref{eq:sextic-operators},
+\[
+ D_5=5-s,\qquad D_{17}=18,\qquad D_{23}=23-s.
+\]
+Thus $D_{23}=D_5+D_{17}$ and
+\[
+ (5-s)(25+5s+s^2)=125-s^3=126=7D_{17}.
+\]
+The two raw exponents vanish in precisely the combinations of
+\eqref{eq:108-turn-one} and \eqref{eq:108-turn-two}. Taking their
+exponentials gives $\ee(-101/18)=\zeta_{18}^7$ and
+$\ee(-170/9)=\zeta_{18}^2$. These are
+\eqref{eq:deg18-phase-first} and \eqref{eq:deg18-phase-second}.
+Complex conjugation of the two identities gives the asserted
+phases at the other nonreal embedding.
+\end{proof}
+
+\subsection{The field of discriminant \texorpdfstring{$-588$}{-588}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:deg18}, second case]
+Write $a=-\beta$, so that
+\[
+ a^3+a^2+5a-1=0,\qquad
+ \vartheta=\zeta_7+\zeta_7^{-1},\qquad
+ \vartheta^3+\vartheta^2-2\vartheta-1=0.
+\]
+The cubic discriminant is $-588=-2^2\cdot3\cdot7^2$. Translation
+to the roots $1$ modulo $2$ and $2$ modulo $7$ gives the
+Eisenstein tests at the two possible index primes. The prime $3$
+has discriminant exponent one. These tests give the maximal
+order $\Z[a]$.
+
+The Minkowski bound has floor six. Write
+$P=(2,a-1)$, $\ff=(3,a-1)$ and $Q=(3,a+1)$ in the $a$-basis,
+and put $\fp_5=(5,a-3)$. The ideal factorizations are
+\begin{align*}
+ (2)&=P^3,& (3)&=\ff Q^2,\\
+ (1-a)&=P\ff,&(1+a)&=PQ,&(2+a)&=\ff\fp_5.
+\end{align*}
+The last three generators have norms $6,6,15$. The norm
+exclusions for $2$ and $5$ follow, for example, by
+\eqref{eq:gram-search-bound} with $g=a$, $(H,J)=(3,4)$ and
+\[
+ \Gram(a)=
+ \begin{pmatrix}3&-1&-9\\-1&-9&17\\-9&17&27\end{pmatrix},
+ \qquad (b_0,b_1,b_2)=(33,9,8).
+\]
+The positive unit $a$ supplies the required rescaling. The
+norm-one columns in this box satisfying
+\[
+ \Nm(1-x)\geq0,\qquad \Nm(x^2-a)\geq0
+\]
+consist solely of $(1,0,0)$. Indeed the inequalities impose
+$\sqrt{\sigR(a)}\leq\sigR(x)\leq1$, and the trace bound above
+contains every norm-one element in this interval. The
+fundamental-root criterion of Proposition~\ref{prop:base-fields}
+therefore shows that $a$ generates $\OO^{\times,+}$. Since
+$a\equiv1\pmod{\ff}$, its inverse is the required closing
+generator at this level. The class of $P$ has order three by
+the norm exclusions and the displayed factorizations, and
+generates the class group.
+
+The real cyclotomic cubic $\Q(\vartheta)$ has discriminant $49$.
+At seven both cubic ramification indices are three and tame.
+The compositum with the local cubic field has no additional
+ramification over it, by tame base change. The compositum is
+unramified at the remaining finite places and at the real place.
+Its degree over $k$ is three, so it is $H_{\mathrm{Hilb}}$.
+The quadratic extension $k(\sqrt{-3})$ has finite conductor
+$\ff$, since the valuations of $3$ at $\ff,Q$ are $1,2$.
+The strict ray group has order six, giving
+\[
+ H_\ff=H_{\mathrm{Hilb}}(\sqrt{-3})
+      =k(\vartheta,\sqrt{-3}).
+\]
+There are three characters with nontrivial quadratic component.
+Thus the relative discriminant norm is $27$, and
+\begin{align*}
+ |\Delta_{H_\ff}|
+   &=588^6\cdot27=1115906277282951168,\\
+ [\OO_{H_\ff}:\Z[\beta,\vartheta,\sqrt{-3}]]
+   &=\sqrt{\frac{49^6\,12^9}{27}}=1626379776.
+\end{align*}
+
+We give the comparison in the $a$-basis and take the final
+complex conjugation to the specified $\beta$-embedding.
+With $\fp_5=(5,\beta-2)$ the three integral lattices are
+$M_i=5^i\ff\fp_5^{-i}$, $0\leq i\leq2$. Their column matrices are
+\begin{align*}
+ M_0&=\begin{pmatrix}3&-1&1\\0&1&1\\0&0&1\end{pmatrix},
+ &M_1&=\begin{pmatrix}15&-5&7\\0&5&4\\0&0&1\end{pmatrix},\\
+ M_2&=\begin{pmatrix}75&-25&67\\0&25&4\\0&0&1\end{pmatrix}.
+\end{align*}
+The reference rows are
+\[
+ (-1,0,1),\qquad(1,-2,-1),\qquad(-1,-1,-1).
+\]
+The successive norm-five comparison rows are
+\[
+ (1,-2,-2),\qquad(-1,-1,-1),\qquad(7,0,6),
+\]
+and the norm-$61$ comparison rows at $\beta=33,38,52$ are
+\[
+ (-1,5,-1),\qquad(-4,-1,2),\qquad(5,-7,-7).
+\]
+In this order the six transport multipliers are
+\[
+ \begin{aligned}
+ g_0&=5,&g_1&=5,&
+ g_2&=\frac{1+2a+2a^2}{25},\\
+ g_3&=8+a+4a^2,&
+ g_4&=21+7a+3a^2,&
+ g_5&=6-3a-2a^2.
+ \end{aligned}
+\]
+More explicitly, let $\fq_\ell=\fp_5$ for $0\leq\ell<3$ and
+let $\fq_3,\fq_4,\fq_5$ be the three norm-$61$ primes in the
+stated order. The identities
+$g_\ell\fq_\ell^{-1}M_{i_\ell}=M_{j_\ell}$ have source and
+destination indices
+\[
+ \begin{aligned}
+ (i_0,\ldots,i_5)&=(0,1,2,0,0,0),\\
+ (j_0,\ldots,j_5)&=(1,2,0,1,1,1).
+ \end{aligned}
+\]
+The corresponding shift orientations are
+\[
+ (+,+,-,-,-,-).
+\]
+These follow by applying the multipliers to the shifts and
+reducing modulo the destination lattices.
+
+Use the shift $(-1,0,0)/3$ in the respective lattice coordinates
+and the closing multiplier $5+a+a^2=a^{-1}$. For each comparison
+$\ell$ ($0\leq\ell<6$), write $C,D$ for the reference row and
+the corresponding lower comparison row, and $C',D'$ for their
+respective closing translates by $a^{-1}$. Let $r_\ell$ be the
+raw sum of \eqref{eq:finite-model-turn} for the ordered triangles
+$(C,D,D')$ and $(C,D',C')$. The six oriented turns are
+\[
+ v_\ell=p_\ell r_\ell,\qquad
+ p_\ell=
+ \begin{cases}
+ 5& (0\leq\ell<3),\\
+ 61& (3\leq\ell<6).
+ \end{cases}
+\]
+In order, $v_0,\ldots,v_5$ have common denominator $2916$ and
+numerator matrix
+\begin{equation}\label{eq:588-turns}
+ \begin{pmatrix}
+ -1843&-329&-145\\
+ 926&-110&131\\
+ 1431&-297&135\\
+ -4421&-4423&-1340\\
+ -46217&-4423&-1340\\
+ -39899&-4423&-1340
+ \end{pmatrix}.
+\end{equation}
+More explicitly, if $J_i$ denotes the raw reference product on
+$M_i$ in the embedding with $\Im a>0$, extend by $J_3=J_0^{-1}$.
+The norm-five coordinates and the three norm-$61$ coordinates
+are, respectively,
+\[
+ \overline{\ee(-v_i)\frac{J_{i+1}}{J_i^5}},\qquad
+ \overline{\frac{\ee(-v_{3+j})}{J_1J_0^{61}}}
+ \qquad(0\leq i,j<3).
+\]
+In each case insert $\ee(-v_\ell)$ before taking ordinary
+complex conjugation of the entire quotient, including this
+factor. This convention fixes the orientation of the rational
+turn differences.
+
+The prime of norm five generates the ray group. The Frobenius
+actions on $\vartheta$ and $\sqrt{-3}$ give
+\[
+ [(61,\beta-33)]=s^{-2}=-s
+\]
+in the reciprocal exponent ring, with the same shift for the other
+two roots modulo $61$. Consequently
+\begin{align*}
+ D_5&=5-s,\qquad D_{61}=61+s,\\
+ D_5+D_{61}&=(5-s)+(61+s)=66,\\
+ (5-s)(25+5s+s^2)&=126,\qquad 11\cdot126=21\cdot66.
+\end{align*}
+The last relation cancels the raw products in $U^{11}/R_*^{21}$.
+The exact linear combinations of \eqref{eq:588-turns} are
+\begin{align}
+ 11(25v_0+5v_1+v_2)-21(v_0+v_3)
+   &=-635/6,\label{eq:588-relative-turn}\\
+ v_4-v_3&=-43/3,\notag\\
+ v_5-v_3&=-73/6.\notag
+\end{align}
+Thus $U(1)^{11}/R_*(1)^{21}=\eta$. Since
+$\widehat E=R_*^2/U$ and $2\cdot11-21=1$, we obtain
+\begin{align*}
+ \frac{U(1)}{\widehat E(1)^{21}}
+    &=\frac{U(1)^{22}}{R_*(1)^{42}}=\eta^2,\\
+ \frac{R_*(1)}{\widehat E(1)^{11}}
+    &=\frac{U(1)^{11}}{R_*(1)^{21}}=\eta.
+\end{align*}
+The other two norm-$61$ quotients have multipliers
+$\ee(-43/3)=\eta^4$ and $\ee(-73/6)=\eta^5$ relative to the
+first. This proves \eqref{eq:deg18-phase-U} and
+\eqref{eq:deg18-phase-61}, including the three carries $(1,5,0)$.
+\end{proof}
+
+\subsection{Comparison with the published sextics}
+
+Dasgupta \cite{Das}, Bergeron--Charollois--Garc\'{\i}a
+\cite[Section~2.4]{BCG} and Zhang \cite[Appendix~1]{Zhang}
+treat the same example of discriminant $-588$ up to the stated
+normalization ambiguity. We give the generator comparison in
+the physical normalization and specify the sixth-root change
+when a different sextic coordinate is used.
+
+Let $X_*$ be the root with real part in $(-0.230,-0.229)$ and
+imaginary part in $(-0.338,-0.337)$ of the polynomial
+\begin{align}
+ f_{\mathrm{pub}}(X)=\Rec[1,&\,3+3\beta,\,
+                  2+\beta-\beta^2,\notag\\
+                  &\,1+3\beta+7\beta^2].
+ \label{eq:588-published-X}
+\end{align}
+Define $E_{\mathrm{pub}}$ to be the root with real part in
+$(-0.257,-0.256)$ and imaginary part in $(-0.078,-0.077)$ of
+\begin{align}
+ g_{\mathrm{pub}}(X)=\Rec[1,&\,-(\beta^2-4\beta+1),\notag\\
+                  &\,-7\beta^2+10\beta+5,\notag\\
+                  &\,-(22\beta^2+17\beta+6)].
+ \label{eq:588-published-E}
+\end{align}
+Both descriptions use the embedding $\Im\beta>0$.
+
+Here the absolute branch determination can again be made by
+an integral norm. The three norm-five reference products above
+give the following enclosures, with radius $10^{-6}$ in each
+coordinate:
+\[
+ \begin{array}{c|rr}
+ i&\Re X(s^i)&\Im X(s^i)\\ \hline
+ 0&-0.22978113&-0.33728123\\
+ 1& 0.39512990& 0.37636690\\
+ 2&-0.06055019& 0.09405575
+ \end{array}
+\]
+The other three entries are their reciprocals. The same comparison
+gives
+\[
+ \widehat E(1)\in
+ (-0.0610,-0.0609)+\ii(-0.2614,-0.2613).
+\]
+Using the product tail bound \eqref{eq:gamma-rectangle-bound}
+before rounding gives
+\[
+ \begin{aligned}
+ |f_{\mathrm{pub}}(X(1))|&<10^{-100},\\
+ |g_{\mathrm{pub}}(\eta^5\widehat E(1))|&<10^{-100}.
+ \end{aligned}
+\]
+Theorem~\ref{thm:main} places $X$ and $\widehat E$ in the global
+unit group of $H_\ff$. The absolute values of all the norm-five
+coordinates are less than $10$, and \eqref{eq:deg18-phase-U}
+bounds the corresponding conjugates of $\widehat E$ by
+$10^{31/21}<32$. At the embeddings above the real place the
+absolute values are one. The bound $10^{11}$ for the remaining
+complex polynomial evaluations and $10^4$ for the real-base
+coefficient sums again gives an integral norm of magnitude less
+than one. The isolated roots are consequently
+\begin{equation}\label{eq:588-published-comparison}
+ X(1)=X_*,\qquad E_{\mathrm{pub}}=\eta^5\widehat E(1).
+\end{equation}
+For the published coordinate the exponent of $\eta$ multiplying
+$E_{\mathrm{pub}}^{21}$ in $U(1)$ becomes
+\[
+ 2-21\cdot5\equiv5\pmod6.
+\]
+The multiplier for $R_*(1)$ becomes
+$\eta^{1-11\cdot5}=1$. In particular the relative identities and
+the choice of absolute sextic coordinate have separate arithmetic
+content.
+
+\section{Sharp structural obstructions}\label{sec:obstructions}
+
+We give seven obstructions to weakening the hypotheses used in
+the preceding sections. Each is accompanied by a calculation in
+which the corresponding hypothesis is restored. The examples
+concern finite algebra, residues or explicit analytic comparisons,
+so their conclusions are independent of any numerical recognition
+of a conjectural class field generator.
+
+\begin{obstruction}[Prime smoothing and local Bernoulli terms]
+\label{obs:bernoulli}
+The mixed-moment argument for prime smoothing fails at three.
+Neighboring Bernoulli letters cannot in general be interchanged
+before cyclic summation. Integrality of a composed Laurent
+coefficient can also be lost by extracting the coefficient of
+an intermediate reciprocal logarithm.
+\end{obstruction}
+
+\begin{proof}
+Put
+\[
+ M_p(b,c,d)=\sum_{i,j=0}^{p-1}ij[b+ci+dj]_p,\qquad
+ S_1=p(p-1)/2.
+\]
+At $(b,c,d)=(1,1,1)$ one has
+\[
+ M_3=12,\qquad \frac{S_1^3-3M_3}{3^3}=-\frac13.
+\]
+There is a corresponding lattice triangle. Take
+$a^3+4a-1=0$, $s=-(5+a+a^2)/4$ and enlargement displacement
+$h=(2+2a+a^2)/3$. The rows are
+\[
+ (-1,-2,0),\qquad(-1,0,2),\qquad(0,1,-2).
+\]
+For their matrix $M$, the grid \eqref{eq:finite-model-turn} gives
+\[
+ \sum_{i=0}^2\mathcal T_M(s+ih)-3\mathcal T_M(s)=1/3.
+\]
+Replacing the first row by $(-1,-1,1)$ gives zero. At seven one
+has the further control
+\[
+ M_7(1,1,1)=1421,\qquad
+ \frac{21^3-7\cdot1421}{7^3}=-2.
+\]
+Enumeration of $b\bmod p$ and $c,d\in\F_p^\times$ gives the
+following counts of failures of $p^2\mid M_p$:
+\[
+ \begin{array}{c|rrrrrrr}
+ p&3&5&7&11&13&17&19\\ \hline
+ \text{Failures}&8&0&0&0&0&0&0.
+ \end{array}
+\]
+
+The distinction is reflected in the inequality $2p-4>p$ in the
+mixed-moment proof. Write $k_{ij}=[b+ci+dj]_p$, with
+$0\leq i,j<p$ and $c,d\in\F_p^\times$. For $p\geq5$ one has
+\[
+ \begin{aligned}
+ \sum_{i,j}ij(k_{ij}^p-k_{ij})
+ &=\sum_{k=0}^{p-1}(k^p-k)
+     \sum_{\substack{0\leq i,j<p\\ci+dj\equiv k-b\;(\bmod p)}}ij\\
+ &\equiv0\pmod{p^2}.
+ \end{aligned}
+\]
+Indeed the first factor in each summand is divisible by $p$ by
+Fermat's theorem. The second factor is divisible by $p$ since
+\[
+ \sum_{ci+dj\equiv k-b\;(\bmod p)}ij
+ \equiv d^{-1}\left((k-b)\sum_i i-c\sum_i i^2\right)
+ \equiv0\pmod p
+\]
+by the first and second power sums. Furthermore the binomial
+theorem gives
+\[
+ k_{ij}^p\equiv(b+ci+dj)^p\pmod{p^2}.
+\]
+Consequently the replacement of $k_{ij}$ by
+$(b+ci+dj)^p$ is valid in the weighted sum modulo $p^2$.
+In its multinomial expansion every non-extreme coefficient
+contains a factor $p$. For such a term to survive summation
+modulo $p^2$, the ordinary power sums would require at least
+$p-2$ additional powers in each free variable. Their combined
+degree exceeds $p$. The extreme terms vanish modulo $p^2$ as
+well, since both $\sum_i i$ and $\sum_i i^{p+1}$ are divisible
+by $p$ for $p\geq5$. This proves the positive control.
+
+For the local letter take $a^3+4a^2+8a-1=0$ and
+$B_3(X)=X^3-\frac32X^2+\frac12X$. At $x=1/5$, $y=2/7$,
+exact reduction gives
+\[
+ \frac{a(a+4)^2}{6}\bigl(B_3(x)-B_3(y)\bigr)
+ =\frac{61+488a+244a^2}{85750}.
+\]
+This element is irrational by linear independence of $1,a,a^2$.
+A predecessor substitution can therefore change a local
+comparison even modulo $\Q$.
+
+The control uses a complete cyclic sum. Multiplication by $a$
+on triples modulo $35$ is
+\[
+ (i,j,k)\longmapsto(k,i-8k,j-4k).
+\]
+The orbit of $(10,12,10)$ has length $589$. For its successive
+letters $c_r=[j_r-4k_r]_{35}/35$ we obtain
+\[
+ \sum_{r=0}^{588}\bigl(B_3(c_r)-B_3(c_{r-1})\bigr)=0,
+\]
+where indices are read cyclically. The cancellation is a
+telescoping identity on the entire orbit.
+
+Finally
+\[
+ \frac1{\log(1+T)}=\frac1T+\frac12+O(T)
+\]
+has a constant coefficient of dyadic valuation $-1$. In the full
+composition
+\[
+ \frac1{\exp(\log(1+T))-1}=T^{-1}
+\]
+the constant coefficient is zero. The contribution $1/2$ from
+the reciprocal logarithm cancels the constant $-1/2$ in
+$1/(\exp(t)-1)$. Thus a substitution in a cone series must
+retain the complete reciprocal denominator, including the terms
+giving the principal part \eqref{eq:phase-laurent}.
+\end{proof}
+
+\begin{obstruction}[Generation of paths and moving connectors]
+\label{obs:paths}
+Common admissibility and prescribed endpoints do not imply
+smoothed path independence. Even on a generating path an
+individual moving connector can differ from its unit translate.
+\end{obstruction}
+
+\begin{proof}
+Let $c^3=2$, $s=-1/3$ and $h=(9-3c+c^2)/29$. For a matrix of
+rows $M$ and a set of translation indices $I$ write
+\[
+ B(M,I)=\sum_{i\in I}
+ \bigl(\mathcal T_M(s+ih)-\mathcal T_M(s)\bigr).
+\]
+The nongenerating triangle with $M=-I_3$ gives
+\[
+ B(M,\{1,\ldots,28\})
+ =\frac{-65926+38080c+47443c^2}{60552}.
+\]
+This is an algebraic irrational number. Its exponential under
+$\ee$ is transcendental by the Gelfond--Schneider theorem, applied
+to the determination of $(-1)^{2B}$ with logarithm $\ii\pi$.
+The triangle defect cannot be trivial.
+
+The generating control is
+\[
+ M_0=\begin{pmatrix}
+ -1&-3&0\\0&-1&-3\\-3&0&-2
+ \end{pmatrix},\qquad\det M_0=-29.
+\]
+The rows annihilate the enlargement line modulo $29$, and every
+pair is independent there. Direct substitution in
+\eqref{eq:finite-model-turn} gives
+\begin{align*}
+ B(M_0,\{1\})&=-11/29,\\
+ B(M_0,\{1,\ldots,28\})&=2,\\
+ B(M_0,\{1,23,7,16,20,25,24\})&=0.
+\end{align*}
+Thus the full generating triangle has trivial exponential, and
+the indicated seven-element orbit cancels exactly. The single
+translated turn retains a denominator.
+
+For an individual connector put
+\[
+ a=c-1,\qquad u=a^3,\qquad x=1+c^2,\qquad
+ s=(-2,-9,3)/87
+\]
+and take $C=(0,-1,1)$, $D=Ca^{-1}$. Use the upper lattice $\OO$
+and lower lattice $x\OO$, with the common transported displacement
+$xs$. Let $E(s)$ be the upper connector divided by the fifth
+power of the lower one. In the period basis $1,a,-a^{-1}$ the
+coordinates of $A+Bc+C'c^2$ are
+\[
+ (A+B-2C',B-C',-C').
+\]
+Writing $\Gamma_{\mathrm{rect}}(z)$ for the ordinary factor after
+rectangular reduction in this basis, the refinement by $5\OO$
+gives the explicit expression
+\[
+ E(s)=
+ \frac{\Gamma_{\mathrm{rect}}(xs)}
+ {\displaystyle
+  \left(\prod_{\lambda\in x\OO/5\OO}
+   \Gamma_{\mathrm{rect}}\bigl((xs+\lambda)/5\bigr)\right)^5}.
+\]
+The $25$ residue columns are the triples modulo five satisfying
+$i+3j+9k\equiv0\pmod5$. The product calculation with a
+$25\times105$ rectangle gives
+\begin{equation}\label{eq:moving-connector-counterexample}
+ \begin{aligned}
+ 102&<\Re(E(s)/E(us))<103,\\
+ 150&<\Im(E(s)/E(us))<151.
+ \end{aligned}
+\end{equation}
+For explicit error bounds take integer disks at scale $10^{80}$,
+evaluate the exponential after halving its argument to modulus
+below $1/16$, and use the polynomial through degree $90$ with
+tail at most $2/16^{91}$. The omitted product factors are bounded
+by \eqref{eq:gamma-rectangle-bound}. If $m(z)$ is the integer
+square-root floor of the squared modulus of a scaled center,
+outward multiplication of disks $(z,r),(w,s')$ can use the radius
+\[
+ 2+\left\lceil
+ \frac{(m(z)+1)s'+(m(w)+1+s')r}{10^{80}}
+ \right\rceil .
+\]
+For the reciprocal, when $m(z)>r$, use
+\[
+ 2+\left\lceil
+ \frac{10^{160}r}{m(z)(m(z)-r)}
+ \right\rceil .
+\]
+The resulting center in \eqref{eq:moving-connector-counterexample}
+is $102.50108088\ldots+150.14279659\ldots\ii$, with propagated
+error below $10^{-69}$ before rounding. The full displacement
+orbit under $u$ has order seven. Its connector quotient satisfies
+the exact identity
+\[
+ \prod_{j=0}^6\frac{E(u^js)}{E(u^{j+1}s)}=1.
+\]
+This is the complete-orbit cancellation used in path transport.
+\end{proof}
+
+\begin{obstruction}[Complementary sheets, divisor balance and contact]
+\label{obs:sheets}
+Discarding relative sheet weights changes the residue trace.
+Matching the occurrences alone does not imply ellipticity of the
+divisor quotient. At occupied endpoints the exceptional vertical
+squares can be nonzero.
+\end{obstruction}
+
+\begin{proof}
+For two sheets take $K=2$, $c_1=\ii$, $\lambda_0=1$ and
+$\lambda_1=\ii$. The normalized complementary weights are
+\[
+ c_1^{-2}\lambda_{j+1}\lambda_{1-j}
+  =\begin{cases}1,&j=0,\\-1,&j=1,\end{cases}
+\]
+with subscripts modulo two. Two equal amplitudes cancel, whereas
+deleting the weights gives twice their common amplitude.
+
+An explicit two-sheet example is obtained from
+\[
+ x^3+2x+1=0,\qquad a=1+2x,\qquad S=x,\qquad T=x-2x^2,
+\]
+with $\Im x>0$. Use the occurrences $(1/4,0),(1/4,1)$ and their
+half-shifts. The common ordinary amplitude comes from
+\[
+ H_0(z)=
+ \frac{\Gamma(z+1/4+T/2;S/2,T/2)}
+      {\Gamma(z+3/4+T/2;S/2,T/2)}.
+\]
+For $j=\pm1$ take $z=(n+mS)/(a-j)$, with $n=0,1$,
+$0\leq m<2$ for $j=1$ and $0\leq m<4$ for $j=-1$. Reduce the
+representatives by the respective diagonal or anti-diagonal
+period to the nonnegative imaginary fundamental strip. The
+unweighted expression is
+\[
+ 2\sum_{j=\pm1}(1+ja)\sum_{n,m}H_0(z)H_0(-z).
+\]
+The disk calculation of Obstruction~\ref{obs:paths}, now with a
+$32\times306$ rectangle, encloses its real part strictly between
+$45$ and $46$. The center has real part $45.54841527\ldots$ and
+the propagated error is below $10^{-52}$ before rounding.
+Restoring the weights $1,-1$ cancels the equal amplitudes
+identically.
+
+For the general grid
+\[
+ \mathcal S_j=\{(r,t)\bmod K:r-\lambda t=j\},
+ \qquad \lambda\in(\Z/K\Z)^\times,
+\]
+translation of $t$, translation of $r$ and simultaneous reflection
+are the required bijections between the appropriately indexed
+sheets. Enumeration for $1\leq K\leq15$ gives $72$ invertible
+slopes and $8453$ coordinate pairs. These permutations preserve
+the occurrences while retaining the complementary weights of
+Theorem~\ref{thm:indexed-trace}.
+
+For the divisor condition take $h=1/5$. Interchanging the two
+occurrences $+h,-h$ on the projected elliptic curve would require
+$2/5\in\Z+\Z S$. Since $S$ is nonreal this is impossible.
+There is a separate obstruction to balance even when the
+occurrences are individually specified. With two numerator
+occurrences $h,h$ and two denominator occurrences $0,0$, the
+quotient
+\[
+ p(X)=\frac{\theta_S(X+h)^2}{\theta_S(X)^2}
+\]
+satisfies $p(X+S)=\ee(-2/5)p(X)$. Its multiplier is nontrivial.
+The balanced quotient
+\[
+ \frac{\theta_S(X+h)\theta_S(X-h)}{\theta_S(X)^2}
+\]
+has multiplier one under both periods, and matching each
+displacement to itself preserves its projected class.
+
+For the occupied terms take
+\[
+ a^3+5a-1=0,\qquad S=(a-1)/5,\qquad T=(1-a^{-1})/5,
+\]
+with $\Im a>0$. Define, for $r\bmod5$,
+\[
+ G_r=\Gamma(T+r/5;S,T),\qquad
+ f_r=a^{\iverson{r=1\ \mathrm{or}\ r=4}}
+                 \frac{G_{r+1}G_{r-1}}{G_r^2}.
+\]
+The two exceptional numerator self-contacts give
+\[
+ |(1-a)f_1^2|>34,\qquad |(1-a)f_4^2|>9/10.
+\]
+With a $50\times250$ rectangle the centers of these two complex
+terms are respectively
+\begin{align*}
+ &-23.57513629\ldots+24.82462801\ldots\ii,\\
+ &\phantom{-}0.34740939\ldots+0.84993797\ldots\ii.
+\end{align*}
+The outward errors are below $10^{-56}$ before rounding.
+Deletion of either term therefore changes the equation.
+
+For the intact equation put $\delta=S-T$ and $\delta'=S+T$.
+Take $U=r/5$ for $r=\pm1$ and $U=r/5+\delta$ for $r=\pm2$.
+For the horizontal convolution $(f*f)_r$ start with a contour
+on $\C/\Z$ of index one at the marks in the nonnegative
+imaginary half-cylinder and zero below, passing just below the
+real marks. Add small negatively oriented circles to set the
+index to zero at the finitely many negative marks with
+nonnegative imaginary part. For $r=\pm2$ also set the index to
+zero at the two real points $\pm2/5$. These modifications
+remove no positive mark.
+
+Use the seven representatives $z=(U+n)/(1+a)$, $0\leq n<7$,
+reduced by $\delta'$ into the nonnegative imaginary fundamental
+strip. Put
+\[
+ H(z)=\frac{\Gamma(z+T+1/5;S,T)\Gamma(z+T-1/5;S,T)}
+            {\Gamma(z+T;S,T)^2}.
+\]
+The ordinary vertical terms are $H(z)H(U-z)$, with the additional
+factor $\ee(1/5)$ for $r=\pm2$. Replace the exceptional term at
+$n=6$ for $r=2$ and at $n=4$ for $r=-2$ by $f_{r/2}^2$.
+
+To see this replacement directly, put $h=r/10=\pm1/5$ at
+the exceptional occurrence. The representative $W$ in the
+nonnegative imaginary fundamental strip and its predecessor $P$
+satisfy
+\[
+ U=2h+\delta,\qquad W=h+S,\qquad
+ P=W-\delta'=h-T.
+\]
+The vertical jump samples $P$. Indeed $Y(P)=h$ has order one,
+whereas $Y(W)=h-T$ is unoccupied. The vertical derivative is
+therefore taken at $P$. In the joint germ the simple zero
+contributes one factor $-a$, and this derivative contributes
+the second. After the stated normalization their product gives
+\[
+ (-a)^2H(h)^2=a^2H(h)^2=f_{5h}^2,
+\]
+since $H(h)=G_{5h+1}G_{5h-1}/G_{5h}^2$. This accounts for both
+exceptional squares.
+
+Denoting the resulting terms by $V_r(z)$, the four residual
+enclosures for
+\[
+ (1+a)(f*f)_r+(1-a)\sum_z V_r(z)
+\]
+have upper modulus below $2\cdot10^{-57}$. This supplies the
+contact calculation with the occupied squares retained.
+\end{proof}
+
+\begin{obstruction}[Restriction of convolution and cyclic primary support]
+\label{obs:conv}
+Restriction to a subgroup need not commute with the convolution
+square. The lower bound for support on order-$q$ cosets also fails
+for arbitrary lines in a noncyclic $q$-primary group.
+\end{obstruction}
+
+\begin{proof}
+In $\F_{17}[C_{289}]$ put $P(X)=(X-1)^{145}$. Since
+$X^{289}-1=(X-1)^{289}$, one has $P^2=0$. On the other hand
+\[
+ P(X)=(X^{17}-1)^8(X-1)^9.
+\]
+Restriction to the exponents divisible by $17$ gives
+$-(T-1)^8$ with $T=X^{17}$. Its square is
+\[
+ (T-1)^{16}=1+T+\cdots+T^{16}.
+\]
+Every restricted convolution coefficient is one.
+
+On the full group the ten occupied cosets each have support nine,
+and the moments through degree seven vanish on each of them.
+For $q=41$ the polynomial $(X-1)^{841}$ in
+$\F_{41}[C_{1681}]$ gives a second instance. Its full convolution
+square vanishes, its restricted square is identically one, and
+the $22$ occupied cosets each have support $21$. Their moments
+through degree $19$ vanish.
+
+For the noncyclic example take the indicator $f$ of the first
+coordinate axis in $\F_q[C_q\times C_q]$, with $q$ any odd prime.
+Every nonzero convolution count on that axis is $q$, so
+$f*f=qf=0$. The restriction to the second axis has support one.
+This excludes a universal line-support bound of the cyclic size.
+
+The cyclic calculation gives the positive result at arbitrary
+depth. Suppose the primary component has order $Q=q^h$ and is
+cyclic. After Fourier decomposition on the prime-to-$q$ factor,
+the full convolution condition is
+\[
+ P(X)^2\equiv0\pmod{(X-1)^Q}.
+\]
+It implies
+\[
+ (X-1)^{(Q+1)/2}\mid P(X),\qquad
+ (X^{Q/q}-1)^{(q-1)/2}\mid P(X).
+\]
+Write the polynomial by residue classes of exponents modulo $Q/q$.
+Each of the resulting polynomials in $X^{Q/q}$ then has vanishing
+Hasse moments through degree $(q-3)/2$. If a nonempty coset had
+at most $(q-1)/2$ support points, the corresponding Vandermonde
+system would force every coefficient on it to be zero. The lower
+bound is therefore $(q+1)/2$, attained by the two examples
+above. This is the full-group argument of
+Theorem~\ref{thm:primary-support}.
+\end{proof}
+
+\begin{obstruction}[Order, annihilator and affine branch]
+\label{obs:order}
+Unit stability of a lattice does not ensure compatibility with a
+selected dyadic displacement. Stabilization by one unit does not
+determine a prescribed division modulus. Even the absence of
+projective points at infinity in characteristic two does not
+force every affine solution to be a global unit.
+\end{obstruction}
+
+\begin{proof}
+Let $y^3+2y^2+3y+1=0$ and $a=1+2y$. The defining discriminant
+of $y$ is $-23$ and $\Nm(a)=1$. The transformation from
+$1,y,y^2$ to $1,a,a^2$ has determinant eight. The smaller order
+$\Z[a]$ is stable under $a^{\pm1}$, yet
+\[
+ (a-1)/2=y\in\OO,\qquad y\notin\Z[a].
+\]
+Indeed the coefficient of $a$ in the latter basis is $1/2$.
+The class of $1/2$ moves modulo the smaller order and is fixed
+modulo $\OO$. For a lattice $L$ and axis $\gamma$ the exact
+condition is $(a-1)\gamma\in2L$.
+
+For the annihilator example take $a^3+4a-1=0$ and $P=(2,a-1)$.
+With $x=(1-a)^{-1}+\OO$ and $R_P=a^{-1}$ one has
+\[
+ (R_P-1)x\equiv0\pmod{\OO},
+ \qquad \operatorname{Ann}_{\OO}(x)=(1-a)=P^2.
+\]
+The first congruence follows because the product of the chosen
+representatives is $a^{-1}$. The class has annihilator of index
+four and does not lie on the $P$-division grid. The class
+$2/(1-a)+\OO$ has annihilator $P$, of index two. In general
+stabilization gives
+$(R_P-1)\OO\subseteq\operatorname{Ann}_{\OO}(x)$.
+Membership in the prescribed $\ff$-division grid requires
+$\ff\subseteq\operatorname{Ann}_{\OO}(x)$, or equivalently
+$\operatorname{Ann}_{\OO}(x)\mid\ff$. This is the effective
+annihilator condition in Theorem~\ref{thm:effective-conductor}.
+
+For the affine assertion consider the complete system
+\begin{equation}\label{eq:311-counterexample}
+ XU=1,\qquad 311^2(X^2+U^2)=2.
+\end{equation}
+At projective infinity in characteristic two the equations are
+$XU=0$ and $X^2+U^2=0$. They have no nonzero solution over any
+extension field. If either affine coordinate had negative
+dyadic valuation, projective normalization and reduction would
+give such a point. Both coordinates are therefore dyadically
+integral, and their product one makes them dyadic units.
+
+At $311$ put $X=311t$ and $U=(311t)^{-1}$. The second equation
+becomes
+\[
+ 311^4t^4-2t^2+1=0.
+\]
+Modulo $311$ the value $t=33$ is a root with derivative
+$-132\ne0$. Hensel's lemma gives a unit root, for which one
+explicit lift is
+\[
+ t\equiv144168751860227896\pmod {311^7}.
+\]
+The corresponding valuations are $v_{311}(X)=1$ and
+$v_{311}(U)=-1$. This is an affine algebraic solution of
+\eqref{eq:311-counterexample} with a nonunit coordinate.
+
+Replacing $311^2$ by one gives the control equations
+\[
+ XU=1,\qquad X^2+U^2=2.
+\]
+Subtracting $2XU=2$ gives $(X-U)^2=0$, so the two geometric
+solutions have $X=U=\pm1$. The global unit conclusion for
+\eqref{eq:phys-family} uses the adelic argument of
+Theorem~\ref{thm:global-unitness}.
+\end{proof}
+
+\begin{obstruction}[Prolongations and the sharp density threshold]
+\label{obs:density}
+A successful valuation lift or agreement after a fixed coprime
+power does not imply individual Artin equivariance. Even success at
+all prolongations on a set of relative density exactly one half
+is insufficient.
+\end{obstruction}
+
+\begin{proof}
+Take $k=\Q(\sqrt[3]2)$ and adjoin elements $s,\ii$ with
+$s^3=30$, $\ii^2=-1$. Put
+\[
+ b=30+15s+13s^2,\qquad V=\frac{1+\ii b}{1-\ii b}.
+\]
+The radical extension is cubic by Eisenstein at a prime above
+five. Its odd degree makes the quadratic extension supplying
+$\ii$ independent of it. At the degree-one base prime over $29$,
+\[
+ X^3-30\equiv(X-1)(X^2+X+1)\pmod {29}.
+\]
+The second factor is irreducible since $29\equiv2\pmod3$, and the
+two reductions of $\ii$ are $12,17$. At $s=1$ the residue of $b$
+is $58\equiv0\pmod{29}$, giving $V^{30}=1$. At a root of the
+quadratic factor one has $b=17+2s$ with trace $3$ and norm $27$.
+If the bar denotes the residue-field conjugation on this quadratic
+factor, then
+\[
+ V^{30}=\overline V V
+ =\frac{1+3\ii-27}{1-3\ii-27}
+ =\frac{3+3\ii}{3-3\ii}=\ii.
+\]
+Thus the three possible outcomes are $1,12,17$, all with fourth
+power one, and four is coprime to the residue characteristic.
+At this prime both a favorable single lift and equality after
+a coprime power lose the distinction between the prolongations.
+The calculation at $29$ alone makes no density assertion.
+
+For comparison, every lift of $\zeta_3$ above $29$ satisfies
+$\zeta_3^{29}=\zeta_3^{-1}$. A genuine $29$th-root ambiguity in
+the residue field is trivial, since
+$X^{29}-1=(X-1)^{29}$ in characteristic $29$.
+
+Use the strict ray field $H=k(\zeta_9)$ of
+Proposition~\ref{prop:deg18} and let
+$\psi\colon\Gal(H/k)\to\{\pm1\}$ be reduction of the cyclotomic
+action modulo three. For the single-lift condition put
+\[
+ d=\sqrt{-3},\qquad V'=\frac{1+sd}{1-sd},\qquad
+ X'(g)=(V')^{\psi(g)},\qquad s^3=30.
+\]
+At every unexcluded prime of splitting type $(1,2)$ we have
+$p\equiv2\pmod3$. In particular $p$ is odd, since $2$ and $3$
+are excluded by $\Delta_k=-108$.
+Cubing is bijective in $\F_p$, so $X^3-30$ has a root in
+$\F_p$. The corresponding reduction of $\OO[s]$ at the
+degree-one prime of $k$ extends to a prolongation with
+$s\in\F_p$ in the residue field.
+Since $-3$ is a nonsquare in $\F_p$, the reduction of $d$
+does not belong to $\F_p$. Thus neither $1+sd$ nor $1-sd$
+can vanish at this prolongation, and $V'$ is a local unit.
+Then $d^p\equiv-d$ gives
+\[
+ (V')^p\equiv(V')^{-1},
+\]
+as prescribed by $\psi$, at relative density one.
+
+Yet $V'\in H$ would give $s=(V'-1)/(d(V'+1))\in H$.
+The polynomial $X^3-30$ is Eisenstein at any prime of $k$
+above $5$, since $5$ is unramified in $k$. Thus $k(s)/k$
+has degree three. It is nonnormal, since its normality would
+force $\zeta_3\in k(s)$, whereas $[k(s):\Q]=9$ is odd.
+This contradicts the abelianity of $H/k$.
+
+For the density assertion with all prolongations, the reciprocal
+tuple
+\[
+ X(g)=\ii^{\psi(g)}
+\]
+has coordinates in $k(\ii)$. This quadratic extension is
+independent of $H$, since it ramifies above two and $H/k$ has
+finite ramification only above three. Away from the finite bad
+set the rational primes of cubic splitting type $(1,2)$ satisfy
+$p\equiv2\pmod3$. The prescribed transport is therefore inversion.
+Reduction of $\ii$ gives inversion exactly when $p\equiv3\pmod4$.
+Of the two possible classes $5,11\pmod {12}$ only the latter
+succeeds. Both classes have the same density, and the test is
+independent of the prolongation. The success density among the
+specified primes is exactly $1/2$, although the tuple fails
+arithmetic equivariance. Replacing $\ii$ by $\zeta_3$ gives a
+genuine transported orbit with relative density one.
+
+To recall the sharp general argument, let $\Omega/k$ be a finite
+Galois extension containing the algebraic coordinates, the ray
+field and the normal closure data. Write
+$\Gamma=\Gal(\Omega/k)$, and let $\Gamma_0$ be the index-two
+subgroup whose complement gives the required splitting type.
+If $U$ is the subgroup satisfying the individual arithmetic
+identities, success at every prolongation corresponds to
+\[
+ U^\circ=\bigcap_{\gamma\in\Gamma}\gamma U\gamma^{-1}
+\]
+on $\Gamma\setminus\Gamma_0$, outside finitely many primes. If
+$U^\circ\subseteq\Gamma_0$ the relative density is zero. Otherwise
+exactly half its elements are outside $\Gamma_0$, so Chebotarev
+gives
+\[
+ \delta=\frac{|U^\circ|/2}{|\Gamma|/2}
+        =\frac1{[\Gamma:U^\circ]}.
+\]
+Consequently $\delta>1/2$ implies $U^\circ=\Gamma$. The preceding
+tuple proves sharpness of the strict inequality in
+Theorem~\ref{thm:artin-reciprocity}.
+\end{proof}
+
+\begin{obstruction}[Incomplete incidence and absolute phase orientation]
+\label{obs:incidence}
+Principal product equations can leave an entire component of
+signs undetermined. Three quadratic probes can leave a nontrivial
+Kummer twist. The degree of an untwisted arithmetic coordinate
+need not be preserved by a twisted radical, and adjacent products
+or relative root measurements can retain an absolute phase
+ambiguity.
+\end{obstruction}
+
+\begin{proof}
+For the first assertion consider $t^3+t^2+3t-6=0$, the box
+$(50,24,14)$ and the degree-one labels through $3000$ in
+Proposition~\ref{prop:bridge-1371}. The graph of $413$ labels
+and $2701$ edges has component sizes $103,211,100$. The product
+rank is $414-3=411$. After fixing the norm-seventeen reference
+bit the rank is $412$, and the indicator of the $100$-vertex
+component is still in the kernel. In particular the norm-eleven
+bit can be changed.
+
+The principal generator $x=-1+8t-t^2$ gives the missing relation.
+Equations \eqref{eq:bridge-factorization}--\eqref{eq:bridge-incidence}
+give
+\[
+ (x)=P_{11,6}P_{17,11}^2,\qquad
+ 2\calR(x)=-80285,\qquad b_{11,6}=1.
+\]
+The rank becomes $413$. Inserting an extra reference bit in this
+equation changes $100$ entries, giving $206$ negatives and
+checksum $500358384$. The even multiplicity gives $212$ negatives
+and checksum $995019$. The count difference is precisely
+$212+100-2\cdot53=206$.
+
+For the second assertion use the ordered Kummer basis
+\eqref{eq:four-kummer-radicands}. The three four-row matrices have
+masks
+\[
+ (6,8,7,5),\qquad(4,14,11,6),\qquad(6,3,8,9).
+\]
+Their respective first three rows annihilate the nonzero masks
+$6,10,7$, representing $2\eps,2D,-2\eps$. The fourth row pairs
+to one with the remaining vector in each case, and each full
+matrix has trivial kernel. In the different principal calculation
+at $\fn$ the first five generators give only $384$ of the $1536$
+residues. The norm-$389$ and norm-eleven generators increase the
+orders to $768$ and $1536$.
+
+For the degree assertion take $a^3+4a-1=0$ and let $V$ be a root
+of
+\begin{align*}
+ F_0(X)={}&X^4-(2+a+a^2)X^3+(3-a)X^2\\
+          &-(2+a+a^2)X+1.
+\end{align*}
+Theorem~\ref{thm:five-models} gives a cyclic quartic
+$H=k(V)$ of finite conductor $P^2$. Define $Y$ by $Y^2=-\ii V$.
+The field $k(\ii)$ ramifies at the complementary dyadic component,
+where $H/k$ is unramified. Hence $H\cap k(\ii)=k$. If $-V$ were
+a conjugate of $V$, the two monic irreducible quartics $F_0(X)$
+and $F_0(-X)$ would coincide, contrary to their cubic coefficients.
+An automorphism of $H(\ii)/k$ fixing $-\ii V$ must therefore fix
+both $\ii$ and $V$. It follows that $[k(-\ii V):k]=8$.
+
+At a completion of $H$ above the complementary dyadic prime the
+base is unramified over $\Q_2$. In the extension obtained by
+adjoining $\ii$, the element $\pi=\ii-1$ is a uniformizer, with
+$2$ a unit multiple of $\pi^2$. Every integral unit can be written
+$x+y\pi$ with $x,y$ integral in the unramified base. Its square
+is congruent to $x^2$ modulo $\pi^2$. The element
+\[
+ -\ii V=-V-\pi V
+\]
+has nonzero linear coefficient modulo $\pi^2$, since $V$ is a
+unit. It is consequently nonsquare in $H(\ii)$. The two degrees
+are thus
+\begin{equation}\label{eq:radical-degree-obstruction}
+ \begin{aligned}
+ V=\ii Y^2:\quad &[k(V):k]=4,\\
+ Y=\sqrt{-\ii V}:\quad &[k(Y):k]=16.
+ \end{aligned}
+\end{equation}
+The untwisted coordinate $V$ and the radical-free quartic
+generator $Z_0$ of \eqref{eq:283-generator} both recover the
+degree-four ray field.
+
+For the alternating-product assertion let $\eta=\ee(1/6)$,
+suppose that $L_i\ne0$ for $0\leq i<4$, and assume
+$L_0L_2=\eta^4L_1L_3$. The nonvanishing hypothesis is needed
+for the successive construction below with $C_0\ne0$.
+Indeed $(0,1,0,0)$ satisfies the alternating relation, but
+$C_0\ne0$ would force $C_1=0$, contradicting the nonzero
+second target even after correction.
+
+For nonzero targets the equations $C_iC_{i+1}=L_i$ would imply
+$L_0L_2=L_1L_3$. The explicit tuple $(\eta^4,1,1,1)$ already
+gives a contradiction, and the algebra
+\eqref{eq:R-unit-relations} realizes it in a ray field. For
+$d=(0,1,1,2)$ one has
+\[
+ d_0-d_1+d_2-d_3\equiv4\pmod6.
+\]
+Hence the corrected targets $\eta^{-d_i}L_i$ have alternating
+product one. Choose $C_0\ne0$ and solve successively for
+$C_1,C_2,C_3$. The fourth equation follows from the product
+relation. The kernel among sixth-root changes is exactly
+\[
+ (b,-b,b,-b)\pmod6,\qquad b\in\Z/6\Z.
+\]
+
+Finally consider three eighteenth-root coordinates $R_i$ whose
+phase changes are measured in $\Z/18\Z$. If the first third
+power $R_0^3$ has been fixed, the first phase change satisfies
+$3\alpha\equiv0\pmod{18}$ and hence belongs to $\{0,6,12\}$.
+The remaining auxiliary measurements take the form
+\[
+ (\alpha,b,c)\longmapsto
+ (5\alpha+b,5b+c,5c+\alpha)\pmod {18},
+ \qquad \alpha\in\{0,6,12\}.
+\]
+The domain has $3\cdot18^2=972$ elements. Vanishing of the first
+two entries implies $b=-5\alpha$, $c=25\alpha$, which on the
+permitted first coordinates give $\alpha=b=c$. The third entry
+then vanishes. The kernel has order three, and in
+denominator-$216$ coordinates its representatives are
+\[
+ (0,0,0),\qquad(72,72,72),\qquad(144,144,144).
+\]
+The image has order $324$. Fixing only the first sixth power
+would allow $\alpha\in\{0,3,6,9,12,15\}$, giving a domain of
+order $1944$ and a kernel of order six, with the same image
+order. Fixing the absolute first eighteenth root selects a
+unique member of the kernel. As a further control the change
+$(0,12,204)$ in denominator-$216$ coordinates has nonzero
+auxiliary image $(1,4,13)$ modulo $18$. Thus a relative
+calibration and an absolute root selection impose different
+conditions.
+\end{proof}
+
+\section{Machine-checked algebraic lemmas and computational verification}
+\label{sec:verification}
+
+The formal and arithmetic verifications have complementary scopes.
+The formal statements concern algebraic implications with their
+hypotheses specified in the proof assistant. The arithmetic
+calculations concern particular number fields, finite group
+rings and comparison turns. The analytic residue trace and its
+application to the physical family are proved in the preceding
+sections.
+
+\subsection{The Lean 4 specifications}\label{sec:lean}
+
+The package \texttt{Hilbert12} was checked with Lean~4
+\texttt{v4.36.0} and Mathlib \texttt{v4.36.0} across $21$ source
+files ($14{,}716$ lines) with zero custom axioms. Its baseline
+specifications are collected in \texttt{Spec.lean} (Sections~I--VII,
+$31$ specifications from \texttt{Spec\_I1} through \texttt{Spec\_VII7},
+with Mathlib as sole mathematical dependency). Section~VII of
+\texttt{Spec.lean} contributes the seven general statements described
+in Table~\ref{tab:lean-seven}. Two additional specification modules
+extend the kernel-checked coverage directly into the core proof chain:
+\texttt{CoreSpec.lean} (Section~VIII, $12$ specifications for
+Sections~\ref{sec:conv}--\ref{sec:kummer} and the
+conditional master theorem) and \texttt{CylinderSpec.lean} together
+with \texttt{TraceSpec.lean} (Section~IX, $5$ specifications for
+Sections~\ref{sec:setup}--\ref{sec:trace} and the bridge into
+Section~\ref{sec:conv}), bringing the total to $48/48$ explicit
+kernel bindings.
+
+\begin{papertable}
+\caption{Kernel verification of the general algebraic statements}
+\label{tab:lean-seven}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.65\linewidth}@{}}
+\toprule
+Specification & Mathematical content\\
+\midrule
+\texttt{Spec\_VII1}
+ & Ultrametric fourth-power rigidity over a commutative ring
+   and the $4^d$ recurrence bound over a field.\\
+\texttt{Spec\_VII2}
+ & Unique simultaneous potential under bijectivity of a
+   scalar action on the module.\\
+\texttt{Spec\_VII3}
+ & Propagation under ideal equality, compatibility and
+   common-kernel containment. Ideal equality via ring maps.\\
+\texttt{Spec\_VII4}
+ & Generation of a group by the complement of a proper
+   homomorphism kernel.\\
+\texttt{Spec\_VII5}
+ & Equivalence of subgroup and commutator fixed-point
+   conditions under \texttt{Sheets7}.\\
+\texttt{Spec\_VII6}
+ & Normalized symmetric cocycles, associativity and the
+   scalar splitting criterion.\\
+\texttt{Spec\_VII7}
+ & Distributivity with two specified inverses and three
+   residue identities modulo $18$.\\
+\midrule
+\shortstack[l]{Sections~I--VI\\of \texttt{Spec.lean}}
+ & $24/24$ declarations checked.\\
+\shortstack[l]{Section~VII\\of \texttt{Spec.lean}}
+ & $7/7$ declarations checked.\\
+\shortstack[l]{Section~VIII\\(\texttt{CoreSpec.lean})}
+ & $12/12$ declarations checked (core proof chain of
+   Sections~\ref{sec:conv}--\ref{sec:kummer} and
+   conditional Theorem~\ref{thm:main}).\\
+\shortstack[l]{Section~IX\\(\texttt{CylinderSpec},\\\texttt{TraceSpec})}
+ & $5/5$ declarations checked (primitive cylinder, matched products,
+   sheet correction, odd-section Fourier core and trace bridge).\\
+\midrule
+Total & $48/48$ explicit kernel bindings ($21$ files, $14{,}716$ lines).\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+We give some detail on the hypotheses and the conclusions of
+Section~VII of \texttt{Spec.lean}. This distinguishes the
+universal statements from the concrete witnesses included
+with them.
+
+\smallskip
+\noindent
+\textit{Ultrametric rigidity and finite span.}
+The peak clause of \texttt{Spec\_VII1} quantifies over a
+commutative ring $K$ and a function $N\colon K\to\R$ satisfying
+$N(1)=1$, $N(uv)=N(u)N(v)$ and
+$N(u+v)\leq\max\{N(u),N(v)\}$.
+Under \texttt{Peak7} the values $N(x_i)$ lie in $[0,M]$ and
+attain $M$, each $x_i$ has an inverse among the $x_j$, and
+\[
+ \begin{gathered}
+  0\leq N(e)<1,\qquad x_i^4=a_i+eb_i,\\
+  N(a_i)\leq1,\qquad N(b_i)\leq M^4.
+ \end{gathered}
+\]
+The conclusion is $N(x_i)=1$ for every $i$.
+
+The recurrence clause takes a field $K$, a $K$-vector space
+$V$ and a family $v\colon\Z^d\to V$ whose range spans $V$.
+On each coordinate line the restriction $f$ satisfies, for
+every $n\in\Z$, a relation
+\[
+ f(n+4)=\sum_{j=0}^3 a_jf(n+j),\qquad a_0\ne0,
+\]
+with coefficients in $K$ allowed to depend on the line and
+on $n$. The exported bound is
+$\operatorname{finrank}_K V\leq4^d$.
+The two existence clauses give an ultrametric witness on
+$\Q$ with a singleton peak and a one-variable recurrence
+witness spanning $\Q$.
+
+\smallskip
+\noindent
+\textit{Simultaneous potentials.}
+For a module $M$ over a commutative ring $R$,
+\texttt{Spec\_VII2} assumes $D_iv_j=D_jv_i$ for all $i,j$
+and an element $w$ of the ideal generated by the $D_i$ such
+that $x\mapsto wx$ is bijective on $M$. This imposes no unit
+condition on $w$ in $R$. For a finite expression
+$w=\sum_j A_jD_j$ the unique solution of $D_ix=v_i$ for all
+$i$ is
+\[
+ x=w^{-1}\sum_j A_jv_j,
+\]
+where $w^{-1}$ denotes the inverse operator on $M$.
+Compatibility gives existence, and injectivity of multiplication
+by $w$ gives uniqueness. The rational witness solves $2x=6$
+and $3x=9$ with $x=3$.
+
+\smallskip
+\noindent
+\textit{Smoothing ideals.}
+In \texttt{Spec\_VII3} let $M$ be an $R$-module over a
+commutative ring, $N$ a submodule and $S\subseteq I$ a set of
+indices. The hypotheses are
+\[
+ \begin{gathered}
+  (D_i:i\in S)=(D_i:i\in I),\\
+  D_iv_j=D_jv_i\quad(i,j\in I),\\
+  \bigcap_{i\in I}\ker(D_i\colon M\to M)\subseteq N.
+ \end{gathered}
+\]
+If $v_j\in N$ for every $j\in S$, then $v_i\in N$ for every
+$i\in I$. Indeed, express $D_i$ as a finite sum
+$\sum_{j\in S}A_jD_j$. Compatibility puts
+$v_i-\sum_{j\in S}A_jv_j$ in the common kernel, hence in $N$.
+
+The kernel hypothesis is essential. Take $R=\Z$,
+$M=\Z/4\Z$, $N=0$, $I=\{1,2\}$, $S=\{1\}$,
+$(D_1,D_2)=(2,6)$ and $(v_1,v_2)=(0,2)$. The ideals agree
+and the family is compatible, yet $v_2\notin N$.
+For ideals $J\subseteq J'$ of $R$, the second clause
+characterizes $J=J'$ by the condition that for every
+commutative ring $A$ and every ring homomorphism
+$\varphi\colon R\to A$ one has
+\[
+ J\subseteq\ker\varphi\quad\Longrightarrow\quad
+ J'\subseteq\ker\varphi.
+\]
+The explicit residue checks are $4=0$ and $2\ne0$ in
+$\Z/4\Z$.
+
+\smallskip
+\noindent
+\textit{Generation and fixed points.}
+For a group homomorphism $p\colon G\to H$ with $p(g)\ne1$ for
+some $g\in G$, \texttt{Spec\_VII4} proves that any subgroup
+containing every $g$ with $p(g)\ne1$ equals $G$.
+This applies to the index-two complement used in
+Theorem~\ref{thm:artin-reciprocity}. The existence clause
+gives a nonidentity element of $C_2$.
+
+For a $G$-set $X$, \texttt{Spec\_VII5} assumes
+\texttt{Sheets7} for the subgroups $W,J,L$ and a point
+$x\in X$ fixed by $J$. The subgroup hypotheses say that
+$G=\langle J,L\rangle W$, that $W$ normalizes both $J$ and
+$L$, that $[W,W]\subseteq J$, and that every element of $L$
+is conjugate in $G$ to an element of $J$. Then $L$ fixes $x$
+if and only if every commutator $aba^{-1}b^{-1}$ in $G$ fixes
+$x$. The subgroup witness has $W=G=C_2$ and $J=L=\{1\}$.
+
+\smallskip
+\noindent
+\textit{Symmetric extensions.}
+In \texttt{Spec\_VII6} let $B$ be a finite abelian group,
+$Q$ an abelian group and $w>0$ an integer. The specification
+assumes a surjective homomorphism $p\colon B\to Q$ and maps
+$t\colon B\to\Z/w\Z$ and $c\colon Q\times Q\to\Z/w\Z$
+satisfying
+\[
+ t(0)=0,\qquad t(x+y)=t(x)+t(y)+c(px,py).
+\]
+It deduces $c(0,x)=0$, symmetry of $c$ and the cocycle identity
+\[
+ c(x,y)+c(x+y,z)=c(y,z)+c(x,y+z).
+\]
+It also proves associativity of the addition
+\[
+ (x,r)+(y,s)=(x+y,r+s+c(x,y)).
+\]
+The scalar splitting clause gives the equivalence between
+existence of $u\colon Q\to\Z/w\Z$ satisfying
+\[
+ c(x,y)=u(x)+u(y)-u(x+y)
+\]
+and the condition that $p(wx)=0$ imply $t(wx)=0$ for every
+$x\in B$. The witness has $B=Q=\Z/2\Z$, $w=2$, $c=0$ and
+$t(1)\ne0$.
+
+\smallskip
+\noindent
+\textit{Inverse cyclotomic twists.}
+The universal clause of \texttt{Spec\_VII7} is the
+commutative-ring distributivity identity
+\[
+ rs(mx+ny+nmz)=rx+sy+z
+\]
+under the inverse hypotheses $nr=ms=1$. The three accompanying
+residue checks in $\Z/18\Z$ are
+\[
+ 265\cdot13\equiv7,\qquad17^2\equiv1,\qquad
+ 5\cdot11\equiv1\pmod{18}.
+\]
+
+\smallskip
+The verification in \texttt{Audit.lean} uses a separate
+declaration for each binding to its specification. In particular
+the seven bindings of Section~VII of \texttt{Spec.lean} have
+the following names in the namespace \texttt{Hilbert12.Audit}.
+\begin{papertable}
+\caption{Explicit type bindings for Section~VII of \texttt{Spec.lean}}
+\label{tab:lean-bindings}
+\begin{tabular}{@{}cl@{}}
+\toprule
+ & Audit declaration\\
+\midrule
+$1$ & \texttt{audit\_VII1\_GeneralDyadicUltrametricAndSpan}\\
+$2$ & \texttt{audit\_VII2\_SimultaneousValuationPotential}\\
+$3$ & \texttt{audit\_VII3\_OptimalSmoothingIdealCriterion}\\
+$4$ & \texttt{audit\_VII4\_FrobeniusComplementGeneration}\\
+$5$ & \texttt{audit\_VII5\_FixedPointCommutatorIntersection}\\
+$6$ & \texttt{audit\_VII6\_SymmetricPhaseExtensionAndSplitting}\\
+$7$ & \texttt{audit\_VII7\_InverseCyclotomicTwistDistribution}\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+Each declaration has the corresponding specification as its
+explicit type. In particular,
+\texttt{audit\_VII1\_GeneralDyadicUltrametricAndSpan}
+has type \texttt{Spec\_VII1}, and
+\texttt{audit\_VII7\_InverseCyclotomicTwistDistribution}
+has type \texttt{Spec\_VII7}. Thus the kernel checks the
+declaration-to-specification correspondence in addition to
+checking each proof term.
+
+The recorded clean build reports $48$ successful
+declaration-to-specification bindings in \texttt{Audit.lean}, with
+declaration prefixes ranging from \texttt{audit\_I1} through
+\texttt{audit\_VII7} ($31$ baseline bindings), \texttt{audit\_VIII\_A1}
+through \texttt{audit\_VIII\_E2} ($12$ core-chain bindings covering
+arbitrary-depth cyclic-primary support, reciprocal constancy, scaled
+trace convolution, uniform dyadic extremal descent, $k_2$-removal,
+local translation, Gauss valuation algebraicity,
+Theorem~\ref{thm:algebraicity-F-U},
+index-$2$ Artin reciprocity, auxiliary-level global unitness,
+odd-character abelian tower generation (Theorem~\ref{thm:tower-generation}),
+and the conditional master
+theorem), and \texttt{audit\_IX\_1} through \texttt{audit\_IX\_5}
+($5$ cylinder and residue-trace bindings covering
+Propositions~\ref{prop:cyl}--\ref{prop:matched},
+Lemma~\ref{lem:sheet-correction}, the odd-section Fourier uniqueness
+and contour-increment cancellation of Theorem~\ref{thm:indexed-trace},
+and the direct bridge into \texttt{ScaledTraceData} and
+Section~\ref{sec:conv}). The clean build reports zero errors,
+zero warnings, zero banned escape hatches and no disallowed axioms.
+The full specification modules, explicit audit bindings
+(\texttt{Audit.lean}), proof modules, toolchain pin
+(\texttt{lean-toolchain}), Mathlib dependency lockfile
+(\texttt{lake-manifest.json}), and complete multiline
+\texttt{\#print axioms} output are supplied in the accompanying
+repository. The permitted axiom set is
+\[
+ \{\texttt{propext},\ \texttt{Classical.choice},\
+                         \texttt{Quot.sound}\}.
+\]
+Rather than introducing unverified \texttt{axiom} declarations,
+external analytic inputs (infinite-product theta/gamma laws in
+\texttt{ThetaGammaSystem} and meromorphic contour/residue evaluations
+in \texttt{CylinderContourInput} and \texttt{ResidueTraceSystem}) and
+classical global number-theory theorems not yet present in Mathlib
+(narrow ray class field existence, Chebotarev realization, Kummer
+disjointness, and the BCG logarithm formula in
+\texttt{ClassicalArithmeticSystem}) are isolated as explicit typed
+structures, each accompanied by concrete nontrivial non-vacuity
+witnesses proved inside Lean~4. Complex-analytic convergence bounds,
+infinite-product evaluations and the full assembly of
+Theorem~\ref{thm:kummer-law} remain established in the mathematical text.
+
+\subsection{Independent arithmetic and finite calculations}
+\label{sec:comp}
+
+The native \texttt{PARI/GP 2.19.1} transcripts report twelve
+successful computations, comprising nine relative extension
+presentations and three calculations of the narrow ray groups
+at $2\OO$ and $4\OO$. Table~\ref{tab:pari-extensions} counts
+each defining polynomial separately, including both published
+sextics at discriminant $-588$. The infinite part of each of
+the nine conductors consists of the real place.
+
+\begin{papertable}
+\caption{Relative extensions verified by \texttt{PARI/GP 2.19.1}}
+\label{tab:pari-extensions}
+\begin{tabular}{@{}lrcrr@{}}
+\toprule
+Model & $\Delta_k$ & $\Nm\ff$ & $\Nm\fd_{H/k}$ & $|\Delta_H|$\\
+\midrule
+$T_B$ & $-283$ & $4$ & $16$ & $102627966736$\\
+$F_0$ & $-283$ & $4$ & $16$ & $102627966736$\\
+$F_4$ & $-1371$ & $4$ & $256$ &
+ $3195505752003102093371433216$\\
+$F_R$ & $-1371$ & $3$ & $81$ &
+ $1011077991844731521730805041$\\
+$F_{11}$ & $-3267$ & $8$ & $64$ & $7290822276961344$\\
+$P_{19}$ & $-3267$ & $19$ & $361$ & $41124794405985081$\\
+$\Phi_9$ & $-108$ & $27$ & $3^{13}$ &
+ $2529990231179046912$\\
+$f_{\mathrm{pub}}$ & $-588$ & $3$ & $27$ &
+ $1115906277282951168$\\
+$g_{\mathrm{pub}}$ & $-588$ & $3$ & $27$ &
+ $1115906277282951168$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+For the relative calculations the transcripts record base
+class-group certification by \texttt{bnfcertify} with return
+value $1$ and the abelianity test \texttt{rnfisabelian} with
+return value $1$. Relative irreducibility follows from the
+arithmetic arguments of
+Sections~\ref{sec:models}--\ref{sec:degree-eighteen}.
+The finite and archimedean conductor components were obtained
+from \texttt{rnfconductor}, with the relative discriminants from
+\texttt{rnfdisc} or the corresponding maximal-order discriminant
+calculation. For the first five polynomials the absolute
+discriminant obtained by applying \texttt{nfdisc} to the
+absolute equation agreed with the relative tower calculation.
+
+At $-588$ the absolute equations of both published sextics
+also pass \texttt{polisirreducible}. Each has absolute field
+discriminant of magnitude $588^6\cdot27$, as confirmed by
+\texttt{nfdisc}. With $\OO$ the ring of integers of $k$,
+their relative power orders have distinct additive indices
+\begin{align*}
+ {[\OO_H:\OO[\alpha_{f_{\mathrm{pub}}}]]}
+   &=22247314453125,\\
+ {[\OO_H:\OO[\alpha_{g_{\mathrm{pub}}}]]}
+   &=6136764953250807.
+\end{align*}
+Write $R_f,R_g$ for the two absolute equations and $R_c$ for
+an absolute equation of the compositum $k(\vartheta,\sqrt{-3})$.
+For each of the three pairs
+\[
+ (R_f,R_c),\qquad (R_g,R_c),\qquad (R_f,R_g)
+\]
+the call to \texttt{nfisisom} returned a list of exactly $18$
+isomorphisms.
+
+The power-order indices in Table~\ref{tab:five-indices} use those
+maximal-order discriminants. At norm nineteen,
+\eqref{eq:reciprocal-disc} gives the additional index
+\begin{align*}
+ [\OO_{H_{\fn}}:\OO[X]/(P_{19})]
+   &=\frac{\Nm(d)\sqrt{\Nm(B_*)}}{19}\\
+   &=505694341253324771575073578125,
+\end{align*}
+where the quotient order is identified with its image in the
+quartic field. The three tensor indices for the degree-18 fields
+are collected separately to specify the orders being compared.
+
+\begin{papertable}
+\caption{Tensor-order indices in absolute degree 18}
+\label{tab:pari-tensor-indices}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+$\Delta_k$ & Order & Index\\
+\midrule
+$-108$ & $\Z[c,\zeta_9]$ & $2187$\\
+$-108$ & $\Z[c,\vartheta_9,\sqrt{-3}]$ & $30233088$\\
+$-588$ & $\Z[\beta,\vartheta,\sqrt{-3}]$ & $1626379776$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+The remaining three computations determine the full narrow
+dyadic ray groups. For each field the transcript confirms both
+invariant-factor lists in Table~\ref{tab:pari-dyadic}, as well
+as the two group orders. The ordinary class numbers give
+independent checks on the inputs to the Kummer calculation.
+
+\begin{papertable}
+\caption{The three dyadic ray-group calculations}
+\label{tab:pari-dyadic}
+\begin{tabular}{@{}rcrcrc@{}}
+\toprule
+$\Delta_k$ & $h_k$ & $|G_{2\OO}|$ & Factors &
+ $|G_{4\OO}|$ & Factors\\
+\midrule
+$-283$ & $2$ & $2$ & $[2]$ & $16$ & $[4,2,2]$\\
+$-1371$ & $4$ & $4$ & $[4]$ & $32$ & $[8,2,2]$\\
+$-3267$ & $2$ & $6$ & $[6]$ & $24$ & $[6,2,2]$\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+The use of a maximal-order discriminant is particularly
+consequential for $F_R$, whose relative power-order index is
+much larger than its conductor norm.
+
+The companion script \texttt{verify\_paper\_calculations.py}
+relies exclusively on exact integer and rational arithmetic in
+the Python standard library, with no external packages and no
+floating-point operations. It performs no complex-analytic
+elliptic gamma product evaluations or enclosures.
+
+\smallskip
+\noindent
+\textit{Cubic arithmetic.}
+For Section~\ref{sec:models} the script computes the Gram
+matrices in Table~\ref{tab:cubic-boxes}, derives the boxes from
+\eqref{eq:gram-search-bound} and exhausts the prescribed
+norm-one, norm-two and norm-four searches. It verifies the
+reciprocal discriminant identities \eqref{eq:reciprocal-disc}
+and computes the power-order indices in
+Table~\ref{tab:five-indices} from the specified maximal-order
+discriminants. It checks the translation matrices in
+\eqref{eq:cyclic-translation-cert}, the Frobenius exponents in
+Table~\ref{tab:arithmetic-frobenius} and the change of
+generator from $F_0$ to $T_B$.
+
+For Proposition~\ref{prop:d1371-dict} it verifies the octic
+generator relations \eqref{eq:1371-A}--\eqref{eq:1371-A-array}
+and \eqref{eq:R-generator}--\eqref{eq:R-A-array} in
+characteristic zero and the relations of
+Tables~\ref{tab:1371-base-change} and~\ref{tab:R-coordinates}.
+For Proposition~\ref{prop:pure-cubic-quartics} it checks the
+exact squares and norms, the greatest common divisor
+$3^4\,5^4\,19^2$, the valuations in
+Table~\ref{tab:p19-valuations} and the power-order index of
+$P_{19}$.
+
+\smallskip
+\noindent
+\textit{Finite turns and incidence.}
+For Section~\ref{sec:phases} the script checks the
+conductor-$4\OO$ calculations in
+Tables~\ref{tab:phase-probes}--\ref{tab:dyadic-lifts} and all
+$32$ transports. At discriminant $-1371$ it verifies lattice
+membership, primitivity, norms and residues modulo $11$ for
+each of the four $R$-level axes. It evaluates
+\eqref{eq:finite-model-turn} by signed unimodular subdivision,
+whose exact rational additivity was proved in
+Section~\ref{sec:phases}. For the bridge third moments it also
+performs a direct check on the $d^2$-element grid.
+
+The principal comparison routine extracts a sign after checking
+that the nonconstant cubic coefficients of the doubled residual
+vanish. At $-1371$ it evaluates all $2701$ retained incidence
+edges directly and compares each result with the character
+vector. There are $1331$ odd right sides. The ordered spanning
+forest has $411$ edges and $205$ odd right sides, giving $207$
+with the two additional physical conditions and $206$ with the
+signed reference conditions. The script checks the two
+conventions in
+\eqref{eq:incidence-ref}--\eqref{eq:incidence-phys} separately
+and evaluates \eqref{eq:sign-checksum} in the prescribed label
+order.
+
+At norm nineteen the script closes the subgroup in
+\eqref{eq:norm19-residue-space} and obtains $r_{71},r_{11}$
+and $\rho_{19}$ directly from the computed comparison turns.
+It checks their simultaneous identities
+\[
+ \begin{aligned}
+ 10\rho_{19}-22r_{11}&=-175980,\\
+ 70\rho_{19}-142r_{71}&=-1231479,\\
+ -71r_{71}+77r_{11}&=381/2.
+ \end{aligned}
+\]
+It also checks the $q=23$ moving-dyadic witness of
+Remark~\ref{rem:moving-dyadic}.
+
+\smallskip
+\noindent
+\textit{Degree-18 models and finite obstructions.}
+In Section~\ref{sec:degree-eighteen}, at $-108$ the script
+derives the box $(3,13,4)$ with $(H,J)=(3,3)$, checks the
+norm-one search and computes the turn combinations for both
+nonreal embeddings. Conjugation changes the exponent pair
+$(7,2)$ to $(11,16)$ modulo $18$. At $-588$ it derives the Gram
+box $(33,9,8)$ with $(H,J)=(3,4)$ and checks the unit search
+and the norm-two and norm-five exclusions. For all six
+comparisons it computes the transport matrices
+\[
+ P_\ell=M_{j_\ell}^{-1}[g_\ell]M_{i_\ell},
+ \qquad 0\leq\ell<6,
+\]
+where $[g_\ell]$ denotes the multiplication matrix of $g_\ell$
+in the $a$-basis. It checks the shift orientations and evaluates
+the turns in \eqref{eq:588-turns}. The relative exponent
+identities are checked in $\Z[s]/(s^3+1)$.
+
+The finite checks of Section~\ref{sec:obstructions} include
+verification of the Hensel lift
+\[
+ t\equiv144168751860227896\pmod{311^7}
+\]
+in Obstruction~\ref{obs:order} and direct evaluation of the
+auxiliary lift map of Obstruction~\ref{obs:incidence}. The
+third-power constraint gives $972$ inputs and a kernel of order
+three. Under the sixth-power constraint the script evaluates the
+map on all $1944$ inputs and obtains a kernel of order six.
+Both images have order $324$.
+
+\smallskip
+\noindent
+\textit{Analytic enclosures.}
+The elliptic gamma product enclosures are obtained separately
+by outward-rounded disk or complex-ball evaluations using
+\eqref{eq:gamma-rectangle-bound}. These include
+Table~\ref{tab:chart-roots}, the norm-$11$ bounds
+\[
+ |F_{R,\fp}(P^i)-A_i|<1/4,
+\]
+the published-sextic root enclosures at $-588$ and the
+analytic enclosures in Obstructions~\ref{obs:paths}
+and~\ref{obs:sheets}. These evaluations lie outside the exact
+Python calculation.
+
+\begin{papertable}
+\caption{Claims and their verification}
+\label{tab:verification-scope}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.65\linewidth}@{}}
+\toprule
+Method & Scope of verification\\
+\midrule
+Lean~4
+ & $48$ specifications across \texttt{Spec.lean} ($31$),
+   \texttt{CoreSpec.lean} ($12$), and
+   \texttt{CylinderSpec}/\texttt{TraceSpec} ($5$) with explicit
+   typed interfaces, non-vacuity witnesses and zero custom axioms.\\
+Native \texttt{PARI/GP 2.19.1}
+ & Nine relative extension presentations and three narrow
+   ray-group calculations, including maximal-order,
+   conductor and invariant-factor data.\\
+Exact Python
+ & Exact integer and rational identities, finite searches,
+   comparison turns, incidence graphs and finite obstruction
+   data (\texttt{verify\_paper\_calculations.py}).\\
+Analytic evaluations
+ & Elliptic gamma products and complex enclosures by
+   outward rounding with \eqref{eq:gamma-rectangle-bound}.\\
+\bottomrule
+\end{tabular}
+\end{papertable}
+
+Table~\ref{tab:verification-scope} summarizes the verification
+scopes. Their connection to the original elliptic gamma values
+uses the normalization of Section~\ref{sec:setup}, the indexed
+trace of Theorem~\ref{thm:indexed-trace} and the arithmetic
+conclusions of Theorem~\ref{thm:main}.
